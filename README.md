@@ -6,26 +6,17 @@
 
 [Research findings](PROJECT_DISCOVERIES.md) · [Kernel benchmark](experiments/E023_ternary_lut_vs_int8_cycles/summary.md) · [Build instructions](#build-from-scratch-macos-apple-silicon)
 
-<img src="docs/architecture/FFN_OBSERVATORY_3D.svg" width="800" alt="Architecture of the routed feed-forward network observatory">
+<img src="experiments/E023_ternary_lut_vs_int8_cycles/figures/layer_median_seconds.png" width="680" alt="Median whole-layer time in CEmu: 2.267 seconds for the C lookup kernel and 0.442 seconds for eZ80 assembly">
 
-<sub>The observatory follows activations through the routed feed-forward network.</sub>
+<sub>One 256 × 640 ternary layer, identical weight codes and activations. Both kernels matched the integer reference.</sub>
 
 </div>
 
-The eZ80 has a 48 MHz clock and no floating-point unit. I built an integer inference stack for it, from a host reference model to calculator kernels, and used the same project to study what a small routed language model retains after quantization.
+The TI-84 Plus CE runs at 48 MHz and has no floating-point unit. I built an integer inference stack for its eZ80 processor and a host reference to check the calculator code. I use the same project to study which parts of a small routed language model survive quantization.
 
-## A kernel that runs in 442 milliseconds
+## Inference on the eZ80
 
-I compared two implementations of the same 256-input, 640-output ternary layer. Both saw identical weight codes and activations. In CEmu, the assembly multiply kernel finished **5.13× faster** than the plain-C lookup kernel.
-
-![Median emulator time for the same ternary layer in C and eZ80 assembly](experiments/E023_ternary_lut_vs_int8_cycles/figures/layer_median_seconds.png)
-
-| Implementation | Median layer time | Outputs differing from reference |
-|---|---:|---:|
-| Ternary subset-sum lookup, C | 2,267 ms | 0 |
-| INT8 zero-point multiply, eZ80 assembly | 442 ms | 0 |
-
-These are whole-layer measurements on a stand-in calculator ROM. Physical calculator timing is still open. [Benchmark results](experiments/E023_ternary_lut_vs_int8_cycles/summary.md)
+A ternary-weight layer can replace multiplies with table lookups. On this workload, the faster implementation used the eZ80 multiply instruction. The plain-C lookup kernel took **2.267 seconds** per layer. The INT8 assembly kernel took **0.442 seconds**, a **5.13× speedup** in CEmu on the stand-in ROM. The comparison covers the complete implementations. Physical calculator timing is still open. [Timing data and method](experiments/E023_ternary_lut_vs_int8_cycles/summary.md)
 
 ## What does the model retain?
 
@@ -33,7 +24,9 @@ On the host, 98.40% of selected feed-forward activations in one teacher-forced s
 
 The calculator code lives in [calc/](calc/), the integer reference in [reference/](reference/), and the training code in [train/](train/). Experiment records distinguish host measurements from emulator runs.
 
-## Inside the execution cost
+## Predicting execution cost
+
+Across five networks spanning 4,256 to 18,752 multiply-accumulates, the cycle model predicted median emulator runtime within **1.11% mean absolute percentage error**. Each network matched the reference on 1,000 images. [Five-network comparison](experiments/E009_cost_model_accuracy/summary.md)
 
 | Memory access by region | Whole-layer cost model |
 |---|---|
@@ -57,7 +50,7 @@ Check the host side:
 
     make -C tests fast        # lint and host tests, no emulator needed
 
-## Reproduce the ternary LUT vs INT8 layer comparison (E023, `[CEmu-standin-rom]`)
+### Run the layer benchmark
 
 Run every host command from the repository root with `PYTHONPATH` set to it (the scripts import `reference/` and
 `tools/` by package name), and with `CEdev/bin` on the path for the `make` steps:
