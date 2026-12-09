@@ -6,7 +6,7 @@
 
 [Research findings](PROJECT_DISCOVERIES.md) · [Kernel benchmark](experiments/E023_ternary_lut_vs_int8_cycles/summary.md) · [Build instructions](#build-from-scratch-macos-apple-silicon)
 
-<img src="experiments/E023_ternary_lut_vs_int8_cycles/figures/layer_median_seconds.png" width="680" alt="Median whole-layer time in CEmu: 2.267 seconds for the C lookup kernel and 0.442 seconds for eZ80 assembly">
+<img src="layer-benchmark.png" width="820" alt="Median whole-layer time in CEmu: 2.267 seconds for the C lookup kernel and 0.442 seconds for eZ80 assembly">
 
 <sub>One 256 × 640 ternary layer, identical weight codes and activations. Both kernels matched the integer reference.</sub>
 
