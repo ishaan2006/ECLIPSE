@@ -1,0 +1,12 @@
+{
+  "commit": "04c32539673967ce655a3e6a7dd5a9e76e7b9891",
+  "committed_blob_sha": "2d6c923e42c1d2a9fb3a475ee331c7b4340edd53",
+  "content_sha256": "eb624612554b31b426aa7e391facd2ea26ddacfbc228b8195ab5d317009a81b3",
+  "head_commit": "04c32539673967ce655a3e6a7dd5a9e76e7b9891",
+  "hypothesis_blob_sha": "2d6c923e42c1d2a9fb3a475ee331c7b4340edd53",
+  "missing_sections": [],
+  "relative_path": "experiments/E039_spec_constants_v3/hypothesis.md",
+  "stamped_at_utc": "2026-11-12T22:30:57+00:00",
+  "status": "committed-matching",
+  "working_blob_sha": "2d6c923e42c1d2a9fb3a475ee331c7b4340edd53"
+}

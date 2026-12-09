@@ -1,0 +1,13 @@
+{
+  "experiment_id": "E002",
+  "toolchain": "CE C/C++ toolchain v15.0 (clang 19.1.0, ez80 target), CEdev at ./CEdev",
+  "build_flags": "-Wall -Wextra -Oz (LTO on), LIBLOAD_LIBS empty, ARCHIVED=NO",
+  "program": "calc/bench_microbenchmarks (BENCHMIC)",
+  "emulator": "CEmu headless, source commit 430510c539cce0886b60fd51c8ff1b8d0709c2f9 plus tools/eclipse_cemu_runner/patches/0001-headless-dump-ram.patch",
+  "rom_label": "CEmu-standin-rom",
+  "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+  "hardware_revision": "emulated device=0 (TI-84 Plus CE), revision=2, python=0",
+  "os_string_in_rom": "5.3.0.0037 (CEmu boot log says boot code 5.1.5.0014)",
+  "repetitions": 31,
+  "host_machine": "Apple Silicon Mac, macOS 25.5.0"
+}

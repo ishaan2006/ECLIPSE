@@ -1,0 +1,10 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E017,a_ptq_teacher_no_training,final_validation_loss,nats,5.194320,host-MPS,1,,,,,,,
+E017,a_ptq_teacher_no_training,sign_agreement_with_teacher_pooled,fraction,1.000000,host-MPS,1,,,,,,,
+E017,a_ptq_teacher_no_training,seconds_per_iteration,seconds,1.5,host-MPS,1,,,,,,,
+E017,b_random_init_cross_entropy,final_validation_loss,nats,1.949937,host-MPS,1,,,,,,,
+E017,b_random_init_cross_entropy,sign_agreement_with_teacher_pooled,fraction,0.499655,host-MPS,1,,,,,,,
+E017,b_random_init_cross_entropy,seconds_per_iteration,seconds,0.351,host-MPS,1,,,,,,,
+E017,c_teacher_init_distillation,final_validation_loss,nats,1.530352,host-MPS,1,,,,,,,
+E017,c_teacher_init_distillation,sign_agreement_with_teacher_pooled,fraction,0.978632,host-MPS,1,,,,,,,
+E017,c_teacher_init_distillation,seconds_per_iteration,seconds,0.4246,host-MPS,1,,,,,,,

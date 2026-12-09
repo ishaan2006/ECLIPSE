@@ -1,0 +1,57 @@
+max_iterations: 4
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 30000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: codex_app_server
+  models:
+  - name: GPT-6.2-Astra
+    weight: 1.0
+    max_tokens: 16000
+    approval_policy: never
+    sandbox_mode: read-only
+    reasoning_effort: high
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 assembly & C optimization engineer working on ECLIPSE (TI-84 Plus CE Python, `ez80-clang -Wall -Wextra -Oz`, 24-bit `int` = 3 bytes, `int16_t` = 2 bytes, ADL mode).
+
+    Your goal is to minimize `median_ticks` (32,768 Hz timer ticks) on the REAL OS 5.8.2 ROM in headless CEmu (`[CEmu-ti84ce-os5.8.2]`) for `run_all_k1_layers()` (4 real exported Stage 3 shapes: `256x256` shift 9, `64x256` shift 10, `256x64` shift 8, `1024x256` shift 9; `1,600` rows, `360,448` MACs) while keeping `bit_exact == true` (`0/1,600` mismatches).
+
+    ### Current Seed (`best_opus_iter8.c` = 10,330 ticks = 315.25 ms, 3.5162x)
+    - Uses SP-streamed `pop bc` + `dec sp` (6.5 code bytes per MAC) with `mlt bc` + `mlt de`, plus doubled-accumulator row epilogue (`2v = 2*acc - 2*base_bias - (rsum<<8)`) using `ld de, (iy-1); ld e, 0`.
+    - Ideas to push below 10,330 ticks:
+      1. Can we eliminate `dec sp`? Look at `pop bc` (pops 3 bytes: `C=w0, B=w1, BCU=w2`)! Or `pop hl`? What about **6-MAC / 3-byte `pop`**, or **re-ordering `ld b, 0` / `ld e, 0`**? Wait: `ld b, 0` and `ld e, 0` are patched by `patch_smc`! Look at `K1_POP_PAIR_ASM`:
+         `pop bc` (1B, 4 cyc) + `ld d,b` (1B, 1 cyc) + `ld b,x0` (2B, 2 cyc) + `mlt bc` (2B, 5 cyc) + `add hl,bc` (1B, 1 cyc) + `ld e,x1` (2B, 2 cyc) + `mlt de` (2B, 5 cyc) + `add hl,de` (1B, 1 cyc) + `dec sp` (1B, 1 cyc) = **13 bytes, 22 cycles for 2 MACs**.
+         Wait: `dec sp` re-reads `w[2]` from flash on the next `pop bc`! What if instead of `pop bc` + `dec sp` (3 flash reads per 2 MACs = **1.5 flash reads/MAC**!), we do `pop` or `ld a,(de)` or **`exx`** or **`pop.s`**? Careful: `pop.s` uses `SPS`, not `SPL`. What about `ld de, (hl)`? In ADL mode `ld de,(hl)` also reads 3 bytes.
+      2. What if `patch_smc` specializes `x_u8[i] == 0` (skipping `mlt`) or `x_u8[i] == 1` (just `add hl, w` without `mlt`), OR **dynamic SMC codegen**?
+      3. What about **`shift == 8` / `9` / `10` specialization** in the epilogue, OR keeping `de` / `ix` / `iy` register allocation tighter (currently `_k1_pop_row_counter` is read/written from RAM every row!)?
+      4. Remember: `bit_exact == true` (`0/1,600` mismatches) is mandatory!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

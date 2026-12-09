@@ -1,0 +1,7 @@
+{"iteration": 0, "selection_correct_rows": 111, "selection_rows": 133, "weighted_ce_loss": null, "story_val_loss": 4.155657569567363, "elapsed_sec": 131.32, "checkpoint_label": "[host]"}
+{"iteration": 50, "selection_correct_rows": 103, "selection_rows": 133, "weighted_ce_loss": 0.1704486757516861, "story_val_loss": 4.183549523353577, "elapsed_sec": 295.79, "checkpoint_label": "[host]"}
+{"iteration": 100, "selection_correct_rows": 104, "selection_rows": 133, "weighted_ce_loss": 4.57841682434082, "story_val_loss": 4.205427487691243, "elapsed_sec": 492.64, "checkpoint_label": "[host]"}
+{"iteration": 150, "selection_correct_rows": 105, "selection_rows": 133, "weighted_ce_loss": 0.22390933334827423, "story_val_loss": 4.2163669268290205, "elapsed_sec": 664.32, "checkpoint_label": "[host]"}
+{"iteration": 200, "selection_correct_rows": 108, "selection_rows": 133, "weighted_ce_loss": 4.666962146759033, "story_val_loss": 4.2061721086502075, "elapsed_sec": 873.56, "checkpoint_label": "[host]"}
+{"iteration": 250, "selection_correct_rows": 110, "selection_rows": 133, "weighted_ce_loss": 0.11081701517105103, "story_val_loss": 4.199390371640523, "elapsed_sec": 1038.48, "checkpoint_label": "[host]"}
+{"iteration": 300, "selection_correct_rows": 106, "selection_rows": 133, "weighted_ce_loss": 4.695949554443359, "story_val_loss": 4.198426604270935, "elapsed_sec": 1156.13, "checkpoint_label": "[host]"}

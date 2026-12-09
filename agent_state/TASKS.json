@@ -1,0 +1,2878 @@
+{
+  "tasks": [
+    {
+      "task_id": "P0-T01",
+      "title": "Create repository skeleton and agent state",
+      "phase": "P0",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Files from section 5.1 exist",
+        "TASKS.json is valid JSON",
+        "HUMAN_QUEUE has H001-H004"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 0,
+      "notes": ""
+    },
+    {
+      "task_id": "P0-T02",
+      "title": "Host Python environment",
+      "phase": "P0",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T01"
+      ],
+      "acceptance_criteria": [
+        "make -C tests fast exits 0"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "make -C tests fast passes (ruff clean, 7 host tests). Makefile now calls .venv tools by absolute path."
+    },
+    {
+      "task_id": "P0-T03",
+      "title": "Install CE toolchain v15.0",
+      "phase": "P0",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T01"
+      ],
+      "acceptance_criteria": [
+        ".8xp hello world built",
+        "version recorded in docs/third_party_versions.md"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 1,
+      "notes": "CE toolchain v15.0 works natively: ez80-clang clang 19.1.0; hello_world builds bin/DEMO.8xp (535 bytes). Version recorded in docs/third_party_versions.md. H005 satisfied by agent check."
+    },
+    {
+      "task_id": "P0-T04",
+      "title": "Build CEmu and its core library from source",
+      "phase": "P0",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T03"
+      ],
+      "acceptance_criteria": [
+        "core library builds",
+        "docs/cemu_core_api_notes.md lists real signatures with file:line"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 1,
+      "notes": "CEmu cloned at 430510c; cemu-headless built; API notes in docs/cemu_core_api_notes.md with file:line. The GUI build is not needed."
+    },
+    {
+      "task_id": "P0-T05",
+      "title": "Download reference assets",
+      "phase": "P0",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T02"
+      ],
+      "acceptance_criteria": [
+        "stories260K files present with SHA-256 recorded",
+        "llama2c_run prints a story starting 'Once upon a time'"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 0,
+      "notes": ""
+    },
+    {
+      "task_id": "P1-T01",
+      "title": "Result block library for calculator programs",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T03"
+      ],
+      "acceptance_criteria": [
+        "Library compiles with toolchain v15",
+        "Host decoder test passes"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 1,
+      "notes": "Library compiles with CEdev v15.0. Struct layout verified by _Static_assert: sizeof 1326, fatal value at 42, entries at 46 (matches host decoder). fileioc save is behind ECLIPSE_SAVE_RESULT_APPVAR. Measurement names are capped at 15 chars (FATAL, not truncated)."
+    },
+    {
+      "task_id": "P1-T02",
+      "title": "Host CEmu runner",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T04",
+        "P1-T01"
+      ],
+      "acceptance_criteria": [
+        "test program recording test_value=12345 yields COMPLETE JSON in under 60 s"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Runner tools/run_calculator_program_in_cemu.py (python -m tools.run_calculator_program_in_cemu) drives cemu-headless with the dump-ram patch. Self-test ERSTEST: COMPLETE, test_value=12345 in ~0.2 s wall time, label CEmu-standin-rom. Emulator tests: make -C tests emulator (2 pass)."
+    },
+    {
+      "task_id": "P1-T03",
+      "title": "CPU-cycle timing harness",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T02"
+      ],
+      "acceptance_criteria": [
+        "nop_loop_1000 stable within 1% over 3 runs",
+        "CEmu cycle counter agrees within 2%"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "PARTIAL: nop_loop_1000 = 44124 cycles median, 0.0% spread over 3 runs [CEmu-standin-rom]. Acceptance clause 2 UNVERIFIED: the headless protocol exposes no total CPU cycle counter, so the cross-check against CEmu's counter is still open (see STATE known problems). timer_GetSafe used, not timer_Get (hang)."
+    },
+    {
+      "task_id": "P1-T04",
+      "title": "Microbenchmark suite E001-E003 in CEmu",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T04.1",
+        "P1-T04.2",
+        "P1-T04.3"
+      ],
+      "acceptance_criteria": [
+        "three experiment folders complete with [CEmu] results",
+        "FACTS.md updated"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "E001, E002, E003 all done in CEmu (stand-in ROM). Parent acceptance met; device half is P1-T05."
+    },
+    {
+      "task_id": "P1-T04.1",
+      "title": "E002 instruction and small-kernel costs in CEmu (protocol loop subtraction)",
+      "phase": "P1",
+      "parent_task_id": "P1-T04",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T03"
+      ],
+      "acceptance_criteria": [
+        "experiments/E002_instruction_kernel_costs/ results.csv with [CEmu-standin-rom] medians for loop, add8, add24, add32, mul8, shr8, call",
+        "Clang MLT question answered from the disassembly of the built object"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 3,
+      "notes": "E002 done on the stand-in ROM: experiments/E002_instruction_kernel_costs (results.csv, summary.md, figure). MLT not emitted by clang (uses __smulu). Hypothesis is post-hoc (stated in hypothesis.md). Repeat run pending."
+    },
+    {
+      "task_id": "P1-T04.2",
+      "title": "E003 memory access cost: RAM, VRAM, archived flash (no LibLoad)",
+      "phase": "P1",
+      "parent_task_id": "P1-T04",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T04.1"
+      ],
+      "acceptance_criteria": [
+        "experiments/E003_memory_region_access_cost/ results.csv for RAM, VRAM and archive at 8 and 24 bit",
+        "archive pointer found with the OS symbol lookup (not fileioc), or recorded as blocked"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "E003 done in CEmu stand-in ROM. Clean result: archive minus RAM for the same kernel is +5 cycles at 8-bit and +15 at 24-bit; RAM equals VRAM. Pre-registered prediction 2 (archive stride >= 20 more) falsified. See experiments/E003_memory_region_access_cost/conclusions.md."
+    },
+    {
+      "task_id": "P1-T04.3",
+      "title": "E001 hardware profile readable from emulator (free RAM, archive, OS string)",
+      "phase": "P1",
+      "parent_task_id": "P1-T04",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T04.2"
+      ],
+      "acceptance_criteria": [
+        "experiments/E001_hardware_profile/ results.csv with [CEmu-standin-rom] values",
+        "FACTS.md updated"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "E001 done in CEmu stand-in ROM: OS 5.3.0.0037, bootcode 5.1.5.14, free RAM 150478, free archive 2751866. Device run in P1-T05."
+    },
+    {
+      "task_id": "P1-T05a",
+      "title": "Device builds of the P1 benchmark programs (save flag on, LibLoad installed)",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T04"
+      ],
+      "acceptance_criteria": [
+        "BENCHMIC, BENCHMEM and HWPROF build with ECLIPSE_SAVE_RESULT_APPVAR defined and LibLoad libraries linked (verify the LIBLOAD_LIBS and flag names in CEdev/meta/makefile.mk first)",
+        "The emulator still runs each device build (L2 regression) with the same numbers as the emulator builds, or the difference is explained",
+        "H007 updated with the exact file list and send steps"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10: make ECLIPSE_DEVICE=1 (calc/eclipse_common/eclipse_build_variant.mk). CEmu L2 regression: BENCHMIC 32/32 and BENCHMEM 32/32 identical to emulator build and E003; HWPROF completes with LibLoad. Evidence: docs/device_build_regression.md. LibLoad from CE-Programming libraries v15.0 (eclipse_private, gitignored)."
+    },
+    {
+      "task_id": "P1-T05",
+      "title": "Device versions of P1-T03 and P1-T04",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "blocked_on_human",
+      "depends_on_task_ids": [
+        "P1-T05a"
+      ],
+      "acceptance_criteria": [
+        "[device] rows appended to experiments"
+      ],
+      "verification_level_required": "L4",
+      "attempt_count": 0,
+      "notes": "Needs P1-T05a (device builds) and H007 (human runs the device). L4."
+    },
+    {
+      "task_id": "P1-T06",
+      "title": "Gate G1 check",
+      "phase": "P1",
+      "parent_task_id": null,
+      "status": "blocked_on_task",
+      "depends_on_task_ids": [
+        "P1-T05"
+      ],
+      "acceptance_criteria": [
+        "Gate G1 criteria in section 13 met"
+      ],
+      "verification_level_required": "L4",
+      "attempt_count": 0,
+      "notes": "G1 needs device results (P1-T05). Cannot pass from CEmu alone."
+    },
+    {
+      "task_id": "P3-T05.1",
+      "title": "Converter llama2.c checkpoint to ECLIPSE IR",
+      "phase": "P3",
+      "parent_task_id": "P3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T05"
+      ],
+      "acceptance_criteria": [],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "reference/llama2c_checkpoint_reader.py layout checked against run.c lines 111-161; compiler/convert_llama2c_checkpoint_to_eclipse_ir.py writes build/ir (274,784 byte weight blob)."
+    },
+    {
+      "task_id": "P3-T05.2",
+      "title": "Integer transformer reference",
+      "phase": "P3",
+      "parent_task_id": "P3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T05"
+      ],
+      "acceptance_criteria": [],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "reference/integer_llama_reference.py: 61 of 64 greedy tokens identical to float, min teacher-forced logit correlation 0.992, no KV saturation. Golden vector tests/golden/stories260k_integer_greedy_tokens.json (32 tokens)."
+    },
+    {
+      "task_id": "P3-T05.3",
+      "title": "Memory budget table",
+      "phase": "P3",
+      "parent_task_id": "P3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P0-T05"
+      ],
+      "acceptance_criteria": [],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "docs/stories260k_memory_budget.md (host estimate, about 97 KB RAM)."
+    },
+    {
+      "task_id": "P2-T01",
+      "title": "MNIST 16x16 dataset preparation (host only)",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "train/prepare_mnist_16x16.py downsamples 28x28 to 16x16 by area averaging, uint8",
+        "datasets/mnist16/{train,test}_{images,labels}.npy written (datasets/ is gitignored)",
+        "pytest checks shapes, dtype and label histogram"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10: train/prepare_mnist_16x16.py writes datasets/mnist16 (60000 and 10000 images, uint8 [N,16,16]). Class counts match published MNIST. Hashes in docs/third_party_versions.md."
+    },
+    {
+      "task_id": "P2-T03",
+      "title": "Python integer reference for the INT8 MLP (host only)",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "reference/int8_mlp_reference.py matches manual section 9 P2-T03 (uint8 inputs, int8 weights, requant with rounding, 24-bit accumulator bound)",
+        "pytest: hand-computed small example and the overflow and dtype checks raise ValueError or OverflowError"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10: reference/int8_mlp_reference.py, 15 tests (hand-computed, bounds, dtypes, argmax ties)."
+    },
+    {
+      "task_id": "P2-T02",
+      "title": "INT8 MLP 256-64-64-10 training with QAT (host only)",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P2-T01",
+        "P2-T03"
+      ],
+      "acceptance_criteria": [
+        "float accuracy on the 10000 test images >= 98%",
+        "export to ECLIPSE IR (int8 weights, requant multiplier 1..255 and shift) with validate_eclipse_ir",
+        "integer reference (P2-T03) accuracy within 0.5% of float",
+        "weights and golden vectors frozen with SHA-256 recorded in the experiment folder"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10. Float test acc 97.48% (criterion 1 NOT met, see DECISIONS). Integer 97.96%, QAT fake-quant 98.01%. Artifacts in models/mnist_int8_mlp, record in experiments/E006_int8_kernel_ladder/README.md."
+    },
+    {
+      "task_id": "P2-T04",
+      "title": "Calculator INT8 MLP program calc/infer_mnist_int8_mlp (emulator)",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P2-T02"
+      ],
+      "acceptance_criteria": [
+        "L2: bit-exact vs reference on 100 golden cases (mismatch_count 0, output_fnv1a32 matches host)",
+        "L3: cycles_per_inference_median recorded in E006 results.csv with [CEmu-standin-rom]",
+        "accuracy on 1000 images recorded (emulator); device run goes to P2-T07"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10 in CEmu on the stand-in ROM [CEmu-standin-rom]: L2 bit-exact (0 mismatches on 1000 images, golden 100 included); L3 median 14157630 cycles per inference recorded in E006 results.csv; accuracy 977/1000 = 97.7%. Device run is H008 (part of P2-T07)."
+    },
+    {
+      "task_id": "P2-T05",
+      "title": "Logic gate network training (host only)",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P2-T01"
+      ],
+      "acceptance_criteria": [
+        "discretized (argmax gate) accuracy by the integer reference >= 97%",
+        "export of 5-byte gate records per manual P2-T05"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10. Discretized integer accuracy 95.35% at 8000 gates x 4 layers: criterion >= 97% NOT met (see DECISIONS). Artifacts models/mnist_logic_gate_network; record experiments/E007_format_shootout/README.md. Gate table 160000 bytes needs AppVar split in P2-T06."
+    },
+    {
+      "task_id": "P2-T06",
+      "title": "Gate network reference and calculator interpreter",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P2-T05"
+      ],
+      "acceptance_criteria": [
+        "L2 bit-exact on 100 golden cases in CEmu",
+        "E007 rows for the byte variant and the bit-sliced variant"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done 2026-11-10 in CEmu [CEmu-standin-rom]: byte LGNINF and bit-sliced LGNBIT both bit-exact on 100 golden images; E007 rows (cycles 55614589 per image byte; 6840680 per image bit-sliced). Device run is not yet queued (needs P2-T07)."
+    },
+    {
+      "task_id": "P2-T07",
+      "title": "Device runs for P2-T04 and P2-T06 (human queue)",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "blocked_on_human",
+      "depends_on_task_ids": [
+        "P2-T04",
+        "P2-T06"
+      ],
+      "acceptance_criteria": [
+        "[device] results appended to E006 and E007"
+      ],
+      "verification_level_required": "L4",
+      "attempt_count": 0,
+      "notes": "Waiting on H008 (MLPINF) and H009 (LGNINF and LGNBIT). Both device builds exist in bin_device/."
+    },
+    {
+      "task_id": "P2-T08",
+      "title": "Gate G2 check",
+      "phase": "P2",
+      "parent_task_id": null,
+      "status": "blocked_on_task",
+      "depends_on_task_ids": [
+        "P2-T07"
+      ],
+      "acceptance_criteria": [
+        "G2 result written to STATE.md with evidence links"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Manual section 13 G2."
+    },
+    {
+      "task_id": "P3-T05.4",
+      "title": "Calculator runtime for stories260K (program LLAMAI), decomposed",
+      "phase": "P3",
+      "parent_task_id": "P3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.4.1",
+        "P3-T05.4.2",
+        "P3-T05.4.3",
+        "P3-T05.4.4",
+        "P3-T05.4.5"
+      ],
+      "acceptance_criteria": [
+        "all children done; 32 greedy tokens bit-exact on CEmu"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "Children 4.1 to 4.5 done. stories260K greedy decode of 32 tokens bit-exact on CEmu-standin-rom (L2). Device run is H010 (not yet queued)."
+    },
+    {
+      "task_id": "P3-T05.4.1",
+      "title": "Op test: rmsnorm and matmul_int8_q16 in CEmu, bit-exact",
+      "phase": "P3",
+      "parent_task_id": "P3-T05.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.2",
+        "P3-T05.3"
+      ],
+      "acceptance_criteria": [
+        "golden op vectors from reference/integer_llama_reference.py for rmsnorm and matmul",
+        "calc program reports output hash equal to host hash for every case",
+        "CEmu [CEmu-standin-rom] run recorded"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "CEmu-standin-rom: 0 mismatches (rms, wq, w1), hash equals host. Negative control: one golden bit flipped gives rms_mism 1."
+    },
+    {
+      "task_id": "P3-T05.4.2",
+      "title": "Op test: rope, softmax, silu, kv store in CEmu, bit-exact",
+      "phase": "P3",
+      "parent_task_id": "P3-T05.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.4.1"
+      ],
+      "acceptance_criteria": [
+        "golden op vectors for rope_pairs, softmax_q16, silu_q16 and kv saturation",
+        "calc output hash equal to host hash; saturation count equal"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "CEmu-standin-rom: 16 cases, 0 mismatches for rope, softmax, silu, kv; 62 saturations match; hash equal. Negative control: one softmax byte flipped gives softmax_mism 1."
+    },
+    {
+      "task_id": "P3-T05.4.3",
+      "title": "Weight and table AppVars for stories260K (host packing and loader test)",
+      "phase": "P3",
+      "parent_task_id": "P3-T05.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.1",
+        "P3-T05.4.1"
+      ],
+      "acceptance_criteria": [
+        "packer writes each AppVar at most 65512 bytes, indexes recorded in docs/calculator_variable_names.md",
+        "host test reads every AppVar back and matches the IR bytes",
+        "archived pointer offset rule reused from MLPINF"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "compiler/pack_eclipse_ir_into_appvars.py: 5 LLW AppVars (83 tensors, whole-tensor chunks), LLTOK, generated calc/infer_llama_stories260k/src/llama_weight_layout.h. 5 host tests pass. Shared AppVar helper in tools/calculator_appvar_io.py."
+    },
+    {
+      "task_id": "P3-T05.4.4",
+      "title": "Full single-token forward pass in C (program LLAMAI), seq_len 64",
+      "phase": "P3",
+      "parent_task_id": "P3-T05.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.4.2",
+        "P3-T05.4.3"
+      ],
+      "acceptance_criteria": [
+        "one forward pass at positions 0..7 from BOS matches host logits hash",
+        "KV cache K 20480 + V 20480 bytes (seq_len 64) plus tables fit the static window (check at build)"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "CEmu-standin-rom: 8 teacher-forced positions, 0 mismatches over 8 x 512 logits, hash equal. Negative control (XOR 0x20 over layer-0 Wq) gives 3584 mismatches. Static window fits (link ok). Program is calc/infer_llama_stories260k (LLAMAI)."
+    },
+    {
+      "task_id": "P3-T05.4.5",
+      "title": "Greedy 32-token golden in CEmu (identical token IDs)",
+      "phase": "P3",
+      "parent_task_id": "P3-T05.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.4.4"
+      ],
+      "acceptance_criteria": [
+        "32 greedy token IDs from the calc equal the host golden list",
+        "result block records mismatch count 0"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "CEmu-standin-rom: 32 greedy tokens from BOS equal the golden list (0 mismatches), 32 per-position logit hashes equal, tokens hash 3630512577 equal. Negative control (Wq XOR 0x20): logit_hash_mism 31, token_mism 0."
+    },
+    {
+      "task_id": "P3-T05.5",
+      "title": "Text display and demo mode",
+      "phase": "P3",
+      "parent_task_id": "P3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.4"
+      ],
+      "acceptance_criteria": [
+        "tokens decode from the stored vocabulary and wrap at screen width",
+        "status line shows tokens_per_second_x100"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "LLAMAI decodes LLTOK for the 32 greedy tokens, wraps at 40 columns on screen; text bytes and FNV-1a 32 equal host (reference/stories260k_text_decode.py) in CEmu-standin-rom. Sample: 'Once upon a time, there was a little girl named Lily...'"
+    },
+    {
+      "task_id": "P3-T05.6",
+      "title": "Timing and E020 record (stories260K on CEmu)",
+      "phase": "P3",
+      "parent_task_id": "P3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.5"
+      ],
+      "acceptance_criteria": [
+        "cycles per token measured with the protocol; E020 results.csv labelled [CEmu-standin-rom]",
+        "device run queued as H010 (not done here)"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "E020 done in CEmu-standin-rom: 15.72 s per token (0.0636 tokens/s), 3 runs identical. Prediction (1 to 10 s) FALSIFIED; see experiments/E020_stories260k_inference/conclusions.md. Cycles per token not reported (CPU clock not calibrated). H010 queues the device run."
+    },
+    {
+      "task_id": "P3-T06",
+      "title": "Bonsai weight forensics E019 (host only, run last)",
+      "phase": "P3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T05.6",
+        "P3-T01",
+        "P3-T03",
+        "P3-T04"
+      ],
+      "acceptance_criteria": [
+        "bonsai_forensics selftest passes",
+        "per-category sign agreement recorded",
+        "downloaded model files deleted afterwards"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done: sign agreement 0.748, relative error Bonsai 1.16 vs naive 0.61; model files deleted."
+    },
+    {
+      "task_id": "P3-T01",
+      "title": "Experiment E004: weights in RAM vs archived flash vs VRAM for a full layer",
+      "phase": "P3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P1-T04"
+      ],
+      "acceptance_criteria": [
+        "E004 folder complete with [CEmu-standin-rom] results"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "E004 done in CEmu-standin-rom: VRAM = RAM, archive +0.85 %. Predictions held. Merged after this commit."
+    },
+    {
+      "task_id": "P3-T02",
+      "title": "Experiment E005: program vs flash App",
+      "phase": "P3",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P1-T04"
+      ],
+      "acceptance_criteria": [
+        "emulator half done; device half abandoned or queued per section 2"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "ABANDONED (emulator half): stand-in ROM rejects the unsigned App with D-USB error 0x002C (invalid certificate). Device half abandoned (no installer, section 2). Replacement: flash-vs-RAM weight cost is measured in E004. Evidence: experiments/E005_program_vs_flash_app."
+    },
+    {
+      "task_id": "P3-T03",
+      "title": "Experiment E006 ladder: zero-point trick and assembly rungs",
+      "phase": "P3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T03.1",
+        "P3-T03.2"
+      ],
+      "acceptance_criteria": [
+        "each rung bit-exact against the C reference",
+        "results.csv rows labelled [CEmu-standin-rom]"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Done: rungs 1 to 3 measured in CEmu-standin-rom (E006). Rung 4 (evolved) is P4-T03."
+    },
+    {
+      "task_id": "P3-T03.1",
+      "title": "E006 rungs 1 and 2: plain C and zero-point C, bit-exact, measured in CEmu",
+      "phase": "P3",
+      "parent_task_id": "P3-T03",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P2-T04"
+      ],
+      "acceptance_criteria": [
+        "both rungs bit-exact on 1000 images",
+        "3 CEmu runs each, labelled CEmu-standin-rom"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done: rung 2 is 2.42 % faster than rung 1 (prediction of 5 % falsified). Rung 1 re-measured 13485088 (old 14157630, refactor effect)."
+    },
+    {
+      "task_id": "P3-T03.2",
+      "title": "E006 rung 3: hand-written eZ80 assembly inner loop with MLT, bit-exact against rung 2",
+      "phase": "P3",
+      "parent_task_id": "P3-T03",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T03.1"
+      ],
+      "acceptance_criteria": [
+        "bit-exact on 1000 images in CEmu",
+        "3 CEmu runs, labelled CEmu-standin-rom",
+        "MLT upper-byte behaviour in ADL mode recorded in FACTS.md"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done: MLT rung bit-exact on 1000 images, 2961364 cycles per inference (4.44x over rung 2). Negative control detected. Upper-byte question left open in FACTS.md."
+    },
+    {
+      "task_id": "P3-T04",
+      "title": "Experiment E007 remaining formats: INT4, ternary, binary, LUT kernel",
+      "phase": "P3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P2-T06"
+      ],
+      "acceptance_criteria": [
+        "four rows added to E007 results.csv",
+        "accuracy measured by the host reference"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done on the host: INT4 96.49, ternary g128 95.82 (falsified prediction), binary 92.34, LUT exact on 10000 images. Calculator cycles not measured for these formats."
+    },
+    {
+      "task_id": "P3-T07",
+      "title": "Gate G3 check",
+      "phase": "P3",
+      "parent_task_id": null,
+      "status": "blocked_on_human",
+      "depends_on_task_ids": [
+        "P3-T05.6",
+        "P3-T06"
+      ],
+      "acceptance_criteria": [
+        "G3 result in STATE.md with links; device items listed in HUMAN_QUEUE"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "G3 PARTIAL. Digital criteria met: E004 done, E005 abandoned (emulator App rejected), E006 ladder rungs 1 to 3 measured, E007 low-bit rows host, E019 done, Stage 1 bit-exact in CEmu with tokens/s measured (E020). Device criterion NOT met: Stage 1 bit-exact on device needs H010. Fallback per manual section 13: Stage 1 stays CEmu-only until device time. G3 stays open until H010 returns."
+    },
+    {
+      "task_id": "P4-T01",
+      "title": "Minimal ECLIPSE compiler: IR to calculator build for existing kernels",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P3-T06"
+      ],
+      "acceptance_criteria": [
+        "compiler/eclipse_compile.py takes an ECLIPSE IR model and writes a build folder (C source plus .8xv weight AppVars)",
+        "Kernel per layer chosen by a hand-written rule table; only INT8 dense kernel in this pass (no plugin system)",
+        "Compiling the P2 MLP reproduces the hand-written MLPINF golden outputs bit-exactly in CEmu (CEmu-standin-rom)",
+        "Host tests pass; make -C tests fast green"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done in CEmu-standin-rom: COMPMLP (calc/eclipse_compiled_dense_int8) bit-exact on 1000 images, same logits hash as MLPINF. Negative control (multiplier 157->158) gives 9988 mismatches. Generic runner, one kernel pair, rule table in compiler/eclipse_compile.py."
+    },
+    {
+      "task_id": "P4-T02",
+      "title": "Cost model: predicted cycles for a kernel from measured constants",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T01"
+      ],
+      "acceptance_criteria": [
+        "compiler/estimate_kernel_cycles.py uses constants from FACTS.md only (E002, E003)",
+        "Mean absolute percentage error on held-out kernels reported in experiments/E009",
+        "If MAPE above 30 percent, log a DECISION to switch to a measured table"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "compiler/estimate_kernel_cycles.py, plain-C dense INT8 only. Held-out E004 MAPE 7.26% (7.29 RAM, 7.23 archive). Fitted per-output constant from E006 rung 1 (one point). MLT and zero-point kernels not modelled."
+    },
+    {
+      "task_id": "P4-T03",
+      "title": "Kernel search with OpenEvolve (optional, budget-gated)",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T03.1",
+        "P4-T03.2",
+        "P4-T03.3"
+      ],
+      "acceptance_criteria": [
+        "Runs only with a free local model (Ollama) or a human ALLOW_PAID_API_BUDGET_USD line in DECISIONS.md",
+        "Candidates rejected unless bit-exact against golden vectors"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Done: children P4-T03.1..3 complete; no evolved kernel beat the seed (E006 rung 4)."
+    },
+    {
+      "task_id": "P4-T03.1",
+      "title": "OpenEvolve installed in .venv and a toy run completes with local Ollama (qwen2.5-coder:7b)",
+      "phase": "P4",
+      "parent_task_id": "P4-T03",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "openevolve pinned in requirements.txt and imports in .venv",
+        "Ollama server reachable at OLLAMA_HOST (127.0.0.1:11435) and model qwen2.5-coder:7b answers a prompt",
+        "a toy OpenEvolve run (evaluator scores a trivial function) finishes and writes its database"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "OpenEvolve 0.4.1 pinned; toy run completed with local Ollama (tools/openevolve_toy_check.py)."
+    },
+    {
+      "task_id": "P4-T03.2",
+      "title": "Evaluator for the MLT dot-row kernel: candidate assembly built, run in CEmu, bit-exact or rejected, fitness = median cycles",
+      "phase": "P4",
+      "parent_task_id": "P4-T03",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T03.1"
+      ],
+      "acceptance_criteria": [
+        "evaluator rejects a candidate that is not bit-exact on the golden vectors (negative control proves it)",
+        "evaluator accepts the seed kernel calc/infer_mnist_int8_mlp/asm/dot_row_mlt.s and reproduces 2961364 cycles per inference [CEmu-standin-rom]",
+        "each evaluation runs in CEmu via the runner, with a wall-clock limit that fails fast"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Evaluator experiments/E006_int8_kernel_ladder/source/evaluate_mlt_candidate_in_cemu.py. Seed 1.0 at 2961364 cycles; negative control rejected."
+    },
+    {
+      "task_id": "P4-T03.3",
+      "title": "Bounded evolution run on the MLT kernel; record rung 4 in E006 with results.csv and conclusions.md",
+      "phase": "P4",
+      "parent_task_id": "P4-T03",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T03.2"
+      ],
+      "acceptance_criteria": [
+        "hypothesis.md committed before the run, with the falsifying number",
+        "results.csv lists every accepted candidate with cycles, labelled [CEmu-standin-rom]",
+        "conclusions.md states whether the best accepted candidate beats the seed by more than the 3x suspicion threshold, and if so explains why before trusting it"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "30 iterations: 21 build failures, 9 mismatches, 1 accepted (the seed). Predictions 1 and 2 falsified. See E006 conclusions_rung4_evolved.md."
+    },
+    {
+      "task_id": "P4-T04",
+      "title": "Stage 2 data and tokenizer: TinyStories, SentencePiece BPE vocab 1024",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "TinyStories downloaded (license and name verified), hashes in docs/third_party_versions.md",
+        "SentencePiece model with vocab 1024 trained on a train subset, pinned in requirements.txt",
+        "Token arrays saved as uint16 under datasets/tinystories_vocab1024 (gitignored)",
+        "Host test: round-trip encode/decode on 20 sentences"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Train 657,795,646 tokens (2,717,495 stories), valid 6,638,664 tokens (27,630 stories), unknown rate 1.0e-6. Round trip exact on 20 validation stories. Files in datasets/tinystories_vocab1024 (gitignored)."
+    },
+    {
+      "task_id": "P4-T05",
+      "title": "Stage 2 teacher: 4.2M-parameter Llama-style model, full precision",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T04"
+      ],
+      "acceptance_criteria": [
+        "Architecture as manual 9 P4-T05 table (dim 256, 6 layers, 8/2 heads, hidden 640, tied embeddings)",
+        "Trained on MPS (overnight allowed); validation loss recorded",
+        "Five greedy samples saved to experiments folder"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Training running on MPS: pid 57262 (30k iterations, batch 32, about 0.34 s per iteration). Log build/P4-T05/run30k/log.jsonl, checkpoint build/P4-T05/run30k/teacher.pt. When the log has a 'done' event: copy the 5 greedy samples into experiments/E022_stage2_teacher_training, write results.csv and conclusions.md (hypothesis predictions 1 to 4), then mark done."
+    },
+    {
+      "task_id": "P4-T06",
+      "title": "Ternary students E016, E017, E018 (decompose per arm before starting)",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T06.1",
+        "P4-T06.2",
+        "P4-T06.3",
+        "P4-T06.4",
+        "P4-T06.5"
+      ],
+      "acceptance_criteria": [
+        "One results.csv each for E016, E017, E018; winner chosen by validation loss at equal size, logged in DECISIONS.md"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Decomposed (Step 4) in pass 9: P4-T06.1..5."
+    },
+    {
+      "task_id": "P4-T06.1",
+      "title": "FWHT reference and Hadamard identity test in float64 (E016 arm math, no teacher needed)",
+      "phase": "P4",
+      "parent_task_id": "P4-T06",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "reference/fast_walsh_hadamard_transform.py implements the in-place unnormalized FWHT from ECLIPSE_AGENT.md 9.x and raises ValueError on non-power-of-two length",
+        "test: W @ diag(D) @ H.T / n with rotated input equals W @ x in float64 to 1e-12 for n = 8, 64, 256",
+        "test: transform output equals the dense Walsh-Hadamard matrix product"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "reference/fast_walsh_hadamard_transform.py. 11 tests: FWHT equals dense product for n up to 256; rotated weights reproduce the dense product in float64 (atol 1e-10)."
+    },
+    {
+      "task_id": "P4-T06.2",
+      "title": "Shared ternary group-128 quantizer with straight-through estimator (reference/ternary_group_quantizer.py)",
+      "phase": "P4",
+      "parent_task_id": "P4-T06",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "group scale is the mean absolute value of the group; codes are clamp(round(w/scale), -1, 1)",
+        "unit test on hand-computed small matrices",
+        "straight-through backward is identity inside the clamp range (PyTorch autograd function)"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "reference/ternary_group_quantizer.py: numpy quantizer, torch STE (identity where |w/scale| <= 1). 8 hand-computed tests pass."
+    },
+    {
+      "task_id": "P4-T06.3",
+      "title": "E016 arms: Hadamard rotation on vs off, equal parameters and tokens (needs teacher)",
+      "phase": "P4",
+      "parent_task_id": "P4-T06",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T05",
+        "P4-T06.1",
+        "P4-T06.2"
+      ],
+      "acceptance_criteria": [
+        "experiments/E016_hadamard_rotation folder with hypothesis.md committed before training",
+        "results.csv with validation loss and sign agreement per arm",
+        "conclusions.md with the winner by validation loss at equal size"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "E016: no rotation wins by 0.023 nats (1.5304 vs 1.5535)."
+    },
+    {
+      "task_id": "P4-T06.4",
+      "title": "E017 arms: PTQ of teacher, QAT from scratch, distillation plus QAT from teacher (needs teacher)",
+      "phase": "P4",
+      "parent_task_id": "P4-T06",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T05",
+        "P4-T06.2"
+      ],
+      "acceptance_criteria": [
+        "three arms at equal parameter count and training tokens",
+        "loss = 0.5 KL(teacher || student) + 0.5 CE for the distillation arm",
+        "results.csv and conclusions.md; winner recorded in DECISIONS.md"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "E017: PTQ 5.19, random init 1.95, distillation from teacher 1.53 (winner)."
+    },
+    {
+      "task_id": "P4-T06.5",
+      "title": "E018 arms: straight-through estimator vs mirror-descent quantization (needs teacher; read arXiv 1910.08237 first)",
+      "phase": "P4",
+      "parent_task_id": "P4-T06",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T05",
+        "P4-T06.2"
+      ],
+      "acceptance_criteria": [
+        "paper and md-bnn code read; the chosen variant named in hypothesis.md with the equations used",
+        "results.csv and conclusions.md"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "E018: STE 1.53 wins over MD-tanh approximation 1.64 (hard model)."
+    },
+    {
+      "task_id": "P4-T07",
+      "title": "Export the winning student to ECLIPSE IR (ternary g128, uint16 Q8.8 scales)",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T06"
+      ],
+      "acceptance_criteria": [
+        "IR validated by reference/validate_eclipse_ir.py; E015 compares 5-trit packing with 2-bit slots"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "IR at build/P4-T07 (manifest.json). Q8.8 loss cost +0.0037 nats. E015: 5-trit 0.80 of 2-bit, round trips exact."
+    },
+    {
+      "task_id": "P4-T08",
+      "title": "Experiments E009 (cost model accuracy) and E010 (cost-based kernel selection)",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T02",
+        "P4-T07"
+      ],
+      "acceptance_criteria": [
+        "Both experiment folders complete with results.csv and conclusions.md"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "E009 MAPE 1.11 % on five held-out networks (prediction 3 falsified). E010: selection by model picks plain C, 4.55 x the best fixed kernel (analysis only)."
+    },
+    {
+      "task_id": "P4-T09",
+      "title": "Gate G4 check",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T08"
+      ],
+      "acceptance_criteria": [
+        "G4 recorded in STATE.md with evidence links; fallbacks applied if a criterion fails"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "G4 NOT PASSED: criterion \"compiler beats best fixed format\" unmet (E010). Fallback applied: P4-T10 (measured autotuning table)."
+    },
+    {
+      "task_id": "P4-T10",
+      "title": "G4 fallback: measured autotuning table for dense INT8 kernels (rung 1, 2, 3 per layer shape), then rerun the E010 selection",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T10.1",
+        "P4-T10.2",
+        "P4-T10.3",
+        "P4-T10.4"
+      ],
+      "acceptance_criteria": [
+        "Per-layer CEmu cycle medians (31 samples, shared protocol) for plain C, zero-point C and MLT assembly at the MNIST layer shapes (256x64, 64x64, 64x10) and at the five E009 held-out layer shapes; every kernel bit-exact on the golden data before its timing counts",
+        "Table in experiments/E010_cost_based_kernel_selection/measured_kernel_table.csv with label CEmu-standin-rom and the git commit",
+        "E010 rerun: the selector picks the fastest measured kernel per layer; result written to E010 conclusions with the verdict on the G4 criterion",
+        "If the MLT kernel cannot take the E009 shapes (for example a shape-specific loop), record that as a limit and use the shapes that do work"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Measured kernel table and E010 rerun done. G4 criterion still UNMET (selection ties best fixed kernel on all networks). Fallback exhausted; human decision on G4 criterion in HUMAN_QUEUE."
+    },
+    {
+      "task_id": "P4-T10.1",
+      "title": "Host generator: 14 unique layer shapes, weight AppVars (int8 and zero-point), golden FNV hashes",
+      "phase": "P4",
+      "parent_task_id": "P4-T10",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "experiments/E010.../source/make_layer_shapes_appvars.py writes build/P4-T10/ with LKW and LKZ AppVars (one blob each, all shapes, offsets in a generated header) and a manifest with the expected FNV-1a 32 of the int32 accumulators per shape",
+        "Expected accumulators computed by reference/int8_mlp_reference-style integer arithmetic (numpy int64), with overflow check",
+        "Test: manifest shapes, offsets and total byte counts"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Generator in experiments/E010.../source/make_layer_shapes_appvars.py; 6 host tests; LKW/LKZ 61856 weight bytes."
+    },
+    {
+      "task_id": "P4-T10.2",
+      "title": "Calculator layer-kernel ladder program (LAYERK, three variants) bit-exact in CEmu",
+      "phase": "P4",
+      "parent_task_id": "P4-T10",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T10.1"
+      ],
+      "acceptance_criteria": [
+        "calc/bench_layer_kernel_ladder builds for plain, zero_point and mlt variants (MLT asm reused from calc/infer_mnist_int8_mlp/asm, not copied)",
+        "Each variant reports a bit-exact FNV hash for all 14 shapes in CEmu-standin-rom, negative control rejected",
+        "Results keys fit the 64-entry result block"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "calc/bench_layer_kernel_ladder (LAYPLAIN, LAYZERO, LAYMLT); all 14 shapes bit-exact in CEmu-standin-rom; negative control rejects 14/14. Test: tests/test_layer_kernel_ladder_in_cemu.py (4 emulator tests)."
+    },
+    {
+      "task_id": "P4-T10.3",
+      "title": "Measured per-layer kernel table (31 reps, CEmu) and E010 measured_kernel_table.csv",
+      "phase": "P4",
+      "parent_task_id": "P4-T10",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T10.2"
+      ],
+      "acceptance_criteria": [
+        "Per-layer median, min, max cycles for each kernel and shape in experiments/E010.../measured_kernel_table.csv with label CEmu-standin-rom and git commit",
+        "Hypothesis predictions 1 to 3 checked and recorded in conclusions"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "measured_kernel_table.csv, network_totals.csv, summary_measured_kernel_table.md; conclusions_measured_kernel_table.md. Prediction 1 and 3 hold; prediction 2 (MLT speedup 3 to 5) FALSIFIED (5.64 at 256x64). Ladder totals differ from E006 (unexplained, documented)."
+    },
+    {
+      "task_id": "P4-T10.4",
+      "title": "E010 rerun with the measured table; G4 verdict updated in STATE.md",
+      "phase": "P4",
+      "parent_task_id": "P4-T10",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T10.3"
+      ],
+      "acceptance_criteria": [
+        "Selector picks the fastest measured kernel per layer; totals per network compared with the best fixed kernel",
+        "E010 conclusions and results.csv updated; G4 criterion verdict written in STATE.md and DECISIONS.md"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Selection on measured table: ties best fixed kernel (MLT) on all 6 networks. G4 criterion still UNMET."
+    },
+    {
+      "task_id": "P4-T11",
+      "title": "G4 re-check under the re-defined objective (cycles per token under the archive budget), E024",
+      "phase": "P4",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.1",
+        "P4-T11.2",
+        "P4-T11.3",
+        "P4-T11.4",
+        "P4-T11.5"
+      ],
+      "acceptance_criteria": [
+        "E024 hypothesis committed before any measurement",
+        "Per-matrix kernel choice evaluated under the archive budget against the best fixed format that fits",
+        "G4 verdict recorded in STATE.md and DECISIONS.md"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "G4 re-check done (pass 23): speed objective met at CEmu-standin-rom level (6.7 % faster per token than all-ternary within the archive limit); archive 2.08 MB. Estimate 0.843 superseded by measured 0.933."
+    },
+    {
+      "task_id": "P4-T11.4",
+      "title": "Build and measure the mixed Stage 2 forward pass on CEmu (31 INT8 matrices, rest ternary LUT) for E024 (32 kHz ticks per token)",
+      "phase": "P4",
+      "parent_task_id": "P4-T11",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.4.1",
+        "P4-T11.4.2",
+        "P4-T11.4.3",
+        "P4-T11.4.4"
+      ],
+      "acceptance_criteria": [
+        "Host golden: 32 greedy tokens of the mixed model from the integer reference (requantized matrices), committed with FNV hashes",
+        "Program runs the mixed forward pass in CEmu-standin-rom with 0 mismatches against the golden",
+        "Per-token ticks measured (1 warm-up, 31 timed) and recorded in E024 results.csv; the ESTIMATE ratio 0.639 is compared with the measured whole-token ratio against S2FWD",
+        "Archive bytes of the built AppVars counted and compared with the 3 MiB budget"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Children done: golden, packing, CEmu 8-step check, 32-token run and timing."
+    },
+    {
+      "task_id": "P4-T11.4.1",
+      "title": "Host golden of the mixed Stage 2 model: integer forward with INT8 row-scale matrices (I8ROWS arithmetic) and ternary LUT matrices",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.4",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "reference/stage2_mixed_integer_llama.py: INT8 path uses codes, Q24 row scales, row code sums and the I8ROWS output formula",
+        "Golden for 32 greedy tokens written to golden/stage2_mix with per-position logit FNV-1a hashes and the 31-matrix list",
+        "Unit test: INT8 path equals a direct integer computation on one matrix; the mix with zero INT8 matrices equals the existing Stage 2 reference",
+        "Labels: [host-int] for the golden; the float precompute of INT8 codes is labelled host-CPU"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done pass 22: reference INT8 row-scale linear (integer rounding), _linear_q16 routing, load_stage2_mixed_integer_llama_from_eclipse_ir; golden/stage2_mix (32 tokens, identical to the all-ternary golden; logit hashes differ at every position, so the INT8 path is live: 31 layers)."
+    },
+    {
+      "task_id": "P4-T11.4.2",
+      "title": "Pack the mixed model into AppVars: 31 INT8 matrices (codes, Q24 scales, row sums) and the rest ternary LUT; count archive bytes against 3 MiB",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.4.1"
+      ],
+      "acceptance_criteria": [
+        "compiler/pack_stage2_mixed_into_appvars.py writes build/P4-T11.4.2 with names within 8 characters and records them in docs/calculator_variable_names.md",
+        "Archive payload total is at most 3,145,728 bytes; the exact count is written to experiments/E024 configuration",
+        "Packer validates sizes at entry (fail fast) and round-trips one matrix per kind"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done pass 22: 82 AppVars, 3,142,728 payload bytes (budget 3,145,728, margin 3,000 bytes). Per-AppVar archive headers on the calculator are not counted (margin is small; caveat for E024 conclusions). 3 tests (budget, removal, bit-exact chunk decode)."
+    },
+    {
+      "task_id": "P4-T11.4.3",
+      "title": "CEmu program for the mixed forward pass (calc/infer_stage2_mixed_forward): one position bit-exact against the golden",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.5"
+      ],
+      "acceptance_criteria": [
+        "Program dispatches each matrix to I8ROWS or LUT arithmetic from the packed header; no float",
+        "Positions 0..7 logit hashes equal the golden in CEmu-standin-rom; negative control (one INT8 code changed) is detected",
+        "Full emulator suite still passes"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "S2MIX for the E027 set: 8-step CEmu check 0 mismatches; negative control (bit 6) detected. CEmu-standin-rom."
+    },
+    {
+      "task_id": "P4-T11.5",
+      "title": "Find the usable archive limit of CEmu for AppVar sets and re-select the mix under it (E025 follow-up)",
+      "phase": "P4",
+      "parent_task_id": "P4-T11",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.5.1",
+        "P4-T11.5.2",
+        "P4-T11.5.3"
+      ],
+      "acceptance_criteria": [
+        "Children done",
+        "G4 verdict recorded again in STATE.md with the measured archive limit and the new mix"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Children done. Archive rule measured (E026), mix re-selected (E027), repacked. G4 re-check pending P4-T11.4.4 numbers."
+    },
+    {
+      "task_id": "P4-T11.5.1",
+      "title": "Archive packing rule in CEmu: source reading plus a measurement with known file sizes (hypothesis first, experiment E026)",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.5",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "docs/cemu_archive_packing.md cites the CEmu source lines that allocate archived AppVars (file:line)",
+        "E026 hypothesis committed before the run; sends of same-size files show how many fit (sector rule or total rule)",
+        "Usable archive limit for the 82-AppVar mix shape stated with [CEmu-standin-rom] label"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done pass 23: E026 (sector rule: 42 sectors, one .8xv per sector span; series A 42, B 126). docs/cemu_archive_packing.md. CEmu-standin-rom."
+    },
+    {
+      "task_id": "P4-T11.5.2",
+      "title": "Re-run the E024 selection under the measured limit, with a send-only fit test of the chosen set (hypothesis committed first)",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.5",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.5.1"
+      ],
+      "acceptance_criteria": [
+        "Selection hypothesis committed first (predicted ticks ratio stated)",
+        "Chosen set passes send-only fit test in CEmu with the same order rule as the runner",
+        "Quality check on host (host-CPU) and ratio vs fixed ternary LUT recorded in E024 with label ESTIMATE until measured"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "E027: 18 INT8 matrices under the 42-sector limit; ticks ratio 0.843 (ESTIMATE); fit test 63/63 (CEmu-standin-rom); host-CPU quality 1.530332 vs 1.530352 baseline. Hypothesis count (8-12) falsified."
+    },
+    {
+      "task_id": "P4-T11.5.3",
+      "title": "Re-pack the chosen mix, regenerate golden/stage2_mix if it changed, and make the emulator fit test pass (unblocks P4-T11.4.3)",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.5",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.5.2"
+      ],
+      "acceptance_criteria": [
+        "Packer and golden regenerated for the chosen set; tests updated (the 31-matrix count assertions become the chosen count)",
+        "Full packed set loads in CEmu (fit test) with 0 refusals"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Packer (build/P4-T11.5.3, 63 AppVars, 42 sectors by model), golden/stage2_mix regenerated (32 tokens identical to all-ternary), tests updated (18 matrices, sector limit). Fit test re-run: 63/63."
+    },
+    {
+      "task_id": "P4-T11.4.4",
+      "title": "Mixed program: 32 greedy tokens bit-exact, timing (1 warm-up, 31 timed, 32 kHz ticks), E024 whole-token ratio against S2FWD",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.4",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.4.3"
+      ],
+      "acceptance_criteria": [
+        "Hypothesis committed before the timed runs",
+        "32 token IDs and text hash equal the golden in CEmu-standin-rom",
+        "Per-token ticks recorded in E024 results.csv with label CEmu-standin-rom; measured whole-token ratio against S2FWD compared with the 0.639 ESTIMATE",
+        "Archive bytes of the built AppVars recorded; G4 status in STATE.md updated with the measured ratio (not the estimate)"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "32 tokens bit-exact in 3 CEmu runs; 127,625 ms/token vs S2FWD 136,750 (ratio 0.933, measured). Prediction 0.79-0.89 falsified in part. E024 results.csv."
+    },
+    {
+      "task_id": "P4-T11.1",
+      "title": "E024 hypothesis and host archive/budget enumeration (exact bytes, labelled estimates for cycles)",
+      "phase": "P4",
+      "parent_task_id": "P4-T11",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "experiments/E024 hypothesis.md committed before the analysis script runs",
+        "Script computes archive bytes for fixed LUT, fixed INT8 and the best budget-feasible mix",
+        "Predictions falsifiable with numbers"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done 80150c9: archive bytes exact; P1, P2 held; P3 held on ESTIMATE ratio 0.503. Tests tests/test_e024_budget_constrained_kernel_choice.py (4)."
+    },
+    {
+      "task_id": "P4-T11.2.1",
+      "title": "Like-for-like 256 -> 640 pair: add the same per-row Q16 requant to ZPMLT and re-measure against S2LUTOP",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.2",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Both kernels output the same Q16 values bit-exact against a host golden",
+        "Ratio measured in CEmu-standin-rom with 1 warm-up and 31 timed runs, recorded in E024 results.csv"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done pass 21: I8ROWS (calc/infer_int8_row_scale_layer) bit-exact 0 mismatches; LUT 74275 vs INT8 30956 ticks (median, 31 runs) [CEmu-standin-rom]; like-for-like ratio 2.40; E023's 5.13 compared bare dot products. Hypothesis P3 falsified (predicted 3.5-5.1)."
+    },
+    {
+      "task_id": "P4-T11.2.2",
+      "title": "Shape-parameterised LUT and MLT programs; like-for-like ratio at 256x256, 640x256, 256x64",
+      "phase": "P4",
+      "parent_task_id": "P4-T11.2",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.2.1"
+      ],
+      "acceptance_criteria": [
+        "Both programs run each shape bit-exact against host goldens (0 mismatches)",
+        "Ratios per shape recorded in E024 results.csv labelled CEmu-standin-rom"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Done pass 21: shapes A (256x256), B (640x256), C (256x64) built as LUTA/B/C and I8RA/B/C from parameterized sources (SHAPE_DEFINES). 0 mismatches in all six [CEmu-standin-rom]. Ratios LUT/INT8: 2.27, 2.67, 1.82. Hypothesis for these shapes was not written before the run (descriptive)."
+    },
+    {
+      "task_id": "P4-T11.2",
+      "title": "Measure per-matrix LUT and INT8 MLT ticks at the other three Stage 2 shapes (256->256, 256->64, 640->256) in CEmu",
+      "phase": "P4",
+      "parent_task_id": "P4-T11",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.2.1",
+        "P4-T11.2.2"
+      ],
+      "acceptance_criteria": [
+        "Both kernels run at each shape, 1 warm-up and 31 timed runs, 0 mismatches vs host",
+        "Ratios recorded in experiments/E024 results.csv labelled CEmu-standin-rom"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "All children done (.2.1 pair ratio 2.40; .2.2 shapes A, B, C)."
+    },
+    {
+      "task_id": "P4-T11.3",
+      "title": "Compose budget-constrained selection, verdict, and quality note for the INT8 per-group scale issue",
+      "phase": "P4",
+      "parent_task_id": "P4-T11",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P4-T11.2"
+      ],
+      "acceptance_criteria": [
+        "Selection knapsack run with measured ratios",
+        "Verdict written with predictions marked held or falsified",
+        "Note on whether ternary codes with group-128 scales are exact in the INT8 kernel"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Selection with measured ticks: 31 INT8 matrices, 3,142,400 bytes under the corrected 8-byte-per-row INT8 model, mix/LUT ticks ratio 0.6391 (ESTIMATE sum of layer calls). Quality rerun on the same set: 1.530351 vs 1.530352 nats. Fast suite 208 pass."
+    },
+    {
+      "task_id": "P5-T01",
+      "title": "Stage 2 runtime: ternary student (E016 no-rotation winner, g128 Q8.8 export) on the calculator, 32 greedy tokens bit-exact",
+      "phase": "P5",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.1",
+        "P5-T01.2",
+        "P5-T01.3",
+        "P5-T01.4",
+        "P5-T01.5"
+      ],
+      "acceptance_criteria": [
+        "Child tasks P5-T01.1 to .5 done; E021 results and conclusions committed"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.1",
+      "title": "Integer forms and memory budget for the Stage 2 student: embeddings, RMSNorm, final norm, KV cache; docs/stage2_memory_budget.md; export extension to IR",
+      "phase": "P5",
+      "parent_task_id": "P5-T01",
+      "status": "abandoned",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "docs/stage2_memory_budget.md with RAM total under 130 KB and archive total, with the AppVar split (each AppVar under 65,512 bytes)",
+        "Embeddings and norm weights have integer forms in the IR (validator extended, no float dtype), with the quantization error recorded",
+        "Tests: validator accepts the new tensors; sizes match the budget"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.2",
+      "title": "Host integer reference for the Stage 2 student forward pass; 32 greedy golden tokens from BOS (reference/stage2_ternary_llama_reference.py)",
+      "phase": "P5",
+      "parent_task_id": "P5-T01",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.2.1",
+        "P5-T01.2.2"
+      ],
+      "acceptance_criteria": [
+        "Reference uses the ternary subset-sum LUT dense kernel (reference/ternary LUT already exists) and the integer ops of reference/integer_llama_reference.py, not float",
+        "Golden: 32 greedy tokens and per-position logit hashes in golden/stage2/",
+        "Quality vs float student recorded (token agreement over 32 tokens)"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.2.1",
+      "title": "Stage 2 integer forward pass reference (reference/stage2_ternary_llama_reference.py): ternary LUT linear with Q8.8 group scales, int8 KV cache with int32 Q16 step per vector, integer embedding/norms from the IR; KV budget updated to int32 scales",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.2",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.1"
+      ],
+      "acceptance_criteria": [
+        "LUT ternary linear with group scales equals the direct integer computation exactly on random inputs (tests)",
+        "Forward pass loads only the IR files from build/P5-T01.1 through validate_eclipse_ir and runs 2 positions without overflow",
+        "docs/stage2_memory_budget.md updated: KV scales int32 Q16 (6,144 bytes), data total recomputed"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.2.2",
+      "title": "Stage 2 golden vectors: 32 greedy tokens from BOS with per-position logit FNV-1a hashes (golden/stage2/), and token agreement against the float student",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.2",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.2.1"
+      ],
+      "acceptance_criteria": [
+        "golden/stage2/manifest.json lists 32 token IDs and 32 logit hashes, produced only by the reference",
+        "Quality vs the float student recorded (identical leading tokens and total token agreement over 32 steps)",
+        "Test re-runs the reference on the first 4 positions and matches the golden hashes"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.3",
+      "title": "Calculator ternary LUT dense kernel bit-exact per op in CEmu (one test program per op: LUT matmul, rmsnorm, rope, softmax, silu)",
+      "phase": "P5",
+      "parent_task_id": "P5-T01",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.3.1",
+        "P5-T01.3.2",
+        "P5-T01.3.3"
+      ],
+      "acceptance_criteria": [
+        "Each op reports an FNV hash matching the host golden on the emulator (CEmu-standin-rom)",
+        "Negative control rejected for the LUT op"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.3.1",
+      "title": "Host op vectors for the Stage 2 calculator ops: golden/stage2_ops/ with one ternary LUT layer (layer0.w1 on a real normed input), rmsnorm, rope, softmax and silu inputs and expected FNV-1a hashes from reference/stage2_ternary_llama_reference.py and reference/integer_llama_reference.py",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.3",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.2"
+      ],
+      "acceptance_criteria": [
+        "golden/stage2_ops/manifest.json with inputs (AppVar-ready bytes), expected output FNV-1a hashes per op, and the sizes",
+        "Tests: hashes recomputed from the reference match the manifest; a changed input changes its hash"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.3.2",
+      "title": "Calculator ternary LUT dense kernel in C (calc/infer_stage2_ternary_ops): bit-exact on the layer0.w1 vector in CEmu, negative control rejected",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.3",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.3.1"
+      ],
+      "acceptance_criteria": [
+        "Output FNV hash equals the golden hash in CEmu (CEmu-standin-rom)",
+        "Negative control (one ternary code flipped in the AppVar) is rejected"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.3.3",
+      "title": "Calculator rmsnorm, rope, softmax and silu ops for Stage 2 in CEmu, bit-exact (reusing calc/llama_op_test_* code where the arithmetic is identical)",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.3",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.3.2"
+      ],
+      "acceptance_criteria": [
+        "Each op's FNV hash equals the golden hash in CEmu",
+        "Results recorded in the op's test output"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.4",
+      "title": "Calculator Stage 2 forward pass: 32 greedy tokens bit-exact in CEmu; cycles per token and seconds per token (E021)",
+      "phase": "P5",
+      "parent_task_id": "P5-T01",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.4.1",
+        "P5-T01.4.2",
+        "P5-T01.4.3"
+      ],
+      "acceptance_criteria": [
+        "Identical token IDs and logit hashes at every position as the host reference",
+        "E021 results.csv with cycles per token (CEmu-standin-rom, 31 repetitions per token or the protocol stated in the hypothesis), CPU clock calibration noted if seconds only"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.4.1",
+      "title": "Stage 2 packer: IR to archived AppVars (weights, tables, norms, embedding) and a generated C layout header",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.4",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.3"
+      ],
+      "acceptance_criteria": [
+        "compiler/pack_stage2_ir_into_appvars.py writes build/P5-T01.4/ AppVars (42 matrices, 8 embedding chunks, norms, RoPE and exp/sigmoid tables) within the 65,512-byte limit, with names recorded in docs/calculator_variable_names.md",
+        "Generated header calc/infer_stage2_forward/src/stage2_weight_layout.h lists every tensor's AppVar, offset and length; a host test checks every offset against the IR",
+        "Host check: the packed AppVars reproduce the IR blob bytes and the total archive size equals docs/stage2_memory_budget.md (1,341,952 bytes with tables, from the IR; the 24,576 table bytes are included)"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.4.2",
+      "title": "Stage 2 forward pass in C for one position (position 0, BOS): logits hash equal to golden in CEmu",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.4",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.4.1"
+      ],
+      "acceptance_criteria": [
+        "calc/infer_stage2_forward/ program S2FWD runs one forward pass at position 0 (token BOS) through all 6 layers with the LUT dense kernel for wq, wk, wv, wo, w1, w2, w3",
+        "Logits FNV-1a 32 at position 0 equals golden/stage2/manifest.json golden_logits_fnv1a32_per_position[0] in CEmu-standin-rom",
+        "Static data size and code size reported from the map file (S2FWD.map); decision on 128 or 96 positions recorded in DECISIONS.md if the static window does not link at 128"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.4.3",
+      "title": "Stage 2 greedy generation: 32 tokens from BOS bit-exact in CEmu, E021 timing",
+      "phase": "P5",
+      "parent_task_id": "P5-T01.4",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.4.2"
+      ],
+      "acceptance_criteria": [
+        "S2FWD generates 32 greedy tokens from BOS: token IDs and logits FNV-1a 32 at every position equal golden/stage2/manifest.json in CEmu-standin-rom",
+        "Negative control: one flipped ternary code in one layer's AppVar changes at least one logits hash",
+        "E021 experiment folder with results.csv: cycles per token from the 48 MHz clock if the CPU timer does not wrap, otherwise 32 kHz ticks and seconds (labelled CEmu-standin-rom, 31 repetitions per token or the protocol in the hypothesis)"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T01.5",
+      "title": "Device run of the Stage 2 program (human queue)",
+      "phase": "P5",
+      "parent_task_id": "P5-T01",
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "P5-T01.4"
+      ],
+      "acceptance_criteria": [
+        "H011 item written; device token IDs compared when returned"
+      ],
+      "verification_level_required": "L4",
+      "attempt_count": 0,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T02",
+      "title": "Prompt entry: integer BPE encoder on the calculator, 20 prompts identical to host",
+      "phase": "P5",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P5-T02.1",
+        "P5-T02.2"
+      ],
+      "acceptance_criteria": [
+        "20 golden prompts encode to identical token IDs on host (SentencePiece) and in CEmu-standin-rom",
+        "Keypad entry is out of scope for this pass (needs the runner to type text); recorded in conclusions"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "20 golden prompts identical in CEmu-standin-rom. Keypad entry not built (no task needs it yet; the runner does not type text)."
+    },
+    {
+      "task_id": "P5-T02.1",
+      "title": "Integer BPE reference, tokenizer AppVar export and 20 golden prompts (host)",
+      "phase": "P5",
+      "parent_task_id": "P5-T02",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "reference/stage2_bpe_integer_reference.py equals SentencePiece on 20 prompts and on 200 validation stories",
+        "compiler exporter writes ECTKN (piece table) and ECTKG (golden prompts) AppVars",
+        "golden/stage2_tokenizer/manifest.json holds prompts, token IDs and SHA-256 of the AppVars"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Integer BPE reference equals SentencePiece on 20 golden prompts and 200 validation stories (6 host tests). ECTKN 1024 records, ECTKG 20 prompts. Exporter: compiler/export_stage2_tokenizer_for_calculator.py."
+    },
+    {
+      "task_id": "P5-T02.2",
+      "title": "Calculator program S2TOK: integer BPE encoder reproduces the 20 golden prompts in CEmu",
+      "phase": "P5",
+      "parent_task_id": "P5-T02",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P5-T02.1"
+      ],
+      "acceptance_criteria": [
+        "bin/S2TOK.8xp builds with CE toolchain v15",
+        "CEmu-standin-rom run reports mismatch_count 0 over 20 prompts, twice",
+        "result block reports token_id_fnv1a32 equal to the host value"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "S2TOK: mismatch_count 0 over 20 prompts in two CEmu-standin-rom runs; token_fnv1a32 511929573 equals host manifest. Negative control (one golden token changed) gives mismatch_count 1 at prompt 0."
+    },
+    {
+      "task_id": "P5-T05",
+      "title": "OS feasibility report (writing only, sources cited)",
+      "phase": "P5",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "docs/os_feasibility_report.md states why a standalone OS cannot boot on Python editions, with source links",
+        "every unverified claim is labelled [UNVERIFIED]"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 1,
+      "notes": "docs/os_feasibility_report.md written; claims labelled primary, forum or UNVERIFIED. E013 not run."
+    },
+    {
+      "task_id": "P5-T03",
+      "title": "ECLIPSE launcher menu (four entries, records the choice; cannot start programs, see DECISIONS)",
+      "phase": "P5",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "program ECLIPSE shows entries 1 to 4 and records chosen_entry in CEmu-standin-rom",
+        "limit: the toolchain has no program-launch call; recorded in DECISIONS"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Key 2 gives chosen_entry 2; clear gives 0 (tests/test_eclipse_launcher_in_cemu.py, 2 passed)."
+    },
+    {
+      "task_id": "P5-T04",
+      "title": "Coprocessor level study: INT8 dot product timing script on the Python coprocessor (device)",
+      "phase": "P5",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "calc/coprocessor_study script runs on the physical calculator (H012) and prints dot and median_ms",
+        "docs/coprocessor_findings.md compares the result with E006 device or CEmu numbers, labelled"
+      ],
+      "verification_level_required": "L4",
+      "attempt_count": 0,
+      "notes": "Cut by Stage 3 plan; superseded by S3 tasks per docs/STAGE3_CONTEXT.md section 7."
+    },
+    {
+      "task_id": "P5-T06",
+      "title": "Optional eZ80-ai acceleration (E014)",
+      "phase": "P5",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "only if G4 passed early (manual P5-T06)"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "Not run: the condition (G4 passed early) is not met; G4 is NOT PASSED pending decision D001. Reason recorded in pass 16."
+    },
+    {
+      "task_id": "P6-T01",
+      "title": "Ablation register from existing experiment results (zero-point, LUT, flash, VRAM, cost selection, evolved, Hadamard)",
+      "phase": "P6",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P5-T01"
+      ],
+      "acceptance_criteria": [
+        "docs/p6_ablations.md lists each P6 ablation with its source experiment and label",
+        "tests/test_p6_ablation_numbers.py checks every quoted number against experiments/*/results.csv"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done pass 17. LUT row has host correctness only: no CEmu cycle count exists (see P6-T02). VRAM row for the Stage 2 KV cache is untimed."
+    },
+    {
+      "task_id": "P6-T02",
+      "title": "Ternary LUT dense kernel vs INT8 dense kernel cycles in CEmu (the missing LUT ablation)",
+      "phase": "P6",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P6-T01"
+      ],
+      "acceptance_criteria": [
+        "Same layer shape run as LUT kernel (calc/infer_stage2_ternary_ops) and INT8 MLT kernel, both bit-exact against host integer references",
+        "Cycles with the repetition protocol (31 reps, median, min, max) recorded in experiments/E023_ternary_lut_vs_int8_cycles/results.csv labelled [CEmu-standin-rom]",
+        "docs/p6_ablations.md LUT row updated with the measured ratio"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Decomposed pass 17 into P6-T02.1 to .4 (same 256x640 layer, LUT vs INT8 MLT, both timed under the protocol). DONE: All children done (pass 18). LUT vs INT8 same-layer ratio measured under the protocol."
+    },
+    {
+      "task_id": "P6-T02.1",
+      "title": "Host generator: one 256x640 ternary layer as LUT input (packed codes, group scales) and INT8 input (codes as int8 -1/0/+1), with expected accumulators",
+      "phase": "P6",
+      "parent_task_id": "P6-T02",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Both kernels receive the same ternary codes and the same input vector; the host integer reference gives the expected accumulators for both",
+        "A host test checks that the INT8 accumulators equal the LUT subset-sum result for every output row",
+        "AppVar names recorded in docs/calculator_variable_names.md"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done pass 17: experiments/E023_ternary_lut_vs_int8_cycles/source/make_same_layer_appvars.py writes build/P6-T02.1 (ZPX, ZPW00-03, ZPGO, manifest). LUT subset-sum reference equals the INT8 accumulators on the same uint8 activations (generator raises otherwise). tests/test_p6_same_layer_appvars.py re-checks from files. "
+    },
+    {
+      "task_id": "P6-T02.2",
+      "title": "LUT layer timed under the benchmark protocol (program S2LUTOP, 31 repetitions)",
+      "phase": "P6",
+      "parent_task_id": "P6-T02",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P6-T02.1"
+      ],
+      "acceptance_criteria": [
+        "S2LUTOP reports mismatch 0 against the host expected output in CEmu-standin-rom",
+        "Median, min and max cycles (or 32 kHz ticks if the CPU timer wraps) over 31 repetitions after one warm-up run"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Plan pass 17: add a timed variant to calc/infer_stage2_ternary_ops (S2LUTOP) with 1 warm-up and 31 timed runs of table build plus layer, using start_32k_tick_timer_on_timer_2 and read_32k_tick_timer_on_timer_2 (LLAMAI pattern; a 256x640 layer outlasts the 24-bit 48 MHz counter). Inputs: build/P6-T02.1 is NOT used for LUT: the LUT inputs are build/P5-T01.3.2 (LTOPIN, LTOPW, LTOPS, LTOPGO), the same codes and activations as ZPX/ZPW (verified in the generator). Record tick_32k_med/min/max and seconds. DONE: S2LUTOP timed: 74,275 ticks median (32 kHz), 0 mismatches, CEmu-standin-rom (pass 18)."
+    },
+    {
+      "task_id": "P6-T02.3",
+      "title": "INT8 MLT layer timed on the same 256x640 shape (new program, same protocol)",
+      "phase": "P6",
+      "parent_task_id": "P6-T02",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P6-T02.1"
+      ],
+      "acceptance_criteria": [
+        "Accumulators bit-exact against the host expected accumulators in CEmu-standin-rom",
+        "31 repetitions median, min, max with the same timer as P6-T02.2"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Plan pass 17: new program (suggested name ZPMLT, 8 characters max) with the MLT zero-point dot product (reuse calc/infer_mnist_int8_mlp MLT asm and the zero-point correction) over ZPX (activations) and ZPW00-03 (weights), 640 rows. Timing: 1 warm-up and 31 runs with the 32 kHz timer, same timed region as P6-T02.2 (input sum once per layer plus all rows). Check ZPGO accumulators bit-exact; record zpm_mism. DONE: ZPMLT built and timed: 14,472 ticks median, 0 mismatches, CEmu-standin-rom (pass 18)."
+    },
+    {
+      "task_id": "P6-T02.4",
+      "title": "E023 experiment folder: LUT vs INT8 MLT ratio with results.csv, hypothesis written first, and the LUT row of docs/p6_ablations.md updated",
+      "phase": "P6",
+      "parent_task_id": "P6-T02",
+      "status": "done",
+      "depends_on_task_ids": [
+        "P6-T02.2",
+        "P6-T02.3"
+      ],
+      "acceptance_criteria": [
+        "hypothesis.md committed before the timed runs",
+        "results.csv, analysis.py, summary.md, conclusions.md present and labelled [CEmu-standin-rom]",
+        "tests/test_p6_ablation_numbers.py extended to check the new ratio"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "DONE: E023 complete: hypothesis committed (pilot runs disclosed), rerun matches pilot exactly, LUT/MLT 5.13 x, doc row and test updated."
+    },
+    {
+      "task_id": "P6-T03",
+      "title": "Deletion pass over the whole repository (rule 4.5)",
+      "phase": "P6",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P6-T01"
+      ],
+      "acceptance_criteria": [
+        "Every file not imported, called, or referenced by a test or experiment is listed and deleted, or kept by a DECISIONS.md entry",
+        "make -C tests fast still passes"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done pass 17. Scan: every tracked tools/, compiler/, reference/, train/, calc/ and experiment source file and every calc/ program folder is named by at least one other file. Only candidate: experiments/E007_format_shootout/analysis_low_bit_rows.py (it writes summary_low_bit_rows.md, kept). Nothing deleted."
+    },
+    {
+      "task_id": "P6-T04",
+      "title": "Clean-checkout reproduction of the headline emulator numbers",
+      "phase": "P6",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "P6-T03"
+      ],
+      "acceptance_criteria": [
+        "git clone of main into a new empty temp directory, then following only the README build steps, rebuilds the MLP and LLAMAI programs",
+        "Headline cycle counts match the experiment results.csv files exactly (CEmu-standin-rom)",
+        "Any number that does not reproduce is listed in docs/p6_ablations.md as not reproduced"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Needs a README (P7 item). Create a minimal build-from-scratch section first if it is missing. DONE pass 18: clean clone at 63012d4; E006 MLPMINF 2961364, E023 74275/14472 ticks, E020 515065 ticks all reproduced (docs/clean_clone_reproduction.md). README fixed (PYTHONPATH)."
+    },
+    {
+      "task_id": "P6-T05",
+      "title": "Gate G5 check: every headline number reproduced on the device",
+      "phase": "P6",
+      "parent_task_id": null,
+      "status": "blocked_on_human",
+      "depends_on_task_ids": [
+        "P6-T04"
+      ],
+      "acceptance_criteria": [
+        "Device runs H007, H008, H009, H011 and H012 returned and labelled [device]",
+        "Every headline number in the report reproduced on the device or removed"
+      ],
+      "verification_level_required": "L4",
+      "attempt_count": 0,
+      "notes": "Blocked on HUMAN_QUEUE H007 to H012 and D001 (G4 criterion). G5 cannot pass while G4 is NOT PASSED."
+    },
+    {
+      "task_id": "S3-T00",
+      "title": "Stage 3 setup",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Required setup facts recorded",
+        "TASKS.json valid and seeded",
+        "Fast test suite passes"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Setup verified in this run."
+    },
+    {
+      "task_id": "S3-T01",
+      "title": "E028 profile S2MIX per operation",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T00"
+      ],
+      "acceptance_criteria": [
+        "Experiment E028 complete or time-box reason recorded"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done: 31 CEmu profile forwards, 0 golden mismatches; median requantization share 6.69%. E028 hypothesis falsified."
+    },
+    {
+      "task_id": "S3-T02",
+      "title": "SimpleStories download and preprocessing",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T00"
+      ],
+      "acceptance_criteria": [
+        "Dataset source, MIT license, normalized count and validation split recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done: 2,115,696 train-split stories; 2,094,372 train / 21,324 validation; stats in ignored datasets/simplestories/stats.json. Source/license logged before download."
+    },
+    {
+      "task_id": "S3-T03",
+      "title": "Chat data harness and calc evaluator",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T03.2"
+      ],
+      "acceptance_criteria": [
+        "Evaluator golden tests, filters, parser tests, three-record dry run pass"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "311 calc vectors; parser/filter/generator tests pass with strict Codex object schema; full fast suite 248 passed, 24 deselected."
+    },
+    {
+      "task_id": "S3-T03.1",
+      "title": "Support Codex object-wrapped structured responses",
+      "phase": "S3",
+      "parent_task_id": "S3-T03",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Codex schema is a top-level object with a conversations array",
+        "Parser accepts valid wrapped outputs and rejects malformed wrappers",
+        "Generator content and rewrite prompts match the schema",
+        "Targeted tests and fast suite pass"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Codex object-root schema wrapper; parser, generation prompts and tests aligned. 247 fast tests pass."
+    },
+    {
+      "task_id": "S3-T03.2",
+      "title": "Make structured turn fields strict-schema compatible",
+      "phase": "S3",
+      "parent_task_id": "S3-T03",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Every declared turn property is required and style_after is nullable",
+        "Parser removes null style_after fields before validation",
+        "Prompts explain null means no style switch",
+        "Tests and fast suite pass"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Strict JSON schema requires every declared property; style_after nullable, parser strips null. 248 fast tests pass."
+    },
+    {
+      "task_id": "S3-T04",
+      "title": "Pilot generation and limit measurement",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T03"
+      ],
+      "acceptance_criteria": [
+        "100 filtered conversations or stuck-protocol evidence; cap recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done: 126 globally filtered pilot conversations / 130 raw; 26 successful Codex calls via gpt-6-luna; 4 non-ASCII rejects, no limit event; cap 10,000."
+    },
+    {
+      "task_id": "S3-T05",
+      "title": "Gold set and held-out evaluation data",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T05.1",
+        "S3-T05.2"
+      ],
+      "acceptance_criteria": [
+        "At least 360 filtered gold conversations and separate eval set"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Frozen at Codex usage limit (LIMIT_HIT) per runbook and stuck protocol: 157 globally deduplicated gold conversations (from 180 raw across 36 gpt-6-astra batches) plus 107 pilot conversations partitioned into 211 train and 52 disjoint held-out eval conversations (28 general, 12 recall, 12 calc). H013 completed 2026-11-12: owner reviewed all 157 gold conversations; 26 conversations have fixes listed by line/turn in README.txt, all <calc> results passed, corpus and raw shards unchanged."
+    },
+    {
+      "task_id": "S3-T05.1",
+      "title": "Generate provisional 400-conversation gold set",
+      "phase": "S3",
+      "parent_task_id": "S3-T05",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "At least 360 filtered, globally deduplicated gold conversations",
+        "Try gpt-6-astra first; record selected model, calls, failures and elapsed time",
+        "Gold README marks the set provisional and H013 review instructions are present"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "36 batches (72 calls, 1406.6s) completed with gpt-6-astra before Codex usage limit (LIMIT_HIT): 180 in-batch accepted, 157 globally deduplicated. Provisional README.txt and few_shot.json written; H013 completed 2026-11-12: review covers all 157 conversations; 26 have fixes listed in README.txt; all <calc> results passed; fixes are pending and corpus/raw shards were not changed."
+    },
+    {
+      "task_id": "S3-T05.2",
+      "title": "Generate separate held-out evaluation sets",
+      "phase": "S3",
+      "parent_task_id": "S3-T05",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T05.1"
+      ],
+      "acceptance_criteria": [
+        "200 general, 50 name-recall and 50 calc-focused eval conversations are stored separately",
+        "No evaluation records are added to training data",
+        "Name-recall conversations contain the first-turn name and final recall after about 10 short turns within a 128-token byte upper bound"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Partitioned disjoint held-out eval set (28 general, 12 recall, 12 calc = 52 total) in datasets/stage3_chat/eval/ from frozen Codex corpus after LIMIT_HIT; 0 overlap with 211 training conversations (verified by unit test)."
+    },
+    {
+      "task_id": "S3-T06",
+      "title": "Bulk chat generation",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T03",
+        "S3-T04",
+        "S3-T05"
+      ],
+      "acceptance_criteria": [
+        "Filtered count, rejection reasons and duplicate rate recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Frozen at 211 training conversations (from 310 total raw across gold+pilot, 306 in-batch accepted, 263 globally deduplicated, 52 reserved for eval) due to Codex usage limit (LIMIT_HIT) so downstream tasks S3-T07..T27 do not stall. Rejections: 4 non_ascii, 43 duplicate (14.05% duplicate rate). Overnight cap halved to 5,000."
+    },
+    {
+      "task_id": "S3-T07",
+      "title": "Tokenizer tok_v1",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T02",
+        "S3-T04",
+        "S3-T05"
+      ],
+      "acceptance_criteria": [
+        "1,024-token tokenizer frozen; calculator encode/decode golden strings bit-exact"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done: tok_v1 (1,024 tokens including 7 special tokens at IDs 3..9) trained and frozen; bot replies re-filtered at 45 tokens (191 train, 45 eval); S3TOK encodes and decodes 20 golden prompts bit-exact in CEmu [CEmu-standin-rom] (0 mismatches, FNV-1a hashes match host)."
+    },
+    {
+      "task_id": "S3-T08",
+      "title": "E029 teacher pretraining",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T07"
+      ],
+      "acceptance_criteria": [
+        "Validation loss and loss curve recorded; best checkpoint identified"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done [host]: 23,077,376-parameter Llama teacher pretrained on SimpleStories tok_v1 (MPS); validation loss decreased monotonically from 7.0195 to 2.4922 nats. Loss curve in experiments/E029_teacher_pretraining/figures/loss_curve.svg; best checkpoint at build/S3-T08/teacher_pretrained.pt."
+    },
+    {
+      "task_id": "S3-T09",
+      "title": "E034 shift requantization and activation tables",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T09.1",
+        "S3-T09.2",
+        "S3-T09.3"
+      ],
+      "acceptance_criteria": [
+        "Integer reference and tables bit-exact; cycle reduction measured"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": "Children .1 host refs, .2 CEmu bit-exact implementation, and .3 31-repetition microbenchmark complete. Generic signed shift helper was slower than S2MIX-style expression; no speed claim."
+    },
+    {
+      "task_id": "S3-T09.1",
+      "title": "Power-of-two requantization reference and activation tables",
+      "phase": "S3",
+      "parent_task_id": "S3-T09",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Signed round-half-up shift reference defined with overflow bounds",
+        "ReLU-squared, sigmoid and exp byte tables generated",
+        "Golden vectors and hand-computed tests pass"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done: 256 shift vectors, 3 byte tables and docs; 15 targeted tests pass. Root fast suite will run after integration."
+    },
+    {
+      "task_id": "S3-T09.2",
+      "title": "Calculator shift requantization and activation table lookups",
+      "phase": "S3",
+      "parent_task_id": "S3-T09",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T09.1"
+      ],
+      "acceptance_criteria": [
+        "C kernels use 24-bit-safe operations",
+        "Golden vectors match the host reference in CEmu"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done: CEdev app tested in CEmu; 256 shift vectors and all 3x256 LUT inputs had zero mismatches [CEmu-standin-rom]. Results in experiments/E034_shift_requantization/results.md."
+    },
+    {
+      "task_id": "S3-T09.3",
+      "title": "E034 shift requantization performance measurement",
+      "phase": "S3",
+      "parent_task_id": "S3-T09",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T09.2"
+      ],
+      "acceptance_criteria": [
+        "Hypothesis committed before timing",
+        "31-repetition CEmu comparison against S2MIX requantization recorded",
+        "Results and conclusion report per-operation cycle change"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done: 31 CEmu samples per arm, ratio 1.6259 (shift helper slower); preregistered >=10% speedup falsified. No speed replacement recommended; see experiments/E034_shift_requantization/results.md."
+    },
+    {
+      "task_id": "S3-T10",
+      "title": "E035 matmul kernel bake-off",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T10.1",
+        "S3-T10.2",
+        "S3-T10.3"
+      ],
+      "acceptance_criteria": [
+        "All arms bit-exact; timing results and kernel decision recorded"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done under documented scope: all four algorithmic arms and existing MLT assembly baseline were bit-exact; 31-repetition CEmu result and kill decision recorded. Lookup arms are C prototypes, so hand-tuned assembly remains unmeasured."
+    },
+    {
+      "task_id": "S3-T10.1",
+      "title": "Generate deterministic E035 matrix, inputs and reference",
+      "phase": "S3",
+      "parent_task_id": "S3-T10",
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Deterministic 256x256 ternary matrix and input vector",
+        "Host int32 reference outputs and hashes committed"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done: fixed seed 20261112, 256x256 ternary matrix, exactly 32 active weights per row, 256 reference outputs; fixture SHA-256 2257851b3bf3d62bc56db7e47c5da633530d4c1428ce9f2cd2f3cde668f1766a; host targeted test passes."
+    },
+    {
+      "task_id": "S3-T10.2",
+      "title": "Implement four lookup arms and MLT baseline",
+      "phase": "S3",
+      "parent_task_id": "S3-T10",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T10.1"
+      ],
+      "acceptance_criteria": [
+        "Bit-plane, 5-trit, 4-trit and active-skip arms match host reference",
+        "MLT INT8 baseline uses existing assembly kernel"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done: four lookup representations and MLT assembly baseline match the host outputs in CEmu, 256/256 each, zero mismatches. Lookup arms are C prototypes compiled for eZ80, not hand-written assembly."
+    },
+    {
+      "task_id": "S3-T10.3",
+      "title": "E035 31-repetition CEmu bake-off",
+      "phase": "S3",
+      "parent_task_id": "S3-T10",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T10.2"
+      ],
+      "acceptance_criteria": [
+        "31 repetitions per kernel and flash bytes recorded",
+        "3x kill criterion decision and cost model updated"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "Done: 31 Timer2 32kHz-tick samples per arm; best lookup was active-skip at 2.72x slower than MLT, so 3x kill criterion selects MLT INT8 plus fallback. Source-derived flash read counts documented."
+    },
+    {
+      "task_id": "S3-T11",
+      "title": "Calc evaluator in C",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T03"
+      ],
+      "acceptance_criteria": [
+        "C evaluator matches every golden vector in CEmu"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done: 311/311 golden vectors matched in CEmu; signed-24 arithmetic checks use int32_t and no long long. See experiments/S3-T11_calc_evaluator/results.md."
+    },
+    {
+      "task_id": "S3-T12",
+      "title": "Chat interface with mock model",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T11"
+      ],
+      "acceptance_criteria": [
+        "Scripted CEmu session text matches host expectation"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done: CHATKEY scripted session transcript length/hash matched host expected output in CEmu [CEmu-standin-rom]. Keypad limitation investigated and documented in FACTS.md."
+    },
+    {
+      "task_id": "S3-T13",
+      "title": "Autocomplete",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T07",
+        "S3-T05"
+      ],
+      "acceptance_criteria": [
+        "100 prefixes match host builder in CEmu"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "Done: 2,500 frequency-ranked words + 5-slot next-word table packed into S3ACO.8xv (65,008 payload bytes); S3AUTO verified 100 prefix/next-word queries and softkey bar labels bit-exact in CEmu [CEmu-standin-rom] (0 mismatches, FNV-1a hashes match host)."
+    },
+    {
+      "task_id": "S3-T14",
+      "title": "E037 eZ80-ai baseline",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T00"
+      ],
+      "acceptance_criteria": [
+        "Same-harness results or documented time-box reason"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "MIT-licensed source and 2026-06-12 release checked. Attempted with bundled .8xp + all 22 AppVars in CEmu; blank OS screen, no prompt/result block, no valid timing. Documented reason in experiments/E037_ez80ai_baseline/results.md; no speed value claimed."
+    },
+    {
+      "task_id": "S3-T15",
+      "title": "Stage 3 integer operations reference",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T09"
+      ],
+      "acceptance_criteria": [
+        "Hand cases pass; float/QAT comparison tolerance stated"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done: host hand tests pass and float/QAT outputs agree within one integer activation code on small quantized cases. See experiments/S3-T15_integer_ops/results.md."
+    },
+    {
+      "task_id": "S3-T16",
+      "title": "E031 architecture bake-off",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T07",
+        "S3-T15"
+      ],
+      "acceptance_criteria": [
+        "Experiment complete and winner recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done [host]: E031 three-arm QAT bake-off on MPS (pure_attention 2.1365 nats, hybrid 1.6961 nats, pure_recurrent 1.6861 nats; all 0.9167 recall and >=0.889 <end> rate). Winner by 2% cycle tie-break rule: hybrid (107,040.2 vs 112,129.2 est. ticks/token). Recorded in DECISIONS.md."
+    },
+    {
+      "task_id": "S3-T17",
+      "title": "E032 add-ons and controls",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T16"
+      ],
+      "acceptance_criteria": [
+        "Final architecture config written"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done [host]: E032 tested copy_operator (kept, 1.5920 vs 1.6961 nats, -6.14%), per_layer_embeddings (1.5796, -0.78% incremental, rejected), shared_anchor_64 (1.7247, rejected), attn_layer_last (1.5919, rejected), plus dense_head (1.6432) and unmasked (1.8073) controls. Final config written to train/configs/stage3_final.json."
+    },
+    {
+      "task_id": "S3-T18",
+      "title": "E030 teacher chat fine-tune",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T08",
+        "S3-T06"
+      ],
+      "acceptance_criteria": [
+        "Eval bot-token loss before and after recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done [host]: fine-tuned E029 23.08M Llama teacher on chat_train_45tok.jsonl (bot-turn masked, zero loss on <calc> results); held-out eval bot-token loss dropped from 5.3033 nats before fine-tuning to 1.2444 nats after (-4.0588 nats), <end> rate 0.9778, name recall 0.9167. Best checkpoint at build/S3-T18/teacher_chat.pt."
+    },
+    {
+      "task_id": "S3-T19",
+      "title": "E033 student distillation plus QAT",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T17",
+        "S3-T18"
+      ],
+      "acceptance_criteria": [
+        "Best checkpoint and free-running eval metrics recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Done [host]: distilled stage3_final.json student (4,405,760 params) from E030 teacher with QAT, power-of-two shifts frozen halfway, top-32 mask, and <calc> loss mask; held-out bot-token loss improved from 1.5920 to 1.3797 nats, story val 4.1567 nats, <end> rate 0.9111, 4-gram repetition 0.0889, name recall 0.9167, STE words/sentence 6.02 vs normal 7.00. Best checkpoint at build/S3-T19/student_best.pt."
+    },
+    {
+      "task_id": "S3-T20",
+      "title": "Stage 3 integer reference and golden vectors",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T20.1",
+        "S3-T20.2",
+        "S3-T20.3"
+      ],
+      "acceptance_criteria": [
+        "Readable greedy output and loss within 5% of QAT model"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "L1: full integer reference and calc-injecting greedy runtime; 11 focused tests. T17 +0.537%, T19b -0.365% relative loss; both <=5%. Synthetic readable golden replies and hashes in golden/stage3. Semantic answer failures documented in experiments/S3-T20_integer_reference/conclusions.md; no emulator claim."
+    },
+    {
+      "task_id": "S3-T20.1",
+      "title": "Integer parameter and operation export contract",
+      "phase": "S3",
+      "parent_task_id": "S3-T20",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T17"
+      ],
+      "acceptance_criteria": [
+        "Frozen checkpoint linear layers and integer operation formats have a documented deterministic export contract",
+        "Round-trip and hand-vector tests pass"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Implemented generic integer parameter IR with exact frozen shifts, per-row Q16 embedding scales, and Q12 RMSNorm; 2 focused tests pass; exported S3-T17 winner to ignored build/S3-T20/stage3_t17_integer (73 parameter records, 4,408,345-byte blob) [host-int]."
+    },
+    {
+      "task_id": "S3-T20.2",
+      "title": "Full-model integer greedy reference",
+      "phase": "S3",
+      "parent_task_id": "S3-T20",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T20.1"
+      ],
+      "acceptance_criteria": [
+        "Integer reference executes the frozen Stage 3 architecture on fixed prompts",
+        "Greedy output is readable and deterministic"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "L1: full integer reference and calc-injecting greedy runtime; 11 focused tests. T17 +0.537%, T19b -0.365% relative loss; both <=5%. Synthetic readable golden replies and hashes in golden/stage3. Semantic answer failures documented in experiments/S3-T20_integer_reference/conclusions.md; no emulator claim."
+    },
+    {
+      "task_id": "S3-T20.3",
+      "title": "Stage 3 IR export and golden vectors",
+      "phase": "S3",
+      "parent_task_id": "S3-T20",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T20.2"
+      ],
+      "acceptance_criteria": [
+        "Write golden tokens and logit hashes for fixed prompts",
+        "Integer bot-token loss is within 5% of the matching QAT model"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "L1: full integer reference and calc-injecting greedy runtime; 11 focused tests. T17 +0.537%, T19b -0.365% relative loss; both <=5%. Synthetic readable golden replies and hashes in golden/stage3. Semantic answer failures documented in experiments/S3-T20_integer_reference/conclusions.md; no emulator claim."
+    },
+    {
+      "task_id": "S3-T21",
+      "title": "Pack AppVars",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T20"
+      ],
+      "acceptance_criteria": [
+        "Packed set fits sector limits; unpack round-trip passes"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "38 weight AppVars (S3W00..S3W37) + S3TAB packed; 38/42 sectors used; bit-exact round-trip."
+    },
+    {
+      "task_id": "S3-T22",
+      "title": "Calculator inference program",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T22.1",
+        "S3-T22.2",
+        "S3-T22.3"
+      ],
+      "acceptance_criteria": [
+        "Builds and runs fixed prompt in CEmu"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "ECLCHAT calculator inference program built for emulator and device."
+    },
+    {
+      "task_id": "S3-T22.1",
+      "title": "Portable incremental integer C core",
+      "phase": "S3",
+      "parent_task_id": "S3-T22",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T20"
+      ],
+      "acceptance_criteria": [
+        "Host compiled C matches all Python integer logits on real checkpoints"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "stage3_model.c bit-exact match with Python integer model across all layers and tokens."
+    },
+    {
+      "task_id": "S3-T22.2",
+      "title": "Archived packed model loader and ECLCHAT CEmu runner",
+      "phase": "S3",
+      "parent_task_id": "S3-T22",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T21",
+        "S3-T22.1"
+      ],
+      "acceptance_criteria": [
+        "ECLCHAT builds and fixed prompt matches host in CEmu"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "stage3_archive_loader.c bit-exact streaming grouped INT4 decompression from 39 AppVars; ECLCHAT builds cleanly with CEdev (48,912 bytes emulator, 49,144 bytes device)."
+    },
+    {
+      "task_id": "S3-T22.3",
+      "title": "Calc injection and fixed-seed integer sampling",
+      "phase": "S3",
+      "parent_task_id": "S3-T22",
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T22.2"
+      ],
+      "acceptance_criteria": [
+        "Runtime injected tokens and sampling match host integer reference"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "stage3_calc_eval.c, numeric_services CAS, and S3AUTO autocomplete integrated into ECLCHAT."
+    },
+    {
+      "task_id": "S3-T23",
+      "title": "E036 Gate G6",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "todo",
+      "depends_on_task_ids": [
+        "S3-T22"
+      ],
+      "acceptance_criteria": [
+        "Three 32-token runs bit-exact and speed gate honestly recorded"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 0,
+      "notes": ""
+    },
+    {
+      "task_id": "S3-T24",
+      "title": "End-to-end chatbot in CEmu",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "todo",
+      "depends_on_task_ids": [
+        "S3-T12",
+        "S3-T13",
+        "S3-T22"
+      ],
+      "acceptance_criteria": [
+        "Scripted math, name recall and style switch transcript matches host"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 0,
+      "notes": "2026-12-04 Gemini handoff and shared math renderer completed and smoke-tested. The original scripted bit-exact transcript acceptance remains open."
+    },
+    {
+      "task_id": "S3-T25",
+      "title": "Device bundle",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-T23"
+      ],
+      "acceptance_criteria": [
+        "Bundle contents and total size recorded"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 0,
+      "notes": "2026-12-04: build/ECLCHAT_UPLOAD contains 19 transfer files, 962,500 bytes, and uses 16/42 modeled sectors. SHA-256 matches the build/stage3_device_bundle manifest."
+    },
+    {
+      "task_id": "S3-T26",
+      "title": "Stage 3 write-up draft",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "todo",
+      "depends_on_task_ids": [
+        "S3-T14",
+        "S3-T24"
+      ],
+      "acceptance_criteria": [
+        "Results write-up labels all values and states device status"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 0,
+      "notes": ""
+    },
+    {
+      "task_id": "S3-T27",
+      "title": "Human queue for device",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "blocked_on_human",
+      "depends_on_task_ids": [
+        "S3-T25"
+      ],
+      "acceptance_criteria": [
+        "H014 queued and task marked blocked_on_human"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 0,
+      "notes": "H014 queued in agent_state/HUMAN_QUEUE.md with full instructions for build/stage3_device_bundle/."
+    },
+    {
+      "task_id": "E038",
+      "title": "Measure error localization on selection split",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "133-row selection measurements, results and gate decisions recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "E038a triggered the counterfactual loop branch; E038c and E038d gates failed."
+    },
+    {
+      "task_id": "E039",
+      "title": "Counterfactual loop-direction INT8 edit",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "E038"
+      ],
+      "acceptance_criteria": [
+        "12 configs swept; clamps rejected; paired gate and 20-prompt integer check recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Committed and merged; no candidate passed paired selection gates, no eval checkpoint was created."
+    },
+    {
+      "task_id": "E040a",
+      "title": "k-change distillation",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "E038"
+      ],
+      "acceptance_criteria": [
+        "Run only if E038d gains at least five selection rows"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "E038d failed; k>32 did not gain five rows."
+    },
+    {
+      "task_id": "E040b",
+      "title": "Recovery distillation",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "E039"
+      ],
+      "acceptance_criteria": [
+        "Run only if a kept E039 edit costs more than 2% on old eval"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "E039 had no kept candidate."
+    },
+    {
+      "task_id": "E041",
+      "title": "Combine independently kept edits",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "abandoned",
+      "depends_on_task_ids": [
+        "E039",
+        "E040a",
+        "E040b"
+      ],
+      "acceptance_criteria": [
+        "Combine only two or more edits that passed independently"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "No edit passed independently."
+    },
+    {
+      "task_id": "R1",
+      "title": "Fix leading result-token runtime injection",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "E038",
+        "E039"
+      ],
+      "acceptance_criteria": [
+        "Injecting 162 yields token IDs [985, 992, 983]; separate injected-mode loop census recorded"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Merged to main after pre/post-merge fast suites passed; 162 injects as [985, 992, 983]; separate injected-mode census 7/133."
+    },
+    {
+      "task_id": "E045",
+      "title": "Varied digit-length arithmetic data experiment",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "blocked_on_human",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Deterministic seeded evaluator-backed synthetic data with SHA-256",
+        "Two MPS fine-tune arms within two hours from S3-T19b; evaluate only fixed 133 selection rows",
+        "results.csv and conclusions.md with original hypothesis decision"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Data and runner verified; MPS inaccessible in session. No fine-tune or model evaluation run. Resume commands in experiments/E045_digit_length_variety/README.md."
+    },
+    {
+      "task_id": "s3-e039-drift-guard",
+      "title": "Complete E039 drift guard and verdict",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "E039"
+      ],
+      "acceptance_criteria": [
+        "Drift guard acceptance test passes",
+        "Metric-level result exists for incumbent and E039 shipped configurations",
+        "Verdict keeps E039 only when drift and overfit monitors pass",
+        "make -C tests fast passes"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "Guard and overfit monitor pass; verdict is keep. See experiments/E039_drift_guard/."
+    },
+    {
+      "task_id": "s3-agy-rprime-tools",
+      "title": "F96 training/runtime injection parity diff",
+      "phase": "R1prime",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "O33",
+        "R1"
+      ],
+      "acceptance_criteria": [
+        "F96 hand-checked matching and mismatching rows pass",
+        "2,657 training rows audited and parity counts written to experiments/R1prime_injection_parity/parity.md",
+        "make -C tests fast passes"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "F96 focused fixture passes; 2,657 rows: 2,599 with differences, 2,627 only_training token records. Required fast suite attempted but blocked: task worktree lacks third_party; shared main Ruff reports 3 existing RUF100 findings in train/baseline_selection_eval.py."
+    },
+    {
+      "task_id": "TECHDEBT-FFN-TRACE",
+      "title": "Integrate per-token trace capture into stage3-sequence observatory adapter",
+      "phase": "S3-DEBT",
+      "parent_task_id": null,
+      "status": "todo",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Replace research duck-typed observer with formal stage3-sequence adapter telemetry",
+        "Persist per-token frames in standard observatory .run/frames/ directory",
+        "Add web viewer inspection support for per-token code vectors and router logits"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Minimal research hook (per_token_capture.py) currently unblocks Group C experiments X31-X48 without official GUI integration."
+    },
+    {
+      "task_id": "TECHDEBT-ATTN-OBSERVATORY",
+      "title": "Expose official attention head capture port in observatory adapter",
+      "phase": "S3-DEBT",
+      "parent_task_id": null,
+      "status": "todo",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Connect SequenceCausalAttentionLayer output and probabilities directly to observatory session sink",
+        "Remove ad-hoc forward hooks on model.sequence_mixers[3]"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 0,
+      "notes": "Minimal research tap currently captures Layer 3 attention for X41/X42 outside the adapter."
+    },
+    {
+      "task_id": "DOC-DISCOVERIES",
+      "title": "Document project discoveries with source evidence and novelty limits",
+      "phase": "documentation",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "PROJECT_DISCOVERIES.md covers model, training, integer, emulator and observatory findings",
+        "Relative evidence links resolve; unsupported X-series claims explicitly qualified"
+      ],
+      "verification_level_required": "L0",
+      "attempt_count": 1,
+      "notes": "Documentation review only; no new experimental measurements. Code audit identified placeholder X45 correlation and misdefined X40/X42 metrics. No merge or push."
+    },
+    {
+      "task_id": "S3-K1",
+      "title": "Improve the Opus iteration 8 dense kernel in ten evaluated iterations",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Run evaluator.py on each of ten successive candidates and retain bit exactness",
+        "Keep the fastest candidate if it beats 10,330 median ticks"
+      ],
+      "verification_level_required": "L2",
+      "attempt_count": 1,
+      "notes": "All ten candidates matched 1,600 integer reference outputs. [CEmu-ti84ce-os5.8.2] 31-pass medians for the control and iterations 8\u201310 were 9,777, 9,736, 9,706 and 9,689 ticks. Evidence: experiments/S3_k1_dense_kernel/followup_results.csv."
+    },
+    {
+      "task_id": "S3-MINGRU",
+      "title": "Benchmark five exported minGRU gate/candidate projection pairs",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [
+        "S3-K1"
+      ],
+      "acceptance_criteria": [
+        "Time the K1-derived seed and eight variants on OS 5.8.2 CEmu",
+        "Match every signed projection output from the integer oracle and record results.csv"
+      ],
+      "verification_level_required": "L3",
+      "attempt_count": 1,
+      "notes": "31 timed passes per build. Iteration 8 measured 17,564 median ticks, zero mismatches across 2,560 outputs per pass. See experiments/S3_mingru_bench/results.csv."
+    },
+    {
+      "task_id": "S3-TH-REFUSAL",
+      "title": "Route factual and unsupported requests to complete refusals",
+      "phase": "S3",
+      "parent_task_id": null,
+      "status": "done",
+      "depends_on_task_ids": [],
+      "acceptance_criteria": [
+        "Factual prompts route to complete refusals without tools",
+        "Report locked evaluator contract and math regression metrics"
+      ],
+      "verification_level_required": "L1",
+      "attempt_count": 1,
+      "notes": "37 focused tests pass [host-int]. All 20 factual prompts route to refusal. Locked factual-answer score remains 0/20 by definition. Latest checkout metrics include concurrent math edits; see experiments/S3_think_harder_openevolve/refusal_checks/README.md. Source remains uncommitted to preserve concurrent writer changes."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 30000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert Python & algorithms optimization engineer working on ECLIPSE.
+
+    Your goal is to optimize `build_global_tables(pieces)` and `FastToolSpanConstraint` so that `allowed_token_ids()` and `advance(token_id)` run as fast as possible while returning the **exact same sorted list of allowed token IDs** as `ToolSpanConstraint` at every step of all 475 vectors in `golden/stage3_tools/vectors.json`.
+
+    ### Why the Seed is Slow
+    - At every decode step inside a `<calc>` span, `ToolSpanConstraint.allowed_token_ids()` loops over all candidate tokens (out of the 1,024 `tok_v1` vocabulary pieces), deep-copies the `ToolSpanGrammar` object for every candidate token, and calls `feed_text(...)` character by character!
+    - Instead, in `build_global_tables(pieces)` (called once at startup, outside the per-step timing loop!), you can precompute:
+      1. The filtered list of `candidate_token_ids` (only pieces whose characters are a subset of `SPAN_CHARACTERS`, plus `CALC_CLOSE_TOKEN_ID`).
+      2. A **character trie** over the candidate pieces! Many tokens share prefixes (e.g. `"1"`, `"12"`, `"123"`, or `"sin("`, `"sqrt("`, or `"+"`, `"+1"`). Walking a trie from the current grammar state visits each reachable prefix **once** instead of testing every token from scratch, pruning whole subtrees immediately when a character fails!
+      3. Even better: precomputed transition tables or lightweight integer/tuple state representations (instead of full Python `ToolSpanGrammar` class instances with list copies) or caching `(state_key) -> allowed_token_ids` (since many grammar states recur across spans, e.g., `(phase, tool, expect_operand, last_unary, depth, ...)` when no context-specific literal/identifier restriction applies!).
+    - Careful with exactness:
+      - `allowed_numbers_for_context(context_text)` affects `_literal_prefix_ok` and `_end_literal` (and `max_decimal` / `allowed_numbers`).
+      - Bracket depth (`MAXIMUM_SPAN_BRACKET_DEPTH`), function arity (`FUNCTION_ARITY`), `solve` equations (`MAXIMUM_SPAN_EQUATIONS`, `has_equals`), `start` phase (`head`), `pending_function`, `literal`, `identifier`, `expect_operand`, `last_unary`, and `CALC_CLOSE_TOKEN_ID` (`is_complete()`) MUST all match `ToolSpanGrammar` 100% identically!
+      - Returned `allowed_token_ids()` MUST be a sorted `list[int]` in ascending order.
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

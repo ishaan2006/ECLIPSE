@@ -1,0 +1,8 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E018,a_straight_through_estimator,final_validation_loss,nats,1.530352,host-MPS,1,,,,,,,
+E018,a_straight_through_estimator,sign_agreement_with_teacher_pooled,fraction,0.978632,host-MPS,1,,,,,,,
+E018,a_straight_through_estimator,seconds_per_iteration,seconds,0.4246,host-MPS,1,,,,,,,
+E018,b_md_tanh_approximation,final_validation_loss_hard_model,nats,1.643902,host-MPS,1,,,,,,,
+E018,b_md_tanh_approximation,validation_loss_soft_forward_not_deployed,nats,1.587955,host-MPS,1,,,,,,,
+E018,b_md_tanh_approximation,sign_agreement_with_teacher_pooled,fraction,1.000000,host-MPS,1,,,,,,,
+E018,b_md_tanh_approximation,seconds_per_iteration,seconds,0.4271,host-MPS,1,,,,,,,

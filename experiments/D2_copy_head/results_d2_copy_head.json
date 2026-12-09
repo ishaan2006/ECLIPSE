@@ -1,0 +1,39 @@
+{
+  "any_strong_copy_head": true,
+  "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "f66": {
+    "excluded_terms": [
+      "final_norm",
+      "residual_contributions_of_other_layers",
+      "copy_gate_logit_boost",
+      "q_k_v_activation_rounding"
+    ],
+    "head_scores": [
+      {
+        "diagonal_mean": 0.25395185411846904,
+        "head": 0,
+        "positional_score": null,
+        "self_argmax_rate": 0.0107421875
+      }
+    ],
+    "positional_status": "unavailable",
+    "ranking": [
+      0
+    ],
+    "strong_heads": [],
+    "version": "copy-head-scorer-v1"
+  },
+  "measurement_label": "[host]",
+  "o14": {
+    "head_count": 1,
+    "mean_source_attention_mass": 0.6918028046504593,
+    "measurement_label": "[host]",
+    "pointer_hit_rate": 0.7184822521419829,
+    "pointer_hits": 2348,
+    "queries_without_sources": 0,
+    "scored_queries": 3268,
+    "sides_without_any_source": 0
+  },
+  "o14_strong_head_present": true,
+  "probe_records": 402
+}

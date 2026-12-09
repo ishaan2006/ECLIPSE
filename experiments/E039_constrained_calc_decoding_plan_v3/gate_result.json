@@ -1,0 +1,1 @@
+{"losses_c": 44, "net_gain_rows": -21, "no_regression": null, "one_sided_p_value": 0.9966292763184484, "protocol_version": "selection-paired-gate-v1", "reason": "net gain -21 (threshold 5); one-sided p 0.996629 (threshold < 0.1)", "row_count": 133, "selection_status": "fail", "status": "fail", "unscored_row_ids": [], "wins_b": 23}

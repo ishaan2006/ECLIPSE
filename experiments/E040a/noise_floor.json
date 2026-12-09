@@ -1,0 +1,20 @@
+{
+  "label": "[host]",
+  "number_of_seeds": 2,
+  "number_of_rows": 133,
+  "repeats_per_seed": {
+    "candidate_replay_a": 2,
+    "candidate_replay_b": 2
+  },
+  "mean_accuracy": 0.8045112781954887,
+  "within_seed_repeat_variance": 0.0,
+  "within_seed_repeat_sd": 0.0,
+  "between_seed_variance": 0.0,
+  "between_seed_sd": 0.0,
+  "paired_bootstrap_95_interval": [
+    0.7368421052631579,
+    0.8721804511278195
+  ],
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 20261112
+}

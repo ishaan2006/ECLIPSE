@@ -1,0 +1,5 @@
+# FFN Observatory browser tests (F11). Install into the shared repository venv:
+#   .venv/bin/pip install -r requirements-observatory.txt
+#   .venv/bin/python -m playwright install chromium
+playwright==1.65.1
+greenlet==3.5.6

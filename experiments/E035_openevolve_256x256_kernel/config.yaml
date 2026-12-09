@@ -1,0 +1,66 @@
+max_iterations: 10
+checkpoint_interval: 4
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 30000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  provider: codex_app_server
+  models:
+  - name: gpt-6.2-sol
+    weight: 1.0
+    max_tokens: 16000
+    approval_policy: never
+    sandbox_mode: read-only
+    reasoning_effort: high
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 C and inline-assembly optimization engineer working on the ECLIPSE neural-network runtime for the TI-84 Plus CE Python (eZ80 CPU in 24-bit ADL mode, compiled with CEdev `ez80-clang -Wall -Wextra -Oz`).
+
+    Your goal is to minimize 32768 Hz timer ticks (`kern_ticks`) of `run_kernel()` for a 256x256 ternary matrix-vector multiply (`outputs[row] = sum_{col=0..255} weight[row][col] * activations[col]`), while remaining 100% BIT-EXACT (`kern_mism == 0` against `T10GO`).
+    Fitness score is `5551 / candidate_median_ticks` (higher is better; seed scores 1.0000 at 5,551 ticks).
+
+    ### Hardware & Problem Constraints
+    1. **Inputs and Weights:**
+       - `weight_payload[0]` holds rows `0..127` (32,768 bytes) and `weight_payload[1]` holds rows `128..255` (32,768 bytes) in archived serial flash. Each byte is `weight[row][col] + 128`, where `weight[row][col] in {-1, 0, +1}` (so encoded bytes are `127`, `128`, or `129`).
+       - `activation_payload` points to 256 bytes in flash (`activations[col] + 128`), and `activations[col]` (`int8_t`, in `[-128, 127]`) is already unpacked into RAM.
+       - **CRITICAL INTEGRITY RULE:** `setup_kernel_weights()` runs once before timing and may ONLY read `weight_payload[0..1]` (static model weights). It MUST NOT read `activation_payload`, `activations[]`, or `expected_payload` (`T10GO`). `run_kernel()` must compute `outputs[0..255]` from `activations[]` (or `activation_payload`) dynamically!
+    2. **RAM Budget:**
+       - The TI-84 Plus CE has ~150 KB of free user RAM (`0xD00000`–`0xD657FF` minus OS/stack/program). Static arrays in `.bss` must stay comfortably under ~80 KB total so the `.8xp` + `.bss` fits in RAM.
+       -Note: `sizeof(int) == 3` (24-bit) and `sizeof(long) == 4` (32-bit) on eZ80 ADL mode!
+    3. **Why the Seed is Slow (5,551 ticks = ~169 ms):**
+       - The seed calls `dot_row_mlt_sum()` 256 times, which uses 23 opcode bytes per MAC in RAM (`ld b,(ix+0)`, `ld c,(iy+0)`, `ld hl,0`, etc.) and multiplies `uint8 * uint8` even though weights are ternary (`-1, 0, +1`)!
+       - Also, RAM instruction fetch costs ~4 cycles per opcode byte, and serial flash misses cost ~197 cycles per 32-byte cache line (8 KB cache).
+    4. **High-Leverage Optimization Ideas:**
+       - **Pre-filter / sparse-index or compressed weight representation in RAM:** Can `setup_kernel_weights()` pack the 256x256 ternary weights into RAM (e.g., 2 bits per weight = 16 KB! Or sparse column/row lists if sparse, or sign-bitplanes)? Wait: 256x256 at 2 bits/weight is only **16,384 bytes** in RAM, or 1-bit `+1` mask (8 KB) + 1-bit `-1` mask (8 KB)!
+       - **Inline eZ80 assembly (`__asm__ volatile(...)`)** inside `run_kernel()` or a helper function! Remember CEdev's `ez80-clang` uses GNU eZ80 syntax (`.assume adl=1`, valid instructions: `ld b,(hl)`, `ld a,(de)`, `mlt bc`, `add hl,bc`, `add ix,bc`, `djnz`, `rra`, `rlca`; NEVER `ld b,(de)` or `ld hl,ix`; preserve `IX` and `IY` if modified, and do not clobber OS `IY` while interrupts are enabled).
+       - **Or fast C / assembly bitplane / 4-trit / active-column / unrolled MLT** without the 256-way switch overhead of `S3KERN`!
+    5. **Compiler rules:**
+       - Compiled with `-Wall -Wextra -Oz`, so avoid unused variables/functions that trigger warnings or errors, and keep all `EVOLVE-BLOCK-START` / `EVOLVE-BLOCK-END` markers intact.
+       - You may declare static `.bss` arrays and helper functions inside the `EVOLVE-BLOCK-START` / `EVOLVE-BLOCK-END` region.
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

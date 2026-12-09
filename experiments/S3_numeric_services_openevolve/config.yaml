@@ -1,0 +1,43 @@
+max_iterations: 20
+checkpoint_interval: 5
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.2
+enforce_evolve_blocks: true
+max_code_length: 25000
+
+llm:
+  provider: codex_app_server
+  models:
+  - name: gpt-5.3-codex
+    weight: 1.0
+    timeout: 180
+    retries: 2
+    reasoning_effort: medium
+
+prompt:
+  include_artifacts: true
+  system_message: |
+    You are an expert embedded C algorithm engineer working on the TI-84 Plus CE (eZ80 CPU, 24-bit int, ADL mode, no hardware division).
+    Your goal is to optimize the CAS numeric services in `calc/numeric_services/src/numeric_services.c`.
+    
+    Objectives:
+    1. Optimize `gcd24` to use a division-free binary GCD algorithm (using bit shifts `>> 1`, trailing zeros, and subtractions) since eZ80 lacks hardware integer division.
+    2. Optimize `rational_add_cross_cancel` and `rational_mul_cross_cancel` to minimize division calls and intermediate 24-bit overflow.
+    3. Minimize compiled binary size (`.8xp` file size in bytes) while passing all CAS unit tests.
+    
+    All changes must stay inside `// EVOLVE-BLOCK-START` and `// EVOLVE-BLOCK-END`.
+
+database:
+  population_size: 15
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+
+evaluator:
+  timeout: 30
+  cascade_evaluation: false
+  parallel_evaluations: 1

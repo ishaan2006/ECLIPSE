@@ -1,0 +1,8 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E002,loop1000,kernel_cycles_1000_iterations,cycles,106250,CEmu-standin-rom,31,106250,106250,106250,,1c294ca,2026-11-10T09:35:16Z
+E002,add8_1000,kernel_cycles_1000_iterations,cycles,196388,CEmu-standin-rom,31,196388,196388,196388,,1c294ca,2026-11-10T09:35:16Z
+E002,add24_1000,kernel_cycles_1000_iterations,cycles,202420,CEmu-standin-rom,31,202420,202420,202420,,1c294ca,2026-11-10T09:35:16Z
+E002,add32_1000,kernel_cycles_1000_iterations,cycles,480478,CEmu-standin-rom,31,480478,480478,480478,,1c294ca,2026-11-10T09:35:16Z
+E002,mul8_1000,kernel_cycles_1000_iterations,cycles,522452,CEmu-standin-rom,31,522452,522452,522452,,1c294ca,2026-11-10T09:35:16Z
+E002,shr8_1000,kernel_cycles_1000_iterations,cycles,204426,CEmu-standin-rom,31,204426,204426,204426,,1c294ca,2026-11-10T09:35:16Z
+E002,call1000,kernel_cycles_1000_iterations,cycles,355366,CEmu-standin-rom,31,355366,355366,355366,,1c294ca,2026-11-10T09:35:16Z

@@ -1,0 +1,252 @@
+{
+  "experiment_id": "E030_teacher_chat_finetune",
+  "label": "[host]",
+  "seed": 20261112,
+  "device": "mps",
+  "pretrained_checkpoint": "build/S3-T08/teacher_pretrained.pt",
+  "output_checkpoint": "build/S3-T18b/teacher_chat.pt",
+  "model_arguments": {
+    "dim": 512,
+    "n_layers": 8,
+    "n_heads": 8,
+    "n_kv_heads": 2,
+    "vocab_size": 1024,
+    "hidden_dim": 1408,
+    "multiple_of": 128,
+    "max_seq_len": 128,
+    "dropout": 0.0
+  },
+  "parameter_count": 23077376,
+  "iterations": 1500,
+  "batch_size": 16,
+  "history": [
+    {
+      "iteration": 0,
+      "train_bot_loss": 5.3033,
+      "eval_bot_loss": 5.3033,
+      "arith_eval_bot_loss": 8.3756,
+      "learning_rate": 2e-06,
+      "elapsed_sec": 45.81
+    },
+    {
+      "iteration": 100,
+      "train_bot_loss": 0.6538,
+      "eval_bot_loss": 3.8267,
+      "arith_eval_bot_loss": 0.8137,
+      "learning_rate": 0.0002,
+      "elapsed_sec": 71.21
+    },
+    {
+      "iteration": 200,
+      "train_bot_loss": 0.1827,
+      "eval_bot_loss": 4.4526,
+      "arith_eval_bot_loss": 0.243,
+      "learning_rate": 0.000299,
+      "elapsed_sec": 97.11
+    },
+    {
+      "iteration": 300,
+      "train_bot_loss": 0.0899,
+      "eval_bot_loss": 5.1614,
+      "arith_eval_bot_loss": 0.1071,
+      "learning_rate": 0.000292,
+      "elapsed_sec": 122.42
+    },
+    {
+      "iteration": 400,
+      "train_bot_loss": 0.0503,
+      "eval_bot_loss": 5.1761,
+      "arith_eval_bot_loss": 0.1689,
+      "learning_rate": 0.000278,
+      "elapsed_sec": 148.52
+    },
+    {
+      "iteration": 500,
+      "train_bot_loss": 0.0225,
+      "eval_bot_loss": 5.4542,
+      "arith_eval_bot_loss": 0.1093,
+      "learning_rate": 0.000258,
+      "elapsed_sec": 174.51
+    },
+    {
+      "iteration": 600,
+      "train_bot_loss": 0.0274,
+      "eval_bot_loss": 6.0752,
+      "arith_eval_bot_loss": 0.1185,
+      "learning_rate": 0.000233,
+      "elapsed_sec": 201.24
+    },
+    {
+      "iteration": 700,
+      "train_bot_loss": 0.0346,
+      "eval_bot_loss": 4.9003,
+      "arith_eval_bot_loss": 0.1266,
+      "learning_rate": 0.000204,
+      "elapsed_sec": 227.61
+    },
+    {
+      "iteration": 800,
+      "train_bot_loss": 0.0282,
+      "eval_bot_loss": 5.4823,
+      "arith_eval_bot_loss": 0.1346,
+      "learning_rate": 0.000173,
+      "elapsed_sec": 254.28
+    },
+    {
+      "iteration": 900,
+      "train_bot_loss": 0.0232,
+      "eval_bot_loss": 5.2626,
+      "arith_eval_bot_loss": 0.1192,
+      "learning_rate": 0.000142,
+      "elapsed_sec": 281.78
+    },
+    {
+      "iteration": 1000,
+      "train_bot_loss": 0.0166,
+      "eval_bot_loss": 5.2997,
+      "arith_eval_bot_loss": 0.1306,
+      "learning_rate": 0.000112,
+      "elapsed_sec": 308.38
+    },
+    {
+      "iteration": 1100,
+      "train_bot_loss": 0.0205,
+      "eval_bot_loss": 5.4213,
+      "arith_eval_bot_loss": 0.1131,
+      "learning_rate": 8.5e-05,
+      "elapsed_sec": 335.04
+    },
+    {
+      "iteration": 1200,
+      "train_bot_loss": 0.0272,
+      "eval_bot_loss": 5.2452,
+      "arith_eval_bot_loss": 0.1412,
+      "learning_rate": 6.2e-05,
+      "elapsed_sec": 361.16
+    },
+    {
+      "iteration": 1300,
+      "train_bot_loss": 0.0688,
+      "eval_bot_loss": 5.3253,
+      "arith_eval_bot_loss": 0.1224,
+      "learning_rate": 4.5e-05,
+      "elapsed_sec": 387.52
+    },
+    {
+      "iteration": 1400,
+      "train_bot_loss": 0.0161,
+      "eval_bot_loss": 5.42,
+      "arith_eval_bot_loss": 0.1286,
+      "learning_rate": 3.4e-05,
+      "elapsed_sec": 413.79
+    },
+    {
+      "iteration": 1500,
+      "train_bot_loss": 0.0314,
+      "eval_bot_loss": 5.523,
+      "arith_eval_bot_loss": 0.1262,
+      "learning_rate": 3e-05,
+      "elapsed_sec": 440.01
+    }
+  ],
+  "summary": {
+    "status": "done",
+    "device": "mps",
+    "parameter_count": 23077376,
+    "iterations": 1500,
+    "batch_size": 16,
+    "bot_loss_before": 5.3033,
+    "bot_loss_after": 3.8267,
+    "bot_loss_reduction": 1.4766,
+    "metrics_before": {
+      "end_of_reply_rate": 0.0,
+      "repetition_4gram_rate": 0.6444,
+      "name_recall_rate": 0.75,
+      "calc_syntax_valid_rate": 0.0,
+      "calc_answer_accuracy": 0.0,
+      "ste_mean_words_per_reply": 35.2432,
+      "ste_mean_words_per_sentence": 8.7712,
+      "normal_mean_words_per_reply": 33.375,
+      "normal_mean_words_per_sentence": 8.8333
+    },
+    "metrics_after": {
+      "end_of_reply_rate": 1.0,
+      "repetition_4gram_rate": 0.0,
+      "name_recall_rate": 0.9167,
+      "calc_syntax_valid_rate": 0.0,
+      "calc_answer_accuracy": 0.0,
+      "ste_mean_words_per_reply": 5.8919,
+      "ste_mean_words_per_sentence": 5.3378,
+      "normal_mean_words_per_reply": 7.5,
+      "normal_mean_words_per_sentence": 4.125
+    },
+    "arithmetic_before": {
+      "rows": 150,
+      "bot_token_loss": 8.375578266778463,
+      "end_rate": 0.0,
+      "calc_syntax_valid_rate": 0.0,
+      "calc_answer_accuracy": 0.0,
+      "raw_text_after_calc_matches_gold_rate": 0.0
+    },
+    "arithmetic_after": {
+      "rows": 150,
+      "bot_token_loss": 0.8137250506789845,
+      "end_rate": 0.25333333333333335,
+      "calc_syntax_valid_rate": 0.9933333333333333,
+      "calc_answer_accuracy": 0.0,
+      "raw_text_after_calc_matches_gold_rate": 0.0
+    },
+    "arithmetic_after_per_category": {
+      "arithmetic": {
+        "rows": 45,
+        "bot_token_loss": 1.1375895887399508,
+        "end_rate": 0.044444444444444446,
+        "calc_syntax_valid_rate": 1.0,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "calc errors": {
+        "rows": 15,
+        "bot_token_loss": 0.588100117339185,
+        "end_rate": 0.0,
+        "calc_syntax_valid_rate": 1.0,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "precedence": {
+        "rows": 15,
+        "bot_token_loss": 0.8724306166484094,
+        "end_rate": 0.0,
+        "calc_syntax_valid_rate": 1.0,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "reverse conversion": {
+        "rows": 25,
+        "bot_token_loss": 0.7885027091417994,
+        "end_rate": 0.24,
+        "calc_syntax_valid_rate": 1.0,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "unit conversion": {
+        "rows": 40,
+        "bot_token_loss": 0.6033798430981593,
+        "end_rate": 0.65,
+        "calc_syntax_valid_rate": 0.975,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "word problem": {
+        "rows": 10,
+        "bot_token_loss": 0.9278806180370097,
+        "end_rate": 0.4,
+        "calc_syntax_valid_rate": 1.0,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      }
+    },
+    "elapsed_sec": 473.79,
+    "checkpoint": "build/S3-T18b/teacher_chat.pt"
+  }
+}

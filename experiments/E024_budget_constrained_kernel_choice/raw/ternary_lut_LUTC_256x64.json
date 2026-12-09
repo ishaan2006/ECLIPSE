@@ -1,0 +1,19 @@
+{
+  "run_status": "COMPLETE",
+  "entries": {
+    "lut_outputs": 64,
+    "timing_reps": 31,
+    "tick_32k_min": 12368,
+    "tick_32k_med": 12368,
+    "tick_32k_max": 12368,
+    "act_scale_q16": 625,
+    "lut_mism": 0,
+    "outs_fnv1a32": 2494504506
+  },
+  "rom_label": "CEmu-standin-rom",
+  "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+  "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+  "emulated_milliseconds_at_launch": 12000,
+  "emulated_milliseconds_at_finish": 25000,
+  "measurement_source": "CEmu-standin-rom"
+}

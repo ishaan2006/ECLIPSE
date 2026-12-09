@@ -1,0 +1,18 @@
+{
+  "label": "[host]",
+  "status": "blocked_mps_unavailable",
+  "hypothesis_commit": "5440f65",
+  "seed": 20261112,
+  "iterations_per_arm": 600,
+  "batch_size": 16,
+  "peak_lr": 0.0003,
+  "maximum_total_wall_seconds": 7200,
+  "control_rows": 2524,
+  "selection_rows": 133,
+  "synthetic_rows": 1810,
+  "treatment_rows": 4334,
+  "start_checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "mps_is_built": true,
+  "mps_is_available": false,
+  "direct_allocation_error": "MPS backend is unavailable: no supported Metal GPU was found. This can happen when running inside a virtual machine, sandbox or container without GPU access"
+}

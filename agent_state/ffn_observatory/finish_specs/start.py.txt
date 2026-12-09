@@ -1,0 +1,15 @@
+import json, subprocess, sys, re, os
+import tasks
+mapping = json.load(open("mapping.json"))
+disp = json.load(open("dispatch.json")) if os.path.exists("dispatch.json") else {}
+names = {t["key"]: t["name"] for t in tasks.TASKS}
+agent = os.environ.get("AGENT", "claude")
+for key in sys.argv[1:]:
+    cmd = ["orca","orchestration","worker-start","--task",mapping[key],"--run","run_c43842bbdc94","--agent",agent,
+           "--worktree","new-child","--name",names[key],"--base-branch","Finish-Project","--setup","skip"]
+    out = subprocess.run(cmd, capture_output=True, text=True, cwd="/Users/ishaandixit/orca/workspaces/TIG1/Finish-Project")
+    m = re.search(r'dispatchId=(ctx_[0-9a-f]+)', out.stdout)
+    print(key, out.returncode, out.stdout.strip()[:300], out.stderr.strip()[:300])
+    if m:
+        disp[key] = {"dispatch": m.group(1), "agent": agent, "name": names[key]}
+        json.dump(disp, open("dispatch.json","w"), indent=1)

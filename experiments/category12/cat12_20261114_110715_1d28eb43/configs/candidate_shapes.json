@@ -1,0 +1,223 @@
+{
+  "recommended_shape_winner": {
+    "arm_name": "w192_l2",
+    "architecture": "hybrid_recurrent_attention_moe",
+    "config": {
+      "vocab_size": 1024,
+      "width": 192,
+      "num_layers": 2,
+      "layer_types": [
+        "mingru",
+        "attn"
+      ],
+      "kv_dim": 64,
+      "expert_hidden": 192,
+      "expert_count": 4,
+      "top_k_mask": 32,
+      "shared_anchor_units": 0,
+      "per_layer_embeddings": false,
+      "per_layer_emb_dim": 32,
+      "use_copy_operator": false,
+      "copy_operator_scalar": 1.5,
+      "class_factored_head": true,
+      "qat": true,
+      "max_seq_len": 128
+    },
+    "calc_metrics": {
+      "parameters": 1113792,
+      "param_bytes_int8": 1113792,
+      "sectors_needed": 18,
+      "fits_flash": true,
+      "estimated_ram_bytes": 11584,
+      "fits_ram": true,
+      "fits_calculator": true,
+      "estimated_ticks_32k": 20852.3,
+      "seconds_per_token": 0.6364
+    },
+    "validation_performance": {
+      "bot_loss_mean": 6.9911,
+      "bot_loss_std": 0.0733,
+      "arith_acc_mean": 0.0,
+      "arith_acc_std": 0.0
+    },
+    "note": "Primary screened shape supplied to Lane G for distillation/loss objective sweeps."
+  },
+  "deep_narrow_screen_finalist": {
+    "arm_name": "w128_l4",
+    "config": {
+      "vocab_size": 1024,
+      "width": 128,
+      "num_layers": 4,
+      "layer_types": [
+        "mingru",
+        "mingru",
+        "mingru",
+        "attn"
+      ],
+      "kv_dim": 64,
+      "expert_hidden": 128,
+      "expert_count": 4,
+      "top_k_mask": 32,
+      "shared_anchor_units": 0,
+      "per_layer_embeddings": false,
+      "per_layer_emb_dim": 32,
+      "use_copy_operator": false,
+      "copy_operator_scalar": 1.5,
+      "class_factored_head": true,
+      "qat": true,
+      "max_seq_len": 128
+    },
+    "calc_metrics": {
+      "parameters": 923776,
+      "param_bytes_int8": 923776,
+      "sectors_needed": 15,
+      "fits_flash": true,
+      "estimated_ram_bytes": 11904,
+      "fits_ram": true,
+      "fits_calculator": true,
+      "estimated_ticks_32k": 21257.8,
+      "seconds_per_token": 0.6487
+    },
+    "metrics": {
+      "final_train_loss": 2.6496,
+      "val_bot_loss": 6.595,
+      "arith_syntax_valid_rate": 0.8667,
+      "arith_answer_accuracy": 0.0,
+      "training_elapsed_sec": 3.73,
+      "arithmetic_overall": {
+        "rows": 15,
+        "bot_token_loss": 2.4918739157663263,
+        "end_rate": 0.8666666666666667,
+        "calc_syntax_valid_rate": 0.8666666666666667,
+        "calc_answer_accuracy": 0.0,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "arithmetic_per_category": {
+        "arithmetic": {
+          "rows": 5,
+          "bot_token_loss": 2.0214456789421313,
+          "end_rate": 1.0,
+          "calc_syntax_valid_rate": 1.0,
+          "calc_answer_accuracy": 0.0,
+          "raw_text_after_calc_matches_gold_rate": 0.0
+        },
+        "word problem": {
+          "rows": 10,
+          "bot_token_loss": 2.7030865935241284,
+          "end_rate": 0.8,
+          "calc_syntax_valid_rate": 0.8,
+          "calc_answer_accuracy": 0.0,
+          "raw_text_after_calc_matches_gold_rate": 0.0
+        }
+      }
+    }
+  },
+  "shallow_wide_screen_finalist": {
+    "arm_name": "w192_l2",
+    "config": {
+      "vocab_size": 1024,
+      "width": 192,
+      "num_layers": 2,
+      "layer_types": [
+        "mingru",
+        "attn"
+      ],
+      "kv_dim": 64,
+      "expert_hidden": 192,
+      "expert_count": 4,
+      "top_k_mask": 32,
+      "shared_anchor_units": 0,
+      "per_layer_embeddings": false,
+      "per_layer_emb_dim": 32,
+      "use_copy_operator": false,
+      "copy_operator_scalar": 1.5,
+      "class_factored_head": true,
+      "qat": true,
+      "max_seq_len": 128
+    },
+    "calc_metrics": {
+      "parameters": 1113792,
+      "param_bytes_int8": 1113792,
+      "sectors_needed": 18,
+      "fits_flash": true,
+      "estimated_ram_bytes": 11584,
+      "fits_ram": true,
+      "fits_calculator": true,
+      "estimated_ticks_32k": 20852.3,
+      "seconds_per_token": 0.6364
+    },
+    "metrics": {
+      "final_train_loss": 2.0864,
+      "val_bot_loss": 6.674,
+      "arith_syntax_valid_rate": 0.9333,
+      "arith_answer_accuracy": 0.0667,
+      "training_elapsed_sec": 3.68,
+      "arithmetic_overall": {
+        "rows": 15,
+        "bot_token_loss": 2.2687288740990867,
+        "end_rate": 1.0,
+        "calc_syntax_valid_rate": 0.9333333333333333,
+        "calc_answer_accuracy": 0.06666666666666667,
+        "raw_text_after_calc_matches_gold_rate": 0.0
+      },
+      "arithmetic_per_category": {
+        "arithmetic": {
+          "rows": 5,
+          "bot_token_loss": 1.9744898189197888,
+          "end_rate": 1.0,
+          "calc_syntax_valid_rate": 0.8,
+          "calc_answer_accuracy": 0.2,
+          "raw_text_after_calc_matches_gold_rate": 0.0
+        },
+        "word problem": {
+          "rows": 10,
+          "bot_token_loss": 2.4008362049959144,
+          "end_rate": 1.0,
+          "calc_syntax_valid_rate": 1.0,
+          "calc_answer_accuracy": 0.0,
+          "raw_text_after_calc_matches_gold_rate": 0.0
+        }
+      }
+    }
+  },
+  "compact_efficient_baseline": {
+    "arm_name": "w96_l6",
+    "config": {
+      "vocab_size": 1024,
+      "width": 96,
+      "num_layers": 6,
+      "layer_types": [
+        "mingru",
+        "mingru",
+        "mingru",
+        "mingru",
+        "mingru",
+        "attn"
+      ],
+      "kv_dim": 48,
+      "expert_hidden": 96,
+      "expert_count": 4,
+      "top_k_mask": 24,
+      "shared_anchor_units": 0,
+      "per_layer_embeddings": false,
+      "per_layer_emb_dim": 32,
+      "use_copy_operator": false,
+      "copy_operator_scalar": 1.5,
+      "class_factored_head": true,
+      "qat": true,
+      "max_seq_len": 128
+    },
+    "calc_metrics": {
+      "parameters": 755040,
+      "param_bytes_int8": 755040,
+      "sectors_needed": 12,
+      "fits_flash": true,
+      "estimated_ram_bytes": 10016,
+      "fits_ram": true,
+      "fits_calculator": true,
+      "estimated_ticks_32k": 18323.5,
+      "seconds_per_token": 0.5592
+    },
+    "note": "Ultra-lightweight fallback (12 sectors, < 0.25s / token)."
+  }
+}

@@ -1,0 +1,21 @@
+import json, subprocess, re, sys, os
+import tasks
+common = open("_common.txt").read()
+mapping = json.load(open("mapping.json")) if os.path.exists("mapping.json") else {}
+for t in tasks.TASKS:
+    if t["key"] in mapping: continue
+    head = f"Task {t['key']}: {t['title']}. Feature IDs: {t['ids']}.\n"
+    may = "" if t.get("readonly") else f"MAY EDIT: {t['may']}. MUST NOT EDIT: agent_state/** (leader owns it) and files owned by other live tasks (anything not in your MAY EDIT list).\n"
+    spec = head + common + "\n" + t["body"] + "\n" + may
+    open(f"spec_{t['key']}.txt", "w").write(spec)
+    deps = [mapping[d] for d in t["deps"]]
+    cmd = ["orca","orchestration","task-create","--run","run_c43842bbdc94","--spec-file",f"spec_{t['key']}.txt",
+           "--task-title", f"{t['key']}: {t['title']}"[:120], "--display-name", t["name"], "--json"]
+    if deps: cmd += ["--deps", json.dumps(deps)]
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    m = re.search(r'"(?:taskId|id)"\s*:\s*"(task_[0-9a-f]+)"', out.stdout)
+    if not m:
+        print("FAIL", t["key"], out.stdout[:500], out.stderr[:500]); sys.exit(1)
+    mapping[t["key"]] = m.group(1)
+    json.dump(mapping, open("mapping.json","w"), indent=1)
+    print(t["key"], m.group(1))

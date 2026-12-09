@@ -1,0 +1,4 @@
+# R1P-ANALYSIS (plan section 4 R1'; F96 result)
+Fact [host-int]: F96 found 2599 of 2657 training rows differ from the runtime injection (experiments/R1prime_injection_parity/parity.md). Investigate the differences: which token positions, which class of difference (result-token placement, 929 stripping, spacing), and whether training or runtime is the one that differs from the R1 fix merged to main.
+Deliverables: experiments/R1prime_run/analysis.md with the difference taxonomy and counts [host-int]; experiments/R1prime_run/hypothesis.md (DRAFT) with ONE arm: train with runtime-matched context. Kill criterion from plan section 7 (R1' is "unchanged" from v2: state the kill criterion you use and label it [v2]).
+Do NOT train. Acceptance: analysis.md with counts reproducible by a script; make -C tests fast passes.

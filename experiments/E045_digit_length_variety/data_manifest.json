@@ -1,0 +1,23 @@
+{
+  "active_training_file_sha256_unmodified": "9784477e39a28635037f8fb849fc0378076bdcf7a9a832efcd9b715cb40b556b",
+  "operand_digit_length_histogram_in_calc": {
+    "1": 827,
+    "2": 1101,
+    "3": 858,
+    "4": 657,
+    "5": 309,
+    "6": 242
+  },
+  "seed": 20261113,
+  "synthetic_train_sha256": "e0e7c4e281e4718464d70055737fe48070af792568d3ef1114635c82589cbc74",
+  "train_categories": {
+    "arithmetic": 1096,
+    "precedence": 374,
+    "unit conversion": 340
+  },
+  "train_rejections": {
+    "duplicate": 32,
+    "overlaps_existing_prompt": 13
+  },
+  "train_synthetic_rows": 1810
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "run_index": 0,
+    "entries": {
+      "positions_run": 32,
+      "token_mism": 0,
+      "logit_hash_mism": 0,
+      "first_mism_pos": 32,
+      "tokens_fnv1a32": 3630512577,
+      "tokenizer_bytes": 2639,
+      "text_bytes": 97,
+      "text_fnv1a32": 4258280283,
+      "text_lines": 3,
+      "timing_reps": 31,
+      "tick_32k_min": 515065,
+      "tick_32k_med": 515065,
+      "tick_32k_max": 515066
+    }
+  },
+  {
+    "run_index": 1,
+    "entries": {
+      "positions_run": 32,
+      "token_mism": 0,
+      "logit_hash_mism": 0,
+      "first_mism_pos": 32,
+      "tokens_fnv1a32": 3630512577,
+      "tokenizer_bytes": 2639,
+      "text_bytes": 97,
+      "text_fnv1a32": 4258280283,
+      "text_lines": 3,
+      "timing_reps": 31,
+      "tick_32k_min": 515065,
+      "tick_32k_med": 515065,
+      "tick_32k_max": 515066
+    }
+  },
+  {
+    "run_index": 2,
+    "entries": {
+      "positions_run": 32,
+      "token_mism": 0,
+      "logit_hash_mism": 0,
+      "first_mism_pos": 32,
+      "tokens_fnv1a32": 3630512577,
+      "tokenizer_bytes": 2639,
+      "text_bytes": 97,
+      "text_fnv1a32": 4258280283,
+      "text_lines": 3,
+      "timing_reps": 31,
+      "tick_32k_min": 515065,
+      "tick_32k_med": 515065,
+      "tick_32k_max": 515066
+    }
+  }
+]

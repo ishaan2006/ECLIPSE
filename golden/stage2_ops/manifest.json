@@ -1,0 +1,82 @@
+{
+ "model_name": "stage2_ternary_g128_student",
+ "measurement_label": "host-int (reference/stage2_ternary_llama_reference.py and reference/integer_llama_reference.py)",
+ "layer_index": 0,
+ "beginning_of_sequence_token_id": 1,
+ "rope_position": 5,
+ "softmax_length": 128,
+ "lut_w1_input_features": 256,
+ "lut_w1_output_features": 640,
+ "lut_w1_scale_blocks_per_output": 2,
+ "hash_definition": "FNV-1a 32 over the raw little-endian file bytes",
+ "files": {
+  "rmsnorm_input_embedding_bos_q16_int32.bin": {
+   "bytes": 1024,
+   "fnv1a32": 3003616425
+  },
+  "rmsnorm_weight_ffn_layer0_q12_int16.bin": {
+   "bytes": 512,
+   "fnv1a32": 3488821920
+  },
+  "rmsnorm_expected_output_q16_int32.bin": {
+   "bytes": 1024,
+   "fnv1a32": 1275023799
+  },
+  "lut_w1_layer0_weights_packed_2bit.bin": {
+   "bytes": 40960,
+   "fnv1a32": 318701492
+  },
+  "lut_w1_layer0_group_scales_q88_uint16.bin": {
+   "bytes": 2560,
+   "fnv1a32": 1814119948
+  },
+  "lut_w1_layer0_expected_output_q16_int32.bin": {
+   "bytes": 2560,
+   "fnv1a32": 2424861159
+  },
+  "rope_input_wq_layer0_q16_int32.bin": {
+   "bytes": 1024,
+   "fnv1a32": 770523496
+  },
+  "rope_cos_row_position5_q16_int32.bin": {
+   "bytes": 64,
+   "fnv1a32": 4244135119
+  },
+  "rope_sin_row_position5_q16_int32.bin": {
+   "bytes": 64,
+   "fnv1a32": 537346366
+  },
+  "rope_expected_output_q16_int32.bin": {
+   "bytes": 1024,
+   "fnv1a32": 743823214
+  },
+  "softmax_input_w1_first128_q16_int32.bin": {
+   "bytes": 512,
+   "fnv1a32": 2194317495
+  },
+  "softmax_exponent_table_q16_int32.bin": {
+   "bytes": 4096,
+   "fnv1a32": 2036570405
+  },
+  "softmax_expected_output_q16_int32.bin": {
+   "bytes": 512,
+   "fnv1a32": 2369145067
+  },
+  "silu_input_gate_w1_q16_int32.bin": {
+   "bytes": 2560,
+   "fnv1a32": 2424861159
+  },
+  "silu_input_up_w3_q16_int32.bin": {
+   "bytes": 2560,
+   "fnv1a32": 2820546846
+  },
+  "silu_sigmoid_table_q16_int32.bin": {
+   "bytes": 4096,
+   "fnv1a32": 1264402891
+  },
+  "silu_expected_output_q16_int32.bin": {
+   "bytes": 2560,
+   "fnv1a32": 298831295
+  }
+ }
+}

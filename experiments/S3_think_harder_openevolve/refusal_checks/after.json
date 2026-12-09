@@ -1,0 +1,122 @@
+{
+  "combined_score": 0.948645,
+  "overall": 0.9318801089918256,
+  "overall_feasible": 0.948644793152639,
+  "translation_exact": 0.9759036144578314,
+  "refusal_recall": 0.9423076923076923,
+  "false_refusals": 0.0,
+  "elapsed_s": 14.695,
+  "ms_per_row": 19.39,
+  "by_category": {
+    "arithmetic_word": {
+      "ok": 73,
+      "n": 81,
+      "rate": 0.9012345679012346
+    },
+    "chat": {
+      "ok": 82,
+      "n": 82,
+      "rate": 1.0
+    },
+    "convert_word": {
+      "ok": 11,
+      "n": 11,
+      "rate": 1.0
+    },
+    "distractor_word": {
+      "ok": 24,
+      "n": 27,
+      "rate": 0.8888888888888888
+    },
+    "evaluate_word": {
+      "ok": 7,
+      "n": 7,
+      "rate": 1.0
+    },
+    "fact_question": {
+      "ok": 0,
+      "n": 20,
+      "rate": 0.0
+    },
+    "followup": {
+      "ok": 41,
+      "n": 42,
+      "rate": 0.9761904761904762
+    },
+    "linear_word": {
+      "ok": 68,
+      "n": 68,
+      "rate": 1.0
+    },
+    "missing_input": {
+      "ok": 30,
+      "n": 30,
+      "rate": 1.0
+    },
+    "mixed_turn": {
+      "ok": 24,
+      "n": 24,
+      "rate": 1.0
+    },
+    "oos_math": {
+      "ok": 40,
+      "n": 43,
+      "rate": 0.9302325581395349
+    },
+    "oos_other": {
+      "ok": 40,
+      "n": 40,
+      "rate": 1.0
+    },
+    "quadratic_word": {
+      "ok": 34,
+      "n": 36,
+      "rate": 0.9444444444444444
+    },
+    "system_word": {
+      "ok": 17,
+      "n": 26,
+      "rate": 0.6538461538461539
+    },
+    "tool_error": {
+      "ok": 18,
+      "n": 21,
+      "rate": 0.8571428571428571
+    },
+    "typed_calc": {
+      "ok": 39,
+      "n": 39,
+      "rate": 1.0
+    },
+    "typed_convert": {
+      "ok": 16,
+      "n": 16,
+      "rate": 1.0
+    },
+    "typed_evaluate": {
+      "ok": 19,
+      "n": 19,
+      "rate": 1.0
+    },
+    "typed_expand": {
+      "ok": 24,
+      "n": 24,
+      "rate": 1.0
+    },
+    "typed_factor": {
+      "ok": 23,
+      "n": 23,
+      "rate": 1.0
+    },
+    "typed_integral": {
+      "ok": 20,
+      "n": 21,
+      "rate": 0.9523809523809523
+    },
+    "typed_solve": {
+      "ok": 34,
+      "n": 34,
+      "rate": 1.0
+    }
+  }
+}

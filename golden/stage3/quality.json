@@ -1,0 +1,19 @@
+{
+  "integer_bot_loss": 3.13246426900698,
+  "qat_bot_loss": 3.1400437381682744,
+  "scored_bot_tokens": 2822,
+  "conversations": 45,
+  "relative_loss_increase": -0.0024138100591285516,
+  "within_five_percent": true,
+  "measurement_source": "[host-int] vs [host] QAT",
+  "provenance": {
+    "checkpoint_sha256": "5ebf4eb6e26b8c416af08792596e46892c641139456f71f4e82aec989a614d4d",
+    "config_sha256": "d18bb2fcde2dd17208d7e8bafcef8b2b63c6deddfaaaa6c2154277cbe8b01fc6",
+    "tokenizer_sha256": "8e0a3190ee0d3cb9fa070faf888083c3dda865b291d2d30031fe6d85b60c7485"
+  },
+  "eval_sha256": {
+    "general_45tok.jsonl": "8fa6d0730f0f0ab1a3e5f881a7f153a4dffadd3e20db8996451c14d2fa4ee974",
+    "name_recall_45tok.jsonl": "c51c6ac5111b67fee2c5ff6673364c1aa3185d1892331e66151999dab1ea68ae",
+    "calc_45tok.jsonl": "98746bdd04dc6eb04dcbcebfc339151f39cecdc35a93e654cf32ddcff9dd8a06"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "measurement_label": "[host]",
+  "selection_rows": 133,
+  "loop_positions": {
+    "0": [
+      7,
+      132
+    ],
+    "1": [
+      7,
+      132
+    ],
+    "2": [
+      7,
+      132
+    ],
+    "3": [
+      7,
+      132
+    ],
+    "4": [
+      7,
+      132
+    ],
+    "5": [
+      7,
+      132
+    ]
+  },
+  "direction_norms": {
+    "0": 1.877920739592924,
+    "1": 4.137397407439146,
+    "2": 5.679552556981821,
+    "3": 6.30858305669854,
+    "4": 12.026193261823579,
+    "5": 6.843078737626068
+  },
+  "baseline_selection_syntax_rows": 129,
+  "configs": [
+    {
+      "config": {
+        "layers": [
+          4
+        ],
+        "alpha": 0.5,
+        "width": 8
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.30368179643522386,
+      "clamped_codes": 0,
+      "changed_codes": 1770,
+      "changed_code_share": 0.0004017468041836142
+    },
+    {
+      "config": {
+        "layers": [
+          4
+        ],
+        "alpha": 0.5,
+        "width": 16
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.30371922710574506,
+      "clamped_codes": 0,
+      "changed_codes": 3489,
+      "changed_code_share": 0.0007919178529924463
+    },
+    {
+      "config": {
+        "layers": [
+          4
+        ],
+        "alpha": 0.5,
+        "width": 32
+      },
+      "status": "rejected_clamp",
+      "clamped_codes": 1,
+      "changed_codes": 6505,
+      "changed_code_share": 0.001476476249273678
+    },
+    {
+      "config": {
+        "layers": [
+          4
+        ],
+        "alpha": 1.0,
+        "width": 8
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.30363468446998254,
+      "clamped_codes": 0,
+      "changed_codes": 1890,
+      "changed_code_share": 0.0004289838756536897
+    },
+    {
+      "config": {
+        "layers": [
+          4
+        ],
+        "alpha": 1.0,
+        "width": 16
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.30350710042478574,
+      "clamped_codes": 0,
+      "changed_codes": 3761,
+      "changed_code_share": 0.0008536552149912841
+    },
+    {
+      "config": {
+        "layers": [
+          4
+        ],
+        "alpha": 1.0,
+        "width": 32
+      },
+      "status": "rejected_clamp",
+      "clamped_codes": 1,
+      "changed_codes": 7318,
+      "changed_code_share": 0.00166100740848344
+    },
+    {
+      "config": {
+        "layers": [
+          4,
+          5
+        ],
+        "alpha": 0.5,
+        "width": 8
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.3036514745992326,
+      "clamped_codes": 0,
+      "changed_codes": 3576,
+      "changed_code_share": 0.000811664729808251
+    },
+    {
+      "config": {
+        "layers": [
+          4,
+          5
+        ],
+        "alpha": 0.5,
+        "width": 16
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.30367702723166984,
+      "clamped_codes": 0,
+      "changed_codes": 6945,
+      "changed_code_share": 0.0015763455113306218
+    },
+    {
+      "config": {
+        "layers": [
+          4,
+          5
+        ],
+        "alpha": 0.5,
+        "width": 32
+      },
+      "status": "rejected_clamp",
+      "clamped_codes": 1,
+      "changed_codes": 12875,
+      "changed_code_share": 0.0029223107931435214
+    },
+    {
+      "config": {
+        "layers": [
+          4,
+          5
+        ],
+        "alpha": 1.0,
+        "width": 8
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.3035773713990806,
+      "clamped_codes": 0,
+      "changed_codes": 3831,
+      "changed_code_share": 0.0008695435066821616
+    },
+    {
+      "config": {
+        "layers": [
+          4,
+          5
+        ],
+        "alpha": 1.0,
+        "width": 16
+      },
+      "status": "scored",
+      "b": 0,
+      "c": 0,
+      "net": 0,
+      "sign_test_p": 1.0,
+      "selection_correct": 76,
+      "selection_syntax": 129,
+      "selection_bot_loss": 0.3034390217080678,
+      "clamped_codes": 0,
+      "changed_codes": 7571,
+      "changed_code_share": 0.0017184322341661825
+    },
+    {
+      "config": {
+        "layers": [
+          4,
+          5
+        ],
+        "alpha": 1.0,
+        "width": 32
+      },
+      "status": "rejected_clamp",
+      "clamped_codes": 1,
+      "changed_codes": 14674,
+      "changed_code_share": 0.0033306398895990704
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+status,checkpoint,decode_mode,training_iterations,selection_rows,floor,kl_budget,paired_net_gain,sign_test_p,drift_guard,overfit_monitor,reason
+not_run,,,,,,,,,,,Blocked pending E039 shipped-mode verdict; no model or selection run performed

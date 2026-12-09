@@ -1,0 +1,302 @@
+{
+  "format_version": 1,
+  "tokenizer_model_sha256": "ce8c6f8f6282c037c943ab1a4cad9108a6b3def725d6088c2932f2aa04ee1dcc",
+  "appvar_sha256": {
+    "ECTKN": "9a082a5bea1da32632448822cb0ef043e66a9f666194d5519d3dc025d3c31ed3",
+    "ECTKG": "77b6742842e9abedb6c2285c8eadb72721eed99afa522e27dda7b08953a8e829"
+  },
+  "token_ids_fnv1a32_all_prompts_uint16_le": 511929573,
+  "prompts": [
+    {
+      "text": "Once upon a time, a cat sat.",
+      "token_ids": [
+        175,
+        184,
+        5,
+        146,
+        958,
+        5,
+        205,
+        845,
+        950
+      ]
+    },
+    {
+      "text": "Lily went to the park with her mom.",
+      "token_ids": [
+        128,
+        170,
+        12,
+        8,
+        266,
+        77,
+        87,
+        136,
+        950
+      ]
+    },
+    {
+      "text": "The dog was happy!",
+      "token_ids": [
+        26,
+        211,
+        30,
+        124,
+        969
+      ]
+    },
+    {
+      "text": "Why is the sky blue?",
+      "token_ids": [
+        240,
+        654,
+        177,
+        8,
+        567,
+        674,
+        976
+      ]
+    },
+    {
+      "text": "Tom found a red ball under the tree.",
+      "token_ids": [
+        141,
+        253,
+        5,
+        412,
+        217,
+        521,
+        8,
+        241,
+        950
+      ]
+    },
+    {
+      "text": "Sam has 3 apples and 2 pears.",
+      "token_ids": [
+        273,
+        853,
+        936,
+        998,
+        732,
+        672,
+        13,
+        936,
+        1007,
+        463,
+        34,
+        945,
+        950
+      ]
+    },
+    {
+      "text": "One day, a little bird flew high.",
+      "token_ids": [
+        131,
+        75,
+        958,
+        5,
+        139,
+        164,
+        593,
+        629,
+        950
+      ]
+    },
+    {
+      "text": "Ben and Mia played together all day.",
+      "token_ids": [
+        261,
+        13,
+        340,
+        218,
+        202,
+        179,
+        75,
+        950
+      ]
+    },
+    {
+      "text": "The end.",
+      "token_ids": [
+        26,
+        611,
+        950
+      ]
+    },
+    {
+      "text": "A big tree fell down in the rain.",
+      "token_ids": [
+        133,
+        96,
+        241,
+        815,
+        344,
+        62,
+        8,
+        739,
+        950
+      ]
+    },
+    {
+      "text": "Mommy made warm soup for dinner.",
+      "token_ids": [
+        372,
+        228,
+        327,
+        819,
+        6,
+        21,
+        953,
+        134,
+        23,
+        17,
+        942,
+        29,
+        950
+      ]
+    },
+    {
+      "text": "They were very sad, but then they smiled.",
+      "token_ids": [
+        54,
+        153,
+        126,
+        239,
+        958,
+        156,
+        378,
+        111,
+        310,
+        950
+      ]
+    },
+    {
+      "text": "What is your favorite color?",
+      "token_ids": [
+        240,
+        402,
+        177,
+        376,
+        897,
+        50,
+        466,
+        661,
+        976
+      ]
+    },
+    {
+      "text": "The little fish swam in the blue sea.",
+      "token_ids": [
+        26,
+        139,
+        545,
+        371,
+        56,
+        62,
+        8,
+        674,
+        201,
+        938,
+        950
+      ]
+    },
+    {
+      "text": "Max likes to draw pictures of trees.",
+      "token_ids": [
+        246,
+        262,
+        945,
+        12,
+        791,
+        951,
+        747,
+        945,
+        119,
+        204,
+        127,
+        950
+      ]
+    },
+    {
+      "text": "Once there was a happy frog named Fred.",
+      "token_ids": [
+        175,
+        150,
+        30,
+        5,
+        124,
+        758,
+        151,
+        510,
+        10,
+        950
+      ]
+    },
+    {
+      "text": "He was not afraid of the dark.",
+      "token_ids": [
+        60,
+        30,
+        115,
+        5,
+        957,
+        197,
+        40,
+        119,
+        8,
+        23,
+        213,
+        950
+      ]
+    },
+    {
+      "text": "We can go outside and play now.",
+      "token_ids": [
+        551,
+        212,
+        223,
+        452,
+        13,
+        70,
+        701,
+        950
+      ]
+    },
+    {
+      "text": "Look at the big moon in the night sky!",
+      "token_ids": [
+        93,
+        331,
+        195,
+        8,
+        96,
+        489,
+        37,
+        62,
+        8,
+        35,
+        271,
+        567,
+        969
+      ]
+    },
+    {
+      "text": "Ana's bag is under the bed.",
+      "token_ids": [
+        133,
+        942,
+        938,
+        967,
+        945,
+        11,
+        291,
+        177,
+        521,
+        8,
+        792,
+        950
+      ]
+    }
+  ]
+}

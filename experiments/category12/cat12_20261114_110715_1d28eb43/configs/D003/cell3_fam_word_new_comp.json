@@ -1,0 +1,9 @@
+{
+  "experiment_id": "D003",
+  "arm_id": "cell3_fam_word_new_comp",
+  "seed": 42,
+  "attempt": 1,
+  "num_examples": 16,
+  "is_new_composition": true,
+  "field_name": "w_fam_c_new"
+}

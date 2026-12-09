@@ -1,0 +1,52 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 C optimization engineer working on ECLIPSE (TI-84 Plus CE Python, `ez80-clang -Wall -Wextra -Oz`, 24-bit `int` = 3 bytes, 32-bit `long` / `int32_t` = 4 bytes).
+
+    Your goal is to minimize 32,768 Hz timer ticks (`k5_ticks`) for 2,560 rounding divides (`1280 * div_round_255(n) + 1280 * div_round_127(n)`), while passing the EXHAUSTIVE host check over ALL 65,281 integers `n in [-32640, 32640]`:
+      - `div_round_255(n) == sign(n) * ((|n| + 127) / 255)`
+      - `div_round_127(n) == sign(n) * ((|n| + 63) / 127)`
+
+    ### Why the Seed is Slow (3,418 ticks = ~104 ms per token!)
+    - The eZ80 has NO hardware divide instruction! Every `/ 255` and `/ 127` compiles to a slow 32-bit `__sdivs` / `__idivs` software division loop!
+    - For `mag in [0, 32640]`, `(mag + 127) / 255` and `(mag + 63) / 127` can be replaced by **exact multiply-and-shift** (or shift-and-add reciprocal, e.g., `((uint32_t)(mag + 127) * M) >> S`, or even faster eZ80-friendly shifts without 32-bit multiply: e.g., `q = (x + 1 + (x >> 8)) >> 8` for `/255` and `(x + 1 + (x >> 7)) >> 7` for `/127` — check exactness across ALL `[-32640, 32640]`!).
+    - Also avoid 32-bit `int32_t` arithmetic where 24-bit `int` (`__EZ80__`) or `uint32_t` shifts suffice, and mark helper functions `static inline` if appropriate (keep `int32_t div_round_255(int32_t n)` and `int32_t div_round_127(int32_t n)` with those exact signatures).
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

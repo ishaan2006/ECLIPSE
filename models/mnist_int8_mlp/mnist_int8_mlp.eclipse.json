@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "model_name": "mnist_int8_mlp",
+  "layers": [
+    {
+      "layer_name": "dense_1",
+      "layer_type": "dense_int8",
+      "input_shape": [
+        256
+      ],
+      "output_shape": [
+        64
+      ],
+      "weight_format": "int8_per_layer_symmetric",
+      "tensors": [
+        {
+          "tensor_name": "weights",
+          "dtype": "int8",
+          "shape": [
+            64,
+            256
+          ],
+          "blob_offset_bytes": 0,
+          "blob_length_bytes": 16384,
+          "fixed_point_fractional_bits": 0
+        }
+      ],
+      "weight_scale_real_host_only": 0.011242147505752684,
+      "requantization": {
+        "multiplier_uint8": 157,
+        "shift_bits": 16,
+        "apply_relu": true
+      },
+      "real_requantization_ratio_host_only": 0.002393535733199864
+    },
+    {
+      "layer_name": "dense_2",
+      "layer_type": "dense_int8",
+      "input_shape": [
+        64
+      ],
+      "output_shape": [
+        64
+      ],
+      "weight_format": "int8_per_layer_symmetric",
+      "tensors": [
+        {
+          "tensor_name": "weights",
+          "dtype": "int8",
+          "shape": [
+            64,
+            64
+          ],
+          "blob_offset_bytes": 16384,
+          "blob_length_bytes": 4096,
+          "fixed_point_fractional_bits": 0
+        }
+      ],
+      "weight_scale_real_host_only": 0.009155465861943763,
+      "requantization": {
+        "multiplier_uint8": 182,
+        "shift_bits": 15,
+        "apply_relu": true
+      },
+      "real_requantization_ratio_host_only": 0.005541469258992495
+    },
+    {
+      "layer_name": "dense_3",
+      "layer_type": "dense_int8",
+      "input_shape": [
+        64
+      ],
+      "output_shape": [
+        10
+      ],
+      "weight_format": "int8_per_layer_symmetric",
+      "tensors": [
+        {
+          "tensor_name": "weights",
+          "dtype": "int8",
+          "shape": [
+            10,
+            64
+          ],
+          "blob_offset_bytes": 20480,
+          "blob_length_bytes": 640,
+          "fixed_point_fractional_bits": 0
+        }
+      ],
+      "weight_scale_real_host_only": 0.010987398192638487
+    }
+  ]
+}

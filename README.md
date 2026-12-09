@@ -8,6 +8,8 @@ The eZ80 has a 48 MHz clock and no floating-point unit. I built an integer infer
 
 I compared two implementations of the same 256-input, 640-output ternary layer. Both saw identical weight codes and activations. In CEmu, the assembly multiply kernel finished **5.13× faster** than the plain-C lookup kernel.
 
+![Median emulator time for the same ternary layer in C and eZ80 assembly](experiments/E023_ternary_lut_vs_int8_cycles/figures/layer_median_seconds.png)
+
 | Implementation | Median layer time | Outputs differing from reference |
 |---|---:|---:|
 | Ternary subset-sum lookup, C | 2,267 ms | 0 |

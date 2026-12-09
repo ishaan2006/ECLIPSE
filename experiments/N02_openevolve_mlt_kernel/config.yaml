@@ -1,0 +1,78 @@
+max_iterations: 12
+checkpoint_interval: 4
+checkpoint_on_improvement: true
+language: asm
+file_suffix: .s
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 25000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  provider: codex_app_server
+  models:
+  - name: gpt-6.2-sol
+    weight: 1.0
+    max_tokens: 16000
+    approval_policy: never
+    sandbox_mode: read-only
+    reasoning_effort: high
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 assembly optimization engineer working on the ECLIPSE neural-network runtime for the TI-84 Plus CE Python (eZ80 CPU in 24-bit ADL mode, `.assume adl=1`, assembled with CEdev `ez80-clang` / GNU-syntax eZ80 assembler).
+
+    Your goal is to minimize CPU cycles of `_dot_row_mlt_sum` while remaining 100% BIT-EXACT on all 1,000 MNIST test images (`all1000_mism == 0`, `golden100_mism == 0`, `logits_fnv1a32 == 1676068399`). Any mismatch scores 0.0.
+    Fitness score is `2859950 / candidate_median_cycles` (higher is better; seed scores 1.0000 at 2,859,950 cycles).
+
+    ### Calling Convention & Inputs
+    - Entry label: `_dot_row_mlt_sum:` (outside the evolve block).
+    - Inputs are stored in 24-bit C globals (and in the LTO caller `_dot_product_weight_row_with_activations`, right before `call _dot_row_mlt_sum`, the compiler also executes `ld hl, (_mlt_row_pointer)`, `ld de, (_mlt_activation_pointer)`, `ld bc, (_mlt_element_count)`):
+      - `(_mlt_row_pointer)`: 24-bit pointer to `uint8_t` weights in archived flash (`MLPZ`).
+      - `(_mlt_activation_pointer)`: 24-bit pointer to `uint8_t` activations in RAM.
+      - `(_mlt_element_count)`: 24-bit unsigned integer count N. In this 256-64-64-10 MLP, N is ALWAYS either `256` (layer 1: 64 rows of 256) or `64` (layer 2: 64 rows of 64; layer 3: 10 rows of 64). Note: for N=256 (`0x000100`), the low byte `(_mlt_element_count)` is `0x00` and byte `(_mlt_element_count+1)` is `0x01`; for N=64 (`0x000040`), the low byte is `0x40` (`64`) and byte `+1` is `0x00`.
+    - Return value: 24-bit unsigned sum `sum_{i=0..N-1} weight[i] * activation[i]` in register `HL` (`UHL`). Max possible sum is `256 * 255 * 255 = 16,646,400 < 2^24`, so 24-bit unsigned addition never overflows.
+    - Register preservation:
+      - You MUST preserve `IX` (the C caller's frame pointer) and `SP`.
+      - During the 1,000-image verification loop, interrupts are enabled (`ei`) and TI-OS's interrupt service routine expects `IY` to point to OS flags (`0xD00080`) and uses shadow registers (`exx`, `ex af, af'`). Therefore, do NOT modify `IY` or shadow registers unless you save/restore `IY` AND wrap with `di`/`ei` (or simply do not touch `IY` or shadow registers at all).
+
+    ### Critical eZ80 Hardware & Instruction Set Rules (ADL Mode)
+    1. **Instruction fetch is the primary bottleneck:** RAM code fetch costs ~4 cycles per opcode byte!
+       - The seed loop uses 23 bytes per MAC (`ld b,(ix+0)` [3B], `ld c,(iy+0)` [3B], `mlt bc` [2B], `ld hl,0` [4B], `ld l,c` [1B], `ld h,b` [1B], `add hl,de` [1B], `ex de,hl` [1B], `inc ix` [2B], `inc iy` [2B], `dec a` [1B], `jr nz` [2B]).
+    2. **`mlt` clears the upper byte (bits 16..23) automatically!**
+       - On eZ80 (and in CEmu), `mlt bc` (`ED 4C`, 2 bytes) computes `BC[15:0] = B * C` and sets `BC[23:16] = 0`.
+       - Therefore, you DO NOT need `ld hl, 0` / `ld l, c` / `ld h, b`! You can add `bc` directly into a 24-bit accumulator register such as `IX` (`add ix, bc`, 2 bytes) or `HL` (`add hl, bc`, 1 byte)!
+    3. **Valid vs Invalid Z80/eZ80 Addressing Modes (Avoid Assembler Errors!):**
+       - `(hl)` can load into ANY 8-bit register in 1 byte: `ld a,(hl)`, `ld b,(hl)`, `ld c,(hl)`, `ld d,(hl)`, `ld e,(hl)`.
+       - `(de)` and `(bc)` can ONLY load into `a` (`ld a,(de)` [1B], `ld a,(bc)` [1B]). **`ld b,(de)` and `ld c,(de)` are ILLEGAL on Z80/eZ80!**
+       - To load from both pointers without indexed `(ix+d)` overhead:
+         - Option A: Keep weight pointer in `HL`, activation pointer in `DE`, accumulator in `IX`:
+           `ld b, (hl)` (1B) / `inc hl` (1B) / `ld a, (de)` (1B) / `inc de` (1B) / `ld c, a` (1B) / `mlt bc` (2B) / `add ix, bc` (2B) -> only 9 bytes per MAC!
+         - Option B: Or test whether skipping zero activations (`ld a, (de)` / `or a, a` / `jr z, ...`) or unrolling 8x / 16x / 32x / 64x (or specialized fast paths for N=64 and N=256) is even faster!
+       - Valid 24-bit additions:
+         - `add hl, bc` (1B), `add hl, de` (1B), `add hl, hl` (1B), `add hl, sp` (1B). (`add de, ...` does NOT exist!)
+         - `add ix, bc` (2B), `add ix, de` (2B), `add ix, ix` (2B), `add ix, sp` (2B). (`add ix, hl` does NOT exist!)
+       - Moving `IX` to `HL` at the end of the function: use `lea hl, ix + 0` (3B) or `push ix` / `pop hl` (3B). (`ld hl, ix` is ILLEGAL!)
+       - Valid `mlt` operands: `mlt bc`, `mlt de`, `mlt hl`, `mlt sp` (2B each).
+       - `djnz label` decrements `B` and branches if `B != 0` (2B), so do not hold a loop counter in `B` if `B` is clobbered by `mlt bc` unless saved or using another counter (`A` or unrolled blocks).
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

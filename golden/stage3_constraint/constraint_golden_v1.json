@@ -1,0 +1,245 @@
+{
+  "schema": "stage3-constraint-golden-v1",
+  "result_label": "[host-int]",
+  "metadata": {
+    "grammar_sha256": "893ac2d26a2ca17e45695b01a595a1bda678517031d9e2058477a7eef6752506",
+    "tokenizer_sha256": "8e0a3190ee0d3cb9fa070faf888083c3dda865b291d2d30031fe6d85b60c7485",
+    "source_run_sha256": "37e6de7d9c2d54536507ecec4695607355aec99354da7f76d06d0b3db122d2fd",
+    "constraint_source_sha256": "561e7ae0bfa270563ae3de4729267386be5e5a31e444b2067769e0b8c75f3c5a",
+    "token_order": "ascending token ID; ties select the lowest allowed token ID",
+    "fallback": "if no token is allowed, choose the supplied unconstrained argmax"
+  },
+  "token_vocabulary": {
+    "7": "</calc>",
+    "981": "-",
+    "982": "0",
+    "983": "2",
+    "984": "8",
+    "985": "1",
+    "986": "3",
+    "988": "4",
+    "989": "7",
+    "992": "6",
+    "995": "*",
+    "996": "5",
+    "997": "+",
+    "998": "/",
+    "1000": "%",
+    "1001": "9",
+    "1003": "(",
+    "1004": ")"
+  },
+  "cases": [
+    {
+      "case_id": "negative-sign",
+      "prompt": "value 6",
+      "constants": [],
+      "mode": "grammar",
+      "numeric_prefix": "",
+      "pieces": {
+        "7": "</calc>",
+        "981": "-",
+        "982": "0",
+        "983": "2",
+        "984": "8",
+        "985": "1",
+        "986": "3",
+        "988": "4",
+        "989": "7",
+        "992": "6",
+        "995": "*",
+        "996": "5",
+        "997": "+",
+        "998": "/",
+        "1000": "%",
+        "1001": "9",
+        "1003": "(",
+        "1004": ")"
+      },
+      "transition_token_id": 981,
+      "position": 0
+    },
+    {
+      "case_id": "prefix-collision-905",
+      "prompt": "905 or 351",
+      "constants": [],
+      "mode": "numbers",
+      "numeric_prefix": "9",
+      "pieces": {
+        "7": "</calc>",
+        "981": "-",
+        "982": "0",
+        "983": "2",
+        "984": "8",
+        "985": "1",
+        "986": "3",
+        "988": "4",
+        "989": "7",
+        "992": "6",
+        "995": "*",
+        "996": "5",
+        "997": "+",
+        "998": "/",
+        "1000": "%",
+        "1001": "9",
+        "1003": "(",
+        "1004": ")"
+      },
+      "transition_token_id": 982,
+      "position": 1
+    },
+    {
+      "case_id": "invalid-prefix-fallback",
+      "prompt": "value 6",
+      "constants": [],
+      "mode": "grammar",
+      "numeric_prefix": "8",
+      "pieces": {
+        "7": "</calc>",
+        "981": "-",
+        "982": "0",
+        "983": "2",
+        "984": "8",
+        "985": "1",
+        "986": "3",
+        "988": "4",
+        "989": "7",
+        "992": "6",
+        "995": "*",
+        "996": "5",
+        "997": "+",
+        "998": "/",
+        "1000": "%",
+        "1001": "9",
+        "1003": "(",
+        "1004": ")"
+      },
+      "transition_token_id": 997,
+      "position": null
+    },
+    {
+      "case_id": "real-zero-position",
+      "prompt": "value 0",
+      "constants": [],
+      "mode": "numbers",
+      "numeric_prefix": "",
+      "pieces": {
+        "7": "</calc>",
+        "981": "-",
+        "982": "0",
+        "983": "2",
+        "984": "8",
+        "985": "1",
+        "986": "3",
+        "988": "4",
+        "989": "7",
+        "992": "6",
+        "995": "*",
+        "996": "5",
+        "997": "+",
+        "998": "/",
+        "1000": "%",
+        "1001": "9",
+        "1003": "(",
+        "1004": ")"
+      },
+      "transition_token_id": 982,
+      "position": 0
+    }
+  ],
+  "vectors": [
+    {
+      "case_id": "negative-sign",
+      "position": 0,
+      "prompt_numbers_S": [
+        "6"
+      ],
+      "constants_C": [],
+      "allowed_numbers_union": [
+        "6"
+      ],
+      "allowed_token_ids": [
+        7,
+        981,
+        992,
+        995,
+        997,
+        998,
+        1000,
+        1003,
+        1004
+      ],
+      "outcome": "constrained",
+      "fallback_reason": null,
+      "chosen_token_id": 981,
+      "next_numeric_prefix": "",
+      "transition_valid": true
+    },
+    {
+      "case_id": "prefix-collision-905",
+      "position": 1,
+      "prompt_numbers_S": [
+        "351",
+        "905"
+      ],
+      "constants_C": [],
+      "allowed_numbers_union": [
+        "351",
+        "905"
+      ],
+      "allowed_token_ids": [
+        982
+      ],
+      "outcome": "constrained",
+      "fallback_reason": null,
+      "chosen_token_id": 982,
+      "next_numeric_prefix": "90",
+      "transition_valid": true
+    },
+    {
+      "case_id": "invalid-prefix-fallback",
+      "position": null,
+      "prompt_numbers_S": [
+        "6"
+      ],
+      "constants_C": [],
+      "allowed_numbers_union": [
+        "6"
+      ],
+      "allowed_token_ids": [],
+      "outcome": "fallback_unconstrained",
+      "fallback_reason": "no allowed token for the current state",
+      "chosen_token_id": 997,
+      "next_numeric_prefix": "8",
+      "transition_valid": false
+    },
+    {
+      "case_id": "real-zero-position",
+      "position": 0,
+      "prompt_numbers_S": [
+        "0"
+      ],
+      "constants_C": [],
+      "allowed_numbers_union": [
+        "0"
+      ],
+      "allowed_token_ids": [
+        7,
+        981,
+        982,
+        995,
+        997,
+        998,
+        1000,
+        1003,
+        1004
+      ],
+      "outcome": "constrained",
+      "fallback_reason": null,
+      "chosen_token_id": 982,
+      "next_numeric_prefix": "0",
+      "transition_valid": true
+    }
+  ],
+  "fingerprint_sha256": "940c3b0b71209974e5bf1cf438da534a64edbae0dd1f64a1e6d99bdf0ee1c401"
+}

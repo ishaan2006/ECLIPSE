@@ -1,0 +1,35 @@
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+Warning: this sign-in ends between 2026-11-16 and 2026-11-19 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+The download is still running. I'm waiting on the monitor's completion notice, and I'll run the forensics once both models are on disk.
+
+Status so far:
+- **P3-T01 (E004):** done in CEmu. VRAM weights cost the same as RAM. Archived weights add 0.85% per layer, exactly the E003 prediction. Merged.
+- **P3-T02 (E005):** abandoned. The emulator rejects the unsigned App with `invalid certificate`. Merged.
+- **P3-T03 (E006 ladder):** done in CEmu. Zero-point rung is 2.42% faster (prediction of 5% falsified). MLT rung is bit-exact and 4.44× faster than rung 2 (prediction 4–10×). Merged.
+- **P3-T04 (E007 low-bit rows, host):** done. INT4 96.49% and ternary 95.82% both missed their predictions. Binary and the LUT check held. Merged.
+- **DRY:** the FNV-1a copies were replaced with one shared function, and the LGN emulator tests still pass.
+- **Main:** fast tests pass (84).
+- **P3-T06 (Bonsai):** the self-test passes, the download is in progress, and the run is still to do.
+
+Once the forensics finish I'll delete the model files, then write the session-end state and launch the next pass.
+
+This pass finished the digital work that doesn't need the physical calculator, except the P4 phase, which I queued for the next pass. P3-T07 (gate G3) is only partly met, because the full pass needs the device demo. Main is green (84 host tests, 9 emulator tests passing). All results are `[CEmu-standin-rom]` or `host`, never device numbers.
+
+**Done this pass (all merged to `main`):**
+- **P3-T01 (E004), weights in RAM vs VRAM vs archive, one 256×64 int8 layer:** VRAM costs the same as RAM. The archived weights add 81,920 cycles per layer (0.85%), exactly the E003 prediction. All four predictions held.
+- **P3-T02 (E005), program vs flash App:** abandoned. CEmu rejects the unsigned `.8ek` with `D-USB error 0x002C (invalid certificate)`. Installing it would need a jailbreak, which doesn't cover the OS 5.3 stand-in ROM. The App build was reverted, and the evidence is kept.
+- **P3-T03 (E006 kernel ladder):**
+  - Rung 2 (zero-point weights) is bit-exact but only 2.42% faster than rung 1. The predicted 5% was falsified.
+  - Rung 3 (hand-written MLT assembly) is bit-exact on all 1000 images at 2,961,364 cycles per inference, 4.44× faster than rung 2. That is above the 3× "too good" threshold, so I checked it: a negative control with a corrupted layer-1 tensor fails with 10,000 mismatches, as it should.
+  - Rung 1 moved 4.8% from the original P2-T04 number when I refactored it. The comparisons use same-source baselines.
+- **P3-T04 (E007 low-bit rows, host):** INT4 96.49% and ternary 95.82% both missed their predictions. Binary (92.34%) and the ternary LUT kernel (0 mismatches on all 10,000 test images) held. The accuracy is a host fake-quant forward, not an integer reference.
+- **P3-T06 (E019, Bonsai 8B vs Qwen3-8B):** sign agreement 0.748, inside the predicted 0.70–0.76 band. Bonsai is further from the base weights than naive rounding (1.16 vs 0.61). Flips concentrate on small weights. Both models were deleted after the run.
+- **DRY cleanup:** the archive-payload helper and seven copies of FNV-1a now have one shared implementation. The LGN emulator tests still pass.
+
+**Decisions I took (logged in `agent_state/DECISIONS.md`):**
+- I dropped P3-T06's dependency on the abandoned P3-T02, since E019 doesn't use it.
+- The MLT routine avoids depending on the unknown upper byte of a 24-bit `MLT` result. That question stays open in FACTS.md.
+
+**G3 (P3-T07) is partial and blocked on the human.** The digital criteria are met, but Stage 1 bit-exact on the device needs H010. Per the manual's fallback, Stage 1 stays CEmu-only until device time is available.
+
+**Next:** I added the state notes and launched the next pass (chain depth 7). It will copy the P4 task list into `TASKS.json` and start the compiler and cost-model work. OpenEvolve (P4-T03) needs a free local model or an explicit budget, so it will likely be marked blocked on you.

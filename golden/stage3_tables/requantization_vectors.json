@@ -1,0 +1,1282 @@
+[
+  {
+    "value": -8388608,
+    "shift_bits": 0,
+    "expected": -8388608
+  },
+  {
+    "value": -3,
+    "shift_bits": 0,
+    "expected": -3
+  },
+  {
+    "value": -2,
+    "shift_bits": 0,
+    "expected": -2
+  },
+  {
+    "value": -1,
+    "shift_bits": 0,
+    "expected": -1
+  },
+  {
+    "value": 0,
+    "shift_bits": 0,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 0,
+    "expected": 1
+  },
+  {
+    "value": 2,
+    "shift_bits": 0,
+    "expected": 2
+  },
+  {
+    "value": 3,
+    "shift_bits": 0,
+    "expected": 3
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 0,
+    "expected": 8388607
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 1,
+    "expected": -4194304
+  },
+  {
+    "value": -2,
+    "shift_bits": 1,
+    "expected": -1
+  },
+  {
+    "value": -1,
+    "shift_bits": 1,
+    "expected": -1
+  },
+  {
+    "value": 0,
+    "shift_bits": 1,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 1,
+    "expected": 1
+  },
+  {
+    "value": 2,
+    "shift_bits": 1,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 1,
+    "expected": 4194304
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 2,
+    "expected": -2097152
+  },
+  {
+    "value": -3,
+    "shift_bits": 2,
+    "expected": -1
+  },
+  {
+    "value": -2,
+    "shift_bits": 2,
+    "expected": -1
+  },
+  {
+    "value": -1,
+    "shift_bits": 2,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 2,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 2,
+    "expected": 0
+  },
+  {
+    "value": 2,
+    "shift_bits": 2,
+    "expected": 1
+  },
+  {
+    "value": 3,
+    "shift_bits": 2,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 2,
+    "expected": 2097152
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 3,
+    "expected": -1048576
+  },
+  {
+    "value": -5,
+    "shift_bits": 3,
+    "expected": -1
+  },
+  {
+    "value": -4,
+    "shift_bits": 3,
+    "expected": -1
+  },
+  {
+    "value": -3,
+    "shift_bits": 3,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 3,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 3,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 3,
+    "expected": 0
+  },
+  {
+    "value": 3,
+    "shift_bits": 3,
+    "expected": 0
+  },
+  {
+    "value": 4,
+    "shift_bits": 3,
+    "expected": 1
+  },
+  {
+    "value": 5,
+    "shift_bits": 3,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 3,
+    "expected": 1048576
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 4,
+    "expected": -524288
+  },
+  {
+    "value": -9,
+    "shift_bits": 4,
+    "expected": -1
+  },
+  {
+    "value": -8,
+    "shift_bits": 4,
+    "expected": -1
+  },
+  {
+    "value": -7,
+    "shift_bits": 4,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 4,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 4,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 4,
+    "expected": 0
+  },
+  {
+    "value": 7,
+    "shift_bits": 4,
+    "expected": 0
+  },
+  {
+    "value": 8,
+    "shift_bits": 4,
+    "expected": 1
+  },
+  {
+    "value": 9,
+    "shift_bits": 4,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 4,
+    "expected": 524288
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 5,
+    "expected": -262144
+  },
+  {
+    "value": -17,
+    "shift_bits": 5,
+    "expected": -1
+  },
+  {
+    "value": -16,
+    "shift_bits": 5,
+    "expected": -1
+  },
+  {
+    "value": -15,
+    "shift_bits": 5,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 5,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 5,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 5,
+    "expected": 0
+  },
+  {
+    "value": 15,
+    "shift_bits": 5,
+    "expected": 0
+  },
+  {
+    "value": 16,
+    "shift_bits": 5,
+    "expected": 1
+  },
+  {
+    "value": 17,
+    "shift_bits": 5,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 5,
+    "expected": 262144
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 6,
+    "expected": -131072
+  },
+  {
+    "value": -33,
+    "shift_bits": 6,
+    "expected": -1
+  },
+  {
+    "value": -32,
+    "shift_bits": 6,
+    "expected": -1
+  },
+  {
+    "value": -31,
+    "shift_bits": 6,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 6,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 6,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 6,
+    "expected": 0
+  },
+  {
+    "value": 31,
+    "shift_bits": 6,
+    "expected": 0
+  },
+  {
+    "value": 32,
+    "shift_bits": 6,
+    "expected": 1
+  },
+  {
+    "value": 33,
+    "shift_bits": 6,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 6,
+    "expected": 131072
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 7,
+    "expected": -65536
+  },
+  {
+    "value": -65,
+    "shift_bits": 7,
+    "expected": -1
+  },
+  {
+    "value": -64,
+    "shift_bits": 7,
+    "expected": -1
+  },
+  {
+    "value": -63,
+    "shift_bits": 7,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 7,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 7,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 7,
+    "expected": 0
+  },
+  {
+    "value": 63,
+    "shift_bits": 7,
+    "expected": 0
+  },
+  {
+    "value": 64,
+    "shift_bits": 7,
+    "expected": 1
+  },
+  {
+    "value": 65,
+    "shift_bits": 7,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 7,
+    "expected": 65536
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 8,
+    "expected": -32768
+  },
+  {
+    "value": -129,
+    "shift_bits": 8,
+    "expected": -1
+  },
+  {
+    "value": -128,
+    "shift_bits": 8,
+    "expected": -1
+  },
+  {
+    "value": -127,
+    "shift_bits": 8,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 8,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 8,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 8,
+    "expected": 0
+  },
+  {
+    "value": 127,
+    "shift_bits": 8,
+    "expected": 0
+  },
+  {
+    "value": 128,
+    "shift_bits": 8,
+    "expected": 1
+  },
+  {
+    "value": 129,
+    "shift_bits": 8,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 8,
+    "expected": 32768
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 9,
+    "expected": -16384
+  },
+  {
+    "value": -257,
+    "shift_bits": 9,
+    "expected": -1
+  },
+  {
+    "value": -256,
+    "shift_bits": 9,
+    "expected": -1
+  },
+  {
+    "value": -255,
+    "shift_bits": 9,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 9,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 9,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 9,
+    "expected": 0
+  },
+  {
+    "value": 255,
+    "shift_bits": 9,
+    "expected": 0
+  },
+  {
+    "value": 256,
+    "shift_bits": 9,
+    "expected": 1
+  },
+  {
+    "value": 257,
+    "shift_bits": 9,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 9,
+    "expected": 16384
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 10,
+    "expected": -8192
+  },
+  {
+    "value": -513,
+    "shift_bits": 10,
+    "expected": -1
+  },
+  {
+    "value": -512,
+    "shift_bits": 10,
+    "expected": -1
+  },
+  {
+    "value": -511,
+    "shift_bits": 10,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 10,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 10,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 10,
+    "expected": 0
+  },
+  {
+    "value": 511,
+    "shift_bits": 10,
+    "expected": 0
+  },
+  {
+    "value": 512,
+    "shift_bits": 10,
+    "expected": 1
+  },
+  {
+    "value": 513,
+    "shift_bits": 10,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 10,
+    "expected": 8192
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 11,
+    "expected": -4096
+  },
+  {
+    "value": -1025,
+    "shift_bits": 11,
+    "expected": -1
+  },
+  {
+    "value": -1024,
+    "shift_bits": 11,
+    "expected": -1
+  },
+  {
+    "value": -1023,
+    "shift_bits": 11,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 11,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 11,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 11,
+    "expected": 0
+  },
+  {
+    "value": 1023,
+    "shift_bits": 11,
+    "expected": 0
+  },
+  {
+    "value": 1024,
+    "shift_bits": 11,
+    "expected": 1
+  },
+  {
+    "value": 1025,
+    "shift_bits": 11,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 11,
+    "expected": 4096
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 12,
+    "expected": -2048
+  },
+  {
+    "value": -2049,
+    "shift_bits": 12,
+    "expected": -1
+  },
+  {
+    "value": -2048,
+    "shift_bits": 12,
+    "expected": -1
+  },
+  {
+    "value": -2047,
+    "shift_bits": 12,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 12,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 12,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 12,
+    "expected": 0
+  },
+  {
+    "value": 2047,
+    "shift_bits": 12,
+    "expected": 0
+  },
+  {
+    "value": 2048,
+    "shift_bits": 12,
+    "expected": 1
+  },
+  {
+    "value": 2049,
+    "shift_bits": 12,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 12,
+    "expected": 2048
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 13,
+    "expected": -1024
+  },
+  {
+    "value": -4097,
+    "shift_bits": 13,
+    "expected": -1
+  },
+  {
+    "value": -4096,
+    "shift_bits": 13,
+    "expected": -1
+  },
+  {
+    "value": -4095,
+    "shift_bits": 13,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 13,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 13,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 13,
+    "expected": 0
+  },
+  {
+    "value": 4095,
+    "shift_bits": 13,
+    "expected": 0
+  },
+  {
+    "value": 4096,
+    "shift_bits": 13,
+    "expected": 1
+  },
+  {
+    "value": 4097,
+    "shift_bits": 13,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 13,
+    "expected": 1024
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 14,
+    "expected": -512
+  },
+  {
+    "value": -8193,
+    "shift_bits": 14,
+    "expected": -1
+  },
+  {
+    "value": -8192,
+    "shift_bits": 14,
+    "expected": -1
+  },
+  {
+    "value": -8191,
+    "shift_bits": 14,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 14,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 14,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 14,
+    "expected": 0
+  },
+  {
+    "value": 8191,
+    "shift_bits": 14,
+    "expected": 0
+  },
+  {
+    "value": 8192,
+    "shift_bits": 14,
+    "expected": 1
+  },
+  {
+    "value": 8193,
+    "shift_bits": 14,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 14,
+    "expected": 512
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 15,
+    "expected": -256
+  },
+  {
+    "value": -16385,
+    "shift_bits": 15,
+    "expected": -1
+  },
+  {
+    "value": -16384,
+    "shift_bits": 15,
+    "expected": -1
+  },
+  {
+    "value": -16383,
+    "shift_bits": 15,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 15,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 15,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 15,
+    "expected": 0
+  },
+  {
+    "value": 16383,
+    "shift_bits": 15,
+    "expected": 0
+  },
+  {
+    "value": 16384,
+    "shift_bits": 15,
+    "expected": 1
+  },
+  {
+    "value": 16385,
+    "shift_bits": 15,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 15,
+    "expected": 256
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 16,
+    "expected": -128
+  },
+  {
+    "value": -32769,
+    "shift_bits": 16,
+    "expected": -1
+  },
+  {
+    "value": -32768,
+    "shift_bits": 16,
+    "expected": -1
+  },
+  {
+    "value": -32767,
+    "shift_bits": 16,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 16,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 16,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 16,
+    "expected": 0
+  },
+  {
+    "value": 32767,
+    "shift_bits": 16,
+    "expected": 0
+  },
+  {
+    "value": 32768,
+    "shift_bits": 16,
+    "expected": 1
+  },
+  {
+    "value": 32769,
+    "shift_bits": 16,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 16,
+    "expected": 128
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 17,
+    "expected": -64
+  },
+  {
+    "value": -65537,
+    "shift_bits": 17,
+    "expected": -1
+  },
+  {
+    "value": -65536,
+    "shift_bits": 17,
+    "expected": -1
+  },
+  {
+    "value": -65535,
+    "shift_bits": 17,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 17,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 17,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 17,
+    "expected": 0
+  },
+  {
+    "value": 65535,
+    "shift_bits": 17,
+    "expected": 0
+  },
+  {
+    "value": 65536,
+    "shift_bits": 17,
+    "expected": 1
+  },
+  {
+    "value": 65537,
+    "shift_bits": 17,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 17,
+    "expected": 64
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 18,
+    "expected": -32
+  },
+  {
+    "value": -131073,
+    "shift_bits": 18,
+    "expected": -1
+  },
+  {
+    "value": -131072,
+    "shift_bits": 18,
+    "expected": -1
+  },
+  {
+    "value": -131071,
+    "shift_bits": 18,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 18,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 18,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 18,
+    "expected": 0
+  },
+  {
+    "value": 131071,
+    "shift_bits": 18,
+    "expected": 0
+  },
+  {
+    "value": 131072,
+    "shift_bits": 18,
+    "expected": 1
+  },
+  {
+    "value": 131073,
+    "shift_bits": 18,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 18,
+    "expected": 32
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 19,
+    "expected": -16
+  },
+  {
+    "value": -262145,
+    "shift_bits": 19,
+    "expected": -1
+  },
+  {
+    "value": -262144,
+    "shift_bits": 19,
+    "expected": -1
+  },
+  {
+    "value": -262143,
+    "shift_bits": 19,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 19,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 19,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 19,
+    "expected": 0
+  },
+  {
+    "value": 262143,
+    "shift_bits": 19,
+    "expected": 0
+  },
+  {
+    "value": 262144,
+    "shift_bits": 19,
+    "expected": 1
+  },
+  {
+    "value": 262145,
+    "shift_bits": 19,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 19,
+    "expected": 16
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 20,
+    "expected": -8
+  },
+  {
+    "value": -524289,
+    "shift_bits": 20,
+    "expected": -1
+  },
+  {
+    "value": -524288,
+    "shift_bits": 20,
+    "expected": -1
+  },
+  {
+    "value": -524287,
+    "shift_bits": 20,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 20,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 20,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 20,
+    "expected": 0
+  },
+  {
+    "value": 524287,
+    "shift_bits": 20,
+    "expected": 0
+  },
+  {
+    "value": 524288,
+    "shift_bits": 20,
+    "expected": 1
+  },
+  {
+    "value": 524289,
+    "shift_bits": 20,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 20,
+    "expected": 8
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 21,
+    "expected": -4
+  },
+  {
+    "value": -1048577,
+    "shift_bits": 21,
+    "expected": -1
+  },
+  {
+    "value": -1048576,
+    "shift_bits": 21,
+    "expected": -1
+  },
+  {
+    "value": -1048575,
+    "shift_bits": 21,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 21,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 21,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 21,
+    "expected": 0
+  },
+  {
+    "value": 1048575,
+    "shift_bits": 21,
+    "expected": 0
+  },
+  {
+    "value": 1048576,
+    "shift_bits": 21,
+    "expected": 1
+  },
+  {
+    "value": 1048577,
+    "shift_bits": 21,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 21,
+    "expected": 4
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 22,
+    "expected": -2
+  },
+  {
+    "value": -2097153,
+    "shift_bits": 22,
+    "expected": -1
+  },
+  {
+    "value": -2097152,
+    "shift_bits": 22,
+    "expected": -1
+  },
+  {
+    "value": -2097151,
+    "shift_bits": 22,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 22,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 22,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 22,
+    "expected": 0
+  },
+  {
+    "value": 2097151,
+    "shift_bits": 22,
+    "expected": 0
+  },
+  {
+    "value": 2097152,
+    "shift_bits": 22,
+    "expected": 1
+  },
+  {
+    "value": 2097153,
+    "shift_bits": 22,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 22,
+    "expected": 2
+  },
+  {
+    "value": -8388608,
+    "shift_bits": 23,
+    "expected": -1
+  },
+  {
+    "value": -4194305,
+    "shift_bits": 23,
+    "expected": -1
+  },
+  {
+    "value": -4194304,
+    "shift_bits": 23,
+    "expected": -1
+  },
+  {
+    "value": -4194303,
+    "shift_bits": 23,
+    "expected": 0
+  },
+  {
+    "value": -1,
+    "shift_bits": 23,
+    "expected": 0
+  },
+  {
+    "value": 0,
+    "shift_bits": 23,
+    "expected": 0
+  },
+  {
+    "value": 1,
+    "shift_bits": 23,
+    "expected": 0
+  },
+  {
+    "value": 4194303,
+    "shift_bits": 23,
+    "expected": 0
+  },
+  {
+    "value": 4194304,
+    "shift_bits": 23,
+    "expected": 1
+  },
+  {
+    "value": 4194305,
+    "shift_bits": 23,
+    "expected": 1
+  },
+  {
+    "value": 8388607,
+    "shift_bits": 23,
+    "expected": 1
+  }
+]

@@ -1,0 +1,53 @@
+max_iterations: 4
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 30000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: opus
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 5.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 assembly & C optimization engineer working on ECLIPSE (TI-84 Plus CE Python, `ez80-clang -Wall -Wextra -Oz`, 24-bit `int` = 3 bytes, `int16_t` = 2 bytes, ADL mode).
+
+    Your goal is to minimize `median_ticks` (32,768 Hz timer ticks) on the REAL OS 5.8.2 ROM in headless CEmu (`[CEmu-ti84ce-os5.8.2]`) for `run_all_k1_layers()` (4 real exported Stage 3 shapes: `256x256` shift 9, `64x256` shift 10, `256x64` shift 8, `1024x256` shift 9; `1,600` rows, `360,448` MACs) while keeping `bit_exact == true` (`0/1,600` mismatches).
+
+    ### Current Seed (`iter4.c` = 13,033 ticks = 397.74 ms, 2.7869x)
+    - Uses SMC in `.text.k1_smc_chunk` (`ld a,(de); inc de; ld b,a; ld c, imm; mlt bc; add hl,bc`, 8 bytes/MAC) + writes `row_acc_buf[r]` + exits to a C post-processing loop over `1,600` rows.
+    - Ideas to beat 13,033 ticks:
+      1. Fuse `rsums[r]` subtraction + half-up-away-from-zero shift (`8/9/10`) + `int16_t` clamp + direct `out[r]` store right inside the eZ80 assembly row epilogue (eliminating `row_acc_buf` and the C post-loop!).
+      2. Eliminate `inc de` / `ld b,a` overhead where possible: e.g. `ld b,(hl); inc hl` with `IY` accumulator, OR dynamic SMC codegen that skips `x_u8[i] == 0` / specializes `x_u8[i] == 1`, OR **2-column / 4-column unrolling with `SP` (`pop` 3 bytes) or `DE`/`BC` alternating `mlt`** (`ld b,(hl); inc hl; ld c,x0; mlt bc; add iy,bc; ld d,(hl); inc hl; ld e,x1; mlt de; add iy,de` — check if `ex de,hl` or `ld e,(hl)` is faster!).
+      3. Check `add hl, bc` vs `add iy, bc`: `add hl, bc` is 1 byte / 1 cycle, whereas `add iy, bc` is 2 bytes / 2 cycles! Keep `HL` as the accumulator if possible, OR use `SP` (`di` + `ld sp, w` + `pop`? Careful: `pop` pops 3 bytes in ADL mode!).
+      4. Remember: `shift == 8` rounding is just `(mag + 128) >> 8` (1-byte extract of `H` + carry from `L >= 128`!). `shift == 9` is `((mag + 256) >> 8) >> 1`. `shift == 10` is `((mag + 512) >> 8) >> 2`.
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

@@ -1,0 +1,137 @@
+2026-11-18 04:59:51,882 - INFO - Logging to experiments/S3_calc_parser_openevolve/openevolve_output/logs/openevolve_20261118_045951.log
+2026-11-18 04:59:51,925 - INFO - Set random seed to 42 for reproducibility
+2026-11-18 04:59:51,926 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 04:59:51,926 - INFO - Initialized LLM ensemble with models: sonnet (weight: 1.00)
+2026-11-18 04:59:51,926 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 04:59:51,929 - INFO - Initialized prompt sampler
+2026-11-18 04:59:51,929 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-18 04:59:51,929 - INFO - Initialized program database with 0 programs
+2026-11-18 04:59:51,930 - INFO - Successfully loaded evaluation function from experiments/S3_calc_parser_openevolve/evaluator.py
+2026-11-18 04:59:51,930 - INFO - Initialized evaluator with experiments/S3_calc_parser_openevolve/evaluator.py
+2026-11-18 04:59:51,930 - INFO - Initialized OpenEvolve with experiments/S3_calc_parser_openevolve/initial_program.c
+2026-11-18 04:59:51,930 - INFO - Adding initial program to database
+2026-11-18 04:59:53,145 - INFO - Evaluated program f358359d-3f9f-4961-92ab-583ac4ce204c in 1.22s: combined_score=1.3850, bit_exact=True, binary_bytes=7220.0000, reason=passed 311 vectors, binary=7220B
+2026-11-18 04:59:53,146 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 5, 'diversity': 0}
+2026-11-18 04:59:53,157 - INFO - Initialized process parallel controller with 1 workers
+2026-11-18 04:59:53,157 - INFO - Set max None tasks per child
+2026-11-18 04:59:53,157 - INFO - Started process pool with 1 processes
+2026-11-18 04:59:53,157 - INFO - Using island-based evolution with 2 islands
+2026-11-18 04:59:53,157 - INFO - Island Status:
+2026-11-18 04:59:53,157 - INFO -  * Island 0: 1 programs, best=1.3850, avg=1.3850, diversity=0.00, gen=0 (best: f358359d-3f9f-4961-92ab-583ac4ce204c)
+2026-11-18 04:59:53,157 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 04:59:53,157 - INFO - Starting process-based evolution from iteration 1 for 15 iterations (total: 16)
+2026-11-18 04:59:53,160 - INFO - Early stopping disabled
+2026-11-18 05:00:13,165 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 0, 'diversity': 5}
+2026-11-18 05:00:13,168 - INFO - New best program 7713c956-7f47-48c7-8155-334ffcec0cb5 replaces f358359d-3f9f-4961-92ab-583ac4ce204c (combined_score: 1.3850 → 1.4073, +0.0223)
+2026-11-18 05:00:13,169 - INFO - Iteration 1: Program 7713c956-7f47-48c7-8155-334ffcec0cb5 (parent: f358359d-3f9f-4961-92ab-583ac4ce204c) completed in 19.74s
+2026-11-18 05:00:13,169 - INFO - Metrics: combined_score=1.4073, bit_exact=1.0000, binary_bytes=7106.0000, reason=passed 311 vectors, binary=7106B
+2026-11-18 05:00:13,169 - INFO - 🌟 New best solution found at iteration 1: 7713c956-7f47-48c7-8155-334ffcec0cb5
+2026-11-18 05:00:13,169 - INFO - Checkpointing new best solution at iteration 1
+2026-11-18 05:00:13,170 - INFO - Island Status:
+2026-11-18 05:00:13,170 - INFO -  * Island 0: 2 programs, best=1.4073, avg=1.3962, diversity=32.40, gen=1 (best: 7713c956-7f47-48c7-8155-334ffcec0cb5)
+2026-11-18 05:00:13,170 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 05:00:13,172 - INFO - Saved database with 2 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_1
+2026-11-18 05:00:13,173 - INFO - Saved best program at checkpoint 1 with metrics: combined_score=1.4073, bit_exact=True, binary_bytes=7106.0000, reason=passed 311 vectors, binary=7106B
+2026-11-18 05:00:13,173 - INFO - Saved checkpoint at iteration 1 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_1
+2026-11-18 05:00:31,153 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 2, 'diversity': 0}
+2026-11-18 05:00:31,154 - INFO - New best program 15055ac0-95af-40d9-94b3-0f9d567390d5 replaces 7713c956-7f47-48c7-8155-334ffcec0cb5 (combined_score: 1.4073 → 1.4182, +0.0109)
+2026-11-18 05:00:31,154 - INFO - Iteration 2: Program 15055ac0-95af-40d9-94b3-0f9d567390d5 (parent: f358359d-3f9f-4961-92ab-583ac4ce204c) completed in 17.98s
+2026-11-18 05:00:31,154 - INFO - Metrics: combined_score=1.4182, bit_exact=1.0000, binary_bytes=7051.0000, reason=passed 311 vectors, binary=7051B
+2026-11-18 05:00:31,154 - INFO - 🌟 New best solution found at iteration 2: 15055ac0-95af-40d9-94b3-0f9d567390d5
+2026-11-18 05:00:31,154 - INFO - Checkpointing new best solution at iteration 2
+2026-11-18 05:00:31,154 - INFO - Island Status:
+2026-11-18 05:00:31,154 - INFO -  * Island 0: 2 programs, best=1.4073, avg=1.3962, diversity=32.40, gen=1 (best: 7713c956-7f47-48c7-8155-334ffcec0cb5)
+2026-11-18 05:00:31,154 - INFO -    Island 1: 1 programs, best=1.4182, avg=1.4182, diversity=0.00, gen=1 (best: 15055ac0-95af-40d9-94b3-0f9d567390d5)
+2026-11-18 05:00:31,155 - INFO - Saved database with 3 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_2
+2026-11-18 05:00:31,156 - INFO - Saved best program at checkpoint 2 with metrics: combined_score=1.4182, bit_exact=True, binary_bytes=7051.0000, reason=passed 311 vectors, binary=7051B
+2026-11-18 05:00:31,156 - INFO - Saved checkpoint at iteration 2 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_2
+2026-11-18 05:00:49,406 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 2, 'diversity': 0}
+2026-11-18 05:00:49,409 - INFO - Iteration 3: Program 3b90fce5-422b-4977-9a3e-2ccb3bc9d682 (parent: f358359d-3f9f-4961-92ab-583ac4ce204c) completed in 18.25s
+2026-11-18 05:00:49,409 - INFO - Metrics: combined_score=1.4073, bit_exact=1.0000, binary_bytes=7106.0000, reason=passed 311 vectors, binary=7106B
+2026-11-18 05:01:09,446 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 1, 'diversity': 0}
+2026-11-18 05:01:09,447 - INFO - New best program 1a198e09-5e42-4a04-844d-a6cc08b44764 replaces 15055ac0-95af-40d9-94b3-0f9d567390d5 (combined_score: 1.4182 → 1.4192, +0.0010)
+2026-11-18 05:01:09,447 - INFO - Iteration 4: Program 1a198e09-5e42-4a04-844d-a6cc08b44764 (parent: 15055ac0-95af-40d9-94b3-0f9d567390d5) completed in 20.04s
+2026-11-18 05:01:09,447 - INFO - Metrics: combined_score=1.4192, bit_exact=1.0000, binary_bytes=7046.0000, reason=passed 311 vectors, binary=7046B
+2026-11-18 05:01:09,447 - INFO - 🌟 New best solution found at iteration 4: 1a198e09-5e42-4a04-844d-a6cc08b44764
+2026-11-18 05:01:09,447 - INFO - Checkpointing new best solution at iteration 4
+2026-11-18 05:01:09,447 - INFO - Island Status:
+2026-11-18 05:01:09,447 - INFO -  * Island 0: 3 programs, best=1.4073, avg=1.3999, diversity=21.60, gen=2 (best: 7713c956-7f47-48c7-8155-334ffcec0cb5)
+2026-11-18 05:01:09,447 - INFO -    Island 1: 2 programs, best=1.4192, avg=1.4187, diversity=1.40, gen=2 (best: 1a198e09-5e42-4a04-844d-a6cc08b44764)
+2026-11-18 05:01:09,450 - INFO - Saved database with 5 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_4
+2026-11-18 05:01:09,451 - INFO - Saved best program at checkpoint 4 with metrics: combined_score=1.4192, bit_exact=True, binary_bytes=7046.0000, reason=passed 311 vectors, binary=7046B
+2026-11-18 05:01:09,451 - INFO - Saved checkpoint at iteration 4 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_4
+2026-11-18 05:01:30,722 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 7, 'diversity': 9}
+2026-11-18 05:01:30,723 - INFO - Iteration 5: Program 2cee1943-5a0d-4b6d-80c8-5463390e51b1 (parent: f358359d-3f9f-4961-92ab-583ac4ce204c) completed in 21.27s
+2026-11-18 05:01:30,723 - INFO - Metrics: combined_score=1.4132, bit_exact=1.0000, binary_bytes=7076.0000, reason=passed 311 vectors, binary=7076B
+2026-11-18 05:01:30,723 - INFO - Checkpoint interval reached at iteration 5
+2026-11-18 05:01:30,723 - INFO - Island Status:
+2026-11-18 05:01:30,723 - INFO -  * Island 0: 4 programs, best=1.4132, avg=1.4032, diversity=25.63, gen=3 (best: 2cee1943-5a0d-4b6d-80c8-5463390e51b1)
+2026-11-18 05:01:30,724 - INFO -    Island 1: 2 programs, best=1.4192, avg=1.4187, diversity=1.40, gen=2 (best: 1a198e09-5e42-4a04-844d-a6cc08b44764)
+2026-11-18 05:01:30,725 - INFO - Saved database with 6 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_5
+2026-11-18 05:01:30,725 - INFO - Saved best program at checkpoint 5 with metrics: combined_score=1.4192, bit_exact=True, binary_bytes=7046.0000, reason=passed 311 vectors, binary=7046B
+2026-11-18 05:01:30,725 - INFO - Saved checkpoint at iteration 5 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_5
+2026-11-18 05:01:46,184 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 3, 'diversity': 1}
+2026-11-18 05:01:46,185 - INFO - Iteration 6: Program 4892898d-1b3f-4276-92dd-b38806a2e0d6 (parent: 1a198e09-5e42-4a04-844d-a6cc08b44764) completed in 15.46s
+2026-11-18 05:01:46,185 - INFO - Metrics: combined_score=1.4192, bit_exact=1.0000, binary_bytes=7046.0000, reason=passed 311 vectors, binary=7046B
+2026-11-18 05:02:03,157 - INFO - Iteration 7: Program 4011a5e5-9faf-4a7f-a16b-e1baf3264d57 (parent: 3b90fce5-422b-4977-9a3e-2ccb3bc9d682) completed in 16.98s
+2026-11-18 05:02:03,157 - INFO - Metrics: combined_score=1.4132, bit_exact=1.0000, binary_bytes=7076.0000, reason=passed 311 vectors, binary=7076B
+2026-11-18 05:02:15,966 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 0, 'diversity': 3}
+2026-11-18 05:02:15,966 - INFO - New best program 14ac0066-2ab4-45c8-a971-43af588eb500 replaces 1a198e09-5e42-4a04-844d-a6cc08b44764 (combined_score: 1.4192 → 1.4217, +0.0025)
+2026-11-18 05:02:15,967 - INFO - Iteration 8: Program 14ac0066-2ab4-45c8-a971-43af588eb500 (parent: 1a198e09-5e42-4a04-844d-a6cc08b44764) completed in 12.81s
+2026-11-18 05:02:15,967 - INFO - Metrics: combined_score=1.4217, bit_exact=1.0000, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:02:15,967 - INFO - 🌟 New best solution found at iteration 8: 14ac0066-2ab4-45c8-a971-43af588eb500
+2026-11-18 05:02:15,967 - INFO - Checkpointing new best solution at iteration 8
+2026-11-18 05:02:15,967 - INFO - Island Status:
+2026-11-18 05:02:15,967 - INFO -  * Island 0: 5 programs, best=1.4132, avg=1.4052, diversity=21.35, gen=4 (best: 2cee1943-5a0d-4b6d-80c8-5463390e51b1)
+2026-11-18 05:02:15,967 - INFO -    Island 1: 4 programs, best=1.4217, avg=1.4196, diversity=7.43, gen=4 (best: 14ac0066-2ab4-45c8-a971-43af588eb500)
+2026-11-18 05:02:15,968 - INFO - Saved database with 9 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_8
+2026-11-18 05:02:15,969 - INFO - Saved best program at checkpoint 8 with metrics: combined_score=1.4217, bit_exact=True, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:02:15,969 - INFO - Saved checkpoint at iteration 8 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_8
+2026-11-18 05:02:29,361 - INFO - Iteration 9: Program 754b0e9b-1ee3-43a1-9959-c559cc580500 (parent: 7713c956-7f47-48c7-8155-334ffcec0cb5) completed in 13.39s
+2026-11-18 05:02:29,362 - INFO - Metrics: combined_score=1.4132, bit_exact=1.0000, binary_bytes=7076.0000, reason=passed 311 vectors, binary=7076B
+2026-11-18 05:02:40,386 - INFO - Iteration 10: Program bafe4854-c200-4cab-bf10-964bb676ac20 (parent: 1a198e09-5e42-4a04-844d-a6cc08b44764) completed in 11.03s
+2026-11-18 05:02:40,387 - INFO - Metrics: combined_score=1.4217, bit_exact=1.0000, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:02:40,388 - INFO - Checkpoint interval reached at iteration 10
+2026-11-18 05:02:40,388 - INFO - Island Status:
+2026-11-18 05:02:40,388 - INFO -  * Island 0: 6 programs, best=1.4132, avg=1.4065, diversity=24.82, gen=5 (best: 2cee1943-5a0d-4b6d-80c8-5463390e51b1)
+2026-11-18 05:02:40,388 - INFO -    Island 1: 5 programs, best=1.4217, avg=1.4200, diversity=7.02, gen=5 (best: 14ac0066-2ab4-45c8-a971-43af588eb500)
+2026-11-18 05:02:40,391 - INFO - Saved database with 11 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_10
+2026-11-18 05:02:40,391 - INFO - Saved best program at checkpoint 10 with metrics: combined_score=1.4217, bit_exact=True, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:02:40,391 - INFO - Saved checkpoint at iteration 10 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_10
+2026-11-18 05:02:58,972 - WARNING - Iteration 11 error [full_rewrite]: All edits were outside the EVOLVE-BLOCK regions
+2026-11-18 05:03:14,754 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 0, 'diversity': 4}
+2026-11-18 05:03:14,755 - INFO - Iteration 12: Program 043278b9-1419-46ee-b6d5-b9e2dae69aca (parent: bafe4854-c200-4cab-bf10-964bb676ac20) completed in 15.78s
+2026-11-18 05:03:14,755 - INFO - Metrics: combined_score=1.4207, bit_exact=1.0000, binary_bytes=7039.0000, reason=passed 311 vectors, binary=7039B
+2026-11-18 05:03:28,997 - INFO - Iteration 13: Program 36b1ee1a-8c3e-4d1b-b40a-5aeb83ad4c02 (parent: 7713c956-7f47-48c7-8155-334ffcec0cb5) completed in 14.24s
+2026-11-18 05:03:28,998 - INFO - Metrics: combined_score=1.4132, bit_exact=1.0000, binary_bytes=7076.0000, reason=passed 311 vectors, binary=7076B
+2026-11-18 05:03:48,661 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 1, 'diversity': 3}
+2026-11-18 05:03:48,663 - INFO - Iteration 14: Program 96d99f72-f30b-4156-b801-64b1a7086b1d (parent: 043278b9-1419-46ee-b6d5-b9e2dae69aca) completed in 19.66s
+2026-11-18 05:03:48,663 - INFO - Metrics: combined_score=1.4217, bit_exact=1.0000, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:04:12,334 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 5, 'diversity': 5}
+2026-11-18 05:04:12,335 - INFO - Iteration 15: Program a964abe4-1ff6-4f1f-b1c9-772ff8ae16bc (parent: 4011a5e5-9faf-4a7f-a16b-e1baf3264d57) completed in 23.67s
+2026-11-18 05:04:12,335 - INFO - Metrics: combined_score=1.4094, bit_exact=1.0000, binary_bytes=7095.0000, reason=passed 311 vectors, binary=7095B
+2026-11-18 05:04:12,335 - INFO - Checkpoint interval reached at iteration 15
+2026-11-18 05:04:12,335 - INFO - Island Status:
+2026-11-18 05:04:12,335 - INFO -  * Island 0: 8 programs, best=1.4132, avg=1.4077, diversity=12.20, gen=7 (best: 2cee1943-5a0d-4b6d-80c8-5463390e51b1)
+2026-11-18 05:04:12,335 - INFO -    Island 1: 7 programs, best=1.4217, avg=1.4203, diversity=12.53, gen=7 (best: 14ac0066-2ab4-45c8-a971-43af588eb500)
+2026-11-18 05:04:12,342 - INFO - Saved database with 15 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:04:12,342 - INFO - Saved best program at checkpoint 15 with metrics: combined_score=1.4217, bit_exact=True, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:04:12,342 - INFO - Saved checkpoint at iteration 15 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:04:12,342 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-11-18 05:04:12,346 - INFO - Saved database with 15 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:04:12,346 - INFO - Saved best program at checkpoint 15 with metrics: combined_score=1.4217, bit_exact=True, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:04:12,346 - INFO - Saved checkpoint at iteration 15 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:04:12,350 - INFO - Stopped process pool
+2026-11-18 05:04:12,350 - INFO - Using tracked best program: 14ac0066-2ab4-45c8-a971-43af588eb500
+2026-11-18 05:04:12,350 - INFO - Evolution complete. Best program has metrics: combined_score=1.4217, bit_exact=True, binary_bytes=7034.0000, reason=passed 311 vectors, binary=7034B
+2026-11-18 05:04:12,351 - INFO - Saved best program to experiments/S3_calc_parser_openevolve/openevolve_output/best/best_program.c with program info to experiments/S3_calc_parser_openevolve/openevolve_output/best/best_program_info.json
+
+Evolution complete!
+Best program metrics:
+  combined_score: 1.4217
+  bit_exact: 1.0000
+  binary_bytes: 7034.0000
+  reason: passed 311 vectors, binary=7034B
+
+Latest checkpoint saved at: experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+To resume, use: --checkpoint experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15

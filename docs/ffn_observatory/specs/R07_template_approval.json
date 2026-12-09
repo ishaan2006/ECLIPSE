@@ -1,0 +1,62 @@
+{
+  "record_version": 1,
+  "decision": "D037",
+  "templates": [
+    {
+      "template_id": "add_have_and_get",
+      "template_version": "1",
+      "definition_sha256": "32a84884508561239ec657d3e6a124af3b99456eaf4282c6a6a31a8a8892ac4b",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    },
+    {
+      "template_id": "add_two_boxes",
+      "template_version": "1",
+      "definition_sha256": "80e30a9ffb2cac1b6fca3d1cdbf86da2f62bb75cc1a0356f7289348955e46404",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    },
+    {
+      "template_id": "add_two_shelves",
+      "template_version": "1",
+      "definition_sha256": "b7af5241b419b82bd8633f85d8a1d83d859abea35d53a3bb1d0e209d4d0c3d28",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    },
+    {
+      "template_id": "subtract_gave_away",
+      "template_version": "1",
+      "definition_sha256": "946c03e979319fafe4d9d7940aa6cb342298cc673420c8c5cae64afcc7fcda7f",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    },
+    {
+      "template_id": "subtract_taken_out",
+      "template_version": "1",
+      "definition_sha256": "3fc030383b496df422498f640b4cf4ade09278c9100ae75e7887cd0d227508bf",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    },
+    {
+      "template_id": "multiply_groups",
+      "template_version": "1",
+      "definition_sha256": "91045f45181d211f931f78c0bd43a209584e1d07094965b5ffa8618d93f87a4f",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    },
+    {
+      "template_id": "divide_equal_share",
+      "template_version": "1",
+      "definition_sha256": "beffebdcfbdb73c194fe6029bc16baa60e38cd62ca1434395bb9cc5ed770ea7f",
+      "status": "approved",
+      "reviewer": "swarm-leader (delegated authority, D037, 2026-11-13)",
+      "decision": "D037"
+    }
+  ]
+}

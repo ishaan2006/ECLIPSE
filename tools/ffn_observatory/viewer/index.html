@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFN Observatory</title>
+<link rel="stylesheet" href="/viewer.css">
+</head>
+<body data-three-state="loading">
+<a class="skip-link" href="#page-root">Skip to page content</a>
+<div class="app-shell">
+<header class="top-bar">
+<a class="brand" href="#/home">FFN Observatory <span class="brand-note">local</span></a>
+<span id="active-run-chip" class="run-chip" role="status">Loading run…</span>
+<a id="running-jobs-badge" class="jobs-badge" href="#/jobs" hidden>0 active jobs</a>
+<div class="top-actions">
+<button id="theme-toggle-btn" type="button">Theme: System</button>
+<button id="glossary-toggle-btn" class="guide-toggle-btn" type="button" aria-haspopup="dialog" aria-expanded="false" title="Open Field Guide & Glossary (Shortcut: ?)"><span class="guide-icon">📖</span> Guide & Glossary <kbd class="guide-kbd">?</kbd></button>
+<button id="quit-button" class="quit-button" type="button">Quit</button>
+</div>
+</header>
+<nav id="left-nav" class="left-nav" aria-label="Main navigation"></nav>
+<main id="page-root" class="page-root" tabindex="-1" aria-busy="false">
+<!-- Explore markup (the activation viewer). viewer.js keeps a pristine copy and remounts it on each visit. -->
+<div class="explore-page">
+<div class="page-heading"><div><p class="eyebrow">FFN OBSERVATORY / LOCAL INSPECTOR</p><h1>Activation field</h1></div><span id="run-status" class="status" role="status">Loading runs…</span></div>
+
+<section class="controls" aria-label="Viewer controls">
+<label>Run<select id="run-select"></select></label><label>Layer<select id="layer-select"></select></label><label>Bank<select id="bank-select"></select></label>
+<label>Heatmap scale<select id="heatmap-scale"><option value="activation_count">Activation count</option><option value="conditional_rate">Conditional rate</option><option value="global_rate">Global rate</option></select></label>
+<label>Table filter<select id="neuron-filter"><option value="all">All neurons</option><option value="activated">Activated (count above 0)</option><option value="not-activated">Not activated (count 0)</option></select></label>
+<label>Sort table by<select id="sort-select"><option value="neuron_index">Neuron index</option><option value="activation_count">Activation count</option><option value="conditional_rate">Conditional rate</option><option value="global_rate">Global rate</option><option value="minimum">Minimum</option><option value="maximum">Maximum</option><option value="mean">Mean</option><option value="saturation_count">Saturation</option></select></label>
+<button id="reset-camera" type="button">Reset view</button>
+</section>
+<section id="playback-panel" class="heatmap-panel" aria-label="Token playback" hidden>
+<div class="section-heading"><h2 id="playback-title">Token playback</h2><p id="playback-status">Ready</p></div>
+<div class="controls" style="margin-top:10px;">
+<label>Sample<select id="playback-sample-select"></select></label>
+<button id="playback-prev" type="button" aria-label="Previous token">◀ Prev</button>
+<button id="playback-play" type="button" aria-label="Play or pause">Play</button>
+<button id="playback-next" type="button" aria-label="Next token">Next ▶</button>
+<label>Position <span id="playback-pos-label">0 / 0</span><input id="playback-scrub" type="range" min="0" max="0" value="0" aria-label="Timeline position scrubber"></label>
+<label>Mode<select id="playback-mode"><option value="instantaneous">Instantaneous magnitude</option><option value="cumulative">Cumulative count</option></select></label>
+</div>
+<div class="details" id="playback-timeline" style="margin-top:8px;">
+<span>Input token: <strong id="playback-token">-</strong></span> · <span>Predicted next: <strong id="playback-next-token">-</strong></span> · <span>Expert: <strong id="playback-expert">-</strong></span>
+<div id="playback-metadata" style="color:var(--muted);font-size:11px;margin-top:4px;"></div>
+</div>
+</section>
+<nav class="exports" aria-label="Export data"><a id="neurons-csv" download="neurons.csv">Download neuron CSV</a><a id="neurons-json" download="neurons.json">Download neuron JSON</a><a id="banks-csv" download="banks.csv">Download bank CSV</a><a id="banks-json" download="banks.json">Download bank JSON</a></nav>
+<div class="layout"><section class="stage" aria-label="Interactive 3D neuron bars"><canvas id="scene" aria-label="3D activation bars"></canvas><p id="webgl-note" class="webgl-note" role="status" hidden></p><div id="tooltip" role="status" hidden></div><div class="legend"><span>LOW</span><i></i><span>HIGH</span></div><p class="hint">Drag to orbit · right-drag to pan · scroll to zoom · click a bar to pin details</p></section><aside><h2 id="bank-title">Choose a run</h2><p id="summary" class="summary">Loading API data…</p><div id="details" class="details">Select a neuron to inspect its statistics.</div></aside></div>
+<section class="heatmap-panel" aria-labelledby="heatmap-title"><div class="section-heading"><h2 id="heatmap-title">2D activation heatmap</h2><p>Neuron index runs left to right. Color uses the selected metric; each cell also exposes its value. Gray cells are unobserved or unavailable.</p></div><div class="heatmap-wrap"><canvas id="heatmap" aria-label="Neuron activation heatmap"></canvas><div id="heatmap-empty" hidden>No neurons available for this bank.</div></div><div class="heatmap-legend"><span id="heatmap-min">0</span><i></i><span id="heatmap-max">0</span><span>Gray: not observed</span></div></section>
+<section class="accessible"><h2>Neuron statistics</h2><p id="table-status" class="table-status" aria-live="polite">Sortable with the “Sort table by” control.</p><div class="table-wrap"><table><caption id="table-caption">Neuron statistics for selected bank</caption><thead><tr><th scope="col">Neuron</th><th scope="col">Activation count</th><th scope="col">Conditional rate</th><th scope="col">Global rate</th><th scope="col">Minimum</th><th scope="col">Maximum</th><th scope="col">Mean</th><th scope="col">Saturation</th></tr></thead><tbody id="neuron-rows"></tbody></table></div></section>
+
+</div>
+</main>
+</div>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<!-- Side Slide-over Field Guide & Glossary Drawer -->
+<div id="glossary-backdrop" class="glossary-backdrop" hidden></div>
+<aside id="glossary-drawer" class="glossary-drawer" role="dialog" aria-label="Project Guide and Field Glossary" aria-modal="true" tabindex="-1" hidden>
+<div class="glossary-header">
+<div><span class="glossary-eyebrow">OBSERVATORY REFERENCE</span><h2>Field Guide & Glossary</h2></div>
+<button id="glossary-close-btn" class="glossary-close-btn" type="button" aria-label="Close Guide">✕</button>
+</div>
+<div class="glossary-search-wrap">
+<input id="glossary-search" class="glossary-search-input" type="search" placeholder="Search terms (e.g. anchor, routing, saturation, replay)..." aria-label="Filter terms">
+</div>
+<div class="glossary-nav">
+<button type="button" class="glossary-pill active" data-target="section-overview">Overview</button>
+<button type="button" class="glossary-pill" data-target="section-architecture">Architecture & MoE</button>
+<button type="button" class="glossary-pill" data-target="section-metrics">Metrics & Math</button>
+<button type="button" class="glossary-pill" data-target="section-colors">Visuals & States</button>
+<button type="button" class="glossary-pill" data-target="section-playback">Playback</button>
+<button type="button" class="glossary-pill" data-target="section-cli">CLI Tools</button>
+</div>
+<div class="glossary-body">
+<div id="glossary-empty-msg" class="glossary-empty" hidden>No matching terms found. Try searching for "anchor", "expert", "rate", or "saturation".</div>
+
+<section id="section-overview" class="glossary-section">
+<h3 class="glossary-section-title">1. What is the FFN Observatory?</h3>
+<div class="glossary-card">
+<h4 class="glossary-term">FFN Observatory Engine <span class="glossary-tag">Core</span></h4>
+<p class="glossary-desc">An end-to-end mechanistic interpretability and activation telemetry platform for Stage 3 transformer models. It inspects the feed-forward network (FFN) layers, measuring which neurons activate, how sparse router gates dispatch tokens across experts, and where knowledge localizes.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Execution & Truth Level <span class="glossary-tag">[host]</span></h4>
+<p class="glossary-desc">All statistics, histograms, and routing decisions are computed deterministically on the host PyTorch runtime (<code>[host]</code>) or integer emulator (<code>[CEmu-standin-rom]</code>). Numbers reflect actual model activations, not synthetic estimates.</p>
+</div>
+</section>
+
+<section id="section-architecture" class="glossary-section">
+<h3 class="glossary-section-title">2. Architecture & Mixture-of-Experts</h3>
+<div class="glossary-card">
+<h4 class="glossary-term">Layers (0 to 5) <span class="glossary-tag">Topology</span></h4>
+<p class="glossary-desc">The model features 6 stacked transformer blocks. Each layer possesses attention/recurrent modules followed by a specialized Mixture-of-Experts (MoE) FFN block.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Anchor Banks (<code>layer:X/anchor</code>) <span class="glossary-tag">Unconditional</span></h4>
+<p class="glossary-desc">Shared MLP neurons that execute on <strong>every single token</strong> passing through the layer. They provide a common representation baseline that does not depend on expert routing decisions.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Routed Banks (<code>layer:X/routed:Y</code>) <span class="glossary-tag">Sparse MoE</span></h4>
+<p class="glossary-desc">Specialized expert networks (e.g., Experts 0, 1, 2, 3). For each token, the gating router evaluates token embeddings and dynamically routes the token to the highest-affinity expert bank.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Down-Projection Capture <span class="glossary-tag">Stage Semantics</span></h4>
+<p class="glossary-desc">Observations capture the hidden feature vector right as it enters the FFN <code>down_proj</code> layer (after activation). This directly exposes what features each expert detects before projecting back to the residual stream.</p>
+</div>
+</section>
+
+<section id="section-metrics" class="glossary-section">
+<h3 class="glossary-section-title">3. Metrics & Mathematical Definitions</h3>
+<div class="glossary-card">
+<h4 class="glossary-term">Activation Count <span class="glossary-tag">Count</span></h4>
+<p class="glossary-desc">Total number of times a neuron fired with magnitude strictly above the threshold (<code>value &gt; epsilon</code>, default 0). Represents active participation in the computation.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Bank Opportunities <span class="glossary-tag">Denominator</span></h4>
+<p class="glossary-desc">Total number of tokens in the evaluated corpus that were dispatched to this specific expert bank. For anchor banks, this equals total layer tokens.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Layer Opportunities <span class="glossary-tag">Denominator</span></h4>
+<p class="glossary-desc">Total number of tokens evaluated across the entire layer (sum of all opportunities across all experts).</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Conditional Rate (%) <span class="glossary-tag">Specialization</span></h4>
+<p class="glossary-desc"><code>Activation Count / Bank Opportunities</code>. The frequency at which this neuron fires <em>when its expert is selected</em>. High conditional rate indicates a core specialist feature for that expert.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Global Rate (%) <span class="glossary-tag">Utilization</span></h4>
+<p class="glossary-desc"><code>Activation Count / Layer Opportunities</code>. The fraction of all corpus tokens that triggered this neuron. High global rate indicates general syntactic or structural features.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Saturation Count <span class="glossary-tag">Quantization</span></h4>
+<p class="glossary-desc">How many times a quantized neuron hit the maximum integer code (e.g., <code>255</code> in UINT8 scale 64). Signals clipping against dynamic range ceilings.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Zero Count <span class="glossary-tag">Sparsity</span></h4>
+<p class="glossary-desc">Tokens where the expert was selected, but this specific neuron remained inactive (magnitude 0). Measures FFN sparsity.</p>
+</div>
+</section>
+
+<section id="section-colors" class="glossary-section">
+<h3 class="glossary-section-title">4. Visual Guide & State Semantics</h3>
+<div class="glossary-card">
+<h4 class="glossary-term">Heatmap Layout <span class="glossary-tag">Topology</span></h4>
+<p class="glossary-desc">Neuron index runs left-to-right across columns, then top-to-bottom. Position is fixed by <code>neuron_index</code> so neuron locations stay consistent across runs.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Color Gradient (Green to Yellow) <span class="glossary-tag">Palette</span></h4>
+<p class="glossary-desc">Deep cool green represents low or zero activations. Bright yellow/orange highlights hot, high-frequency neurons.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Gray (#626a67) vs Zero <span class="glossary-tag">Safety Invariant</span></h4>
+<p class="glossary-desc"><strong>Gray</strong> indicates an <em>unobserved bank</em> (0 bank opportunities, no data) or an unavailable metric. In FFN Observatory, unobserved data is never disguised as 0% activation.</p>
+</div>
+</section>
+
+<section id="section-playback" class="glossary-section">
+<h3 class="glossary-section-title">5. Token Playback & Scrubbing</h3>
+<div class="glossary-card">
+<h4 class="glossary-term">Instantaneous Magnitude <span class="glossary-tag">I01</span></h4>
+<p class="glossary-desc">Displays the exact activation vector generated exclusively by the currently scrubbed token position.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Cumulative Count <span class="glossary-tag">I01</span></h4>
+<p class="glossary-desc">Displays the running cumulative total of activations from the beginning of the prompt up to the scrubbed token.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Token Alignment (LCS) <span class="glossary-tag">I02</span></h4>
+<p class="glossary-desc">Longest-Common-Subsequence alignment between different prompts to pinpoint exact token routing shifts and neuron drift.</p>
+</div>
+</section>
+
+<section id="section-cli" class="glossary-section">
+<h3 class="glossary-section-title">6. CLI Tools & Workflows</h3>
+<div class="glossary-card">
+<h4 class="glossary-term">Custom Prompt Observer <span class="glossary-tag">./observe_prompt.sh</span></h4>
+<p class="glossary-desc"><code>./observe_prompt.sh "What is 25 * 4?" --serve</code><br>Decomposes your text, executes the Stage 3 student model, prints token routing in terminal, and launches the web UI.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Local Web Viewer Launcher <span class="glossary-tag">./serve_demo.sh</span></h4>
+<p class="glossary-desc"><code>./serve_demo.sh [run_dir]</code><br>Launches the local HTTP observatory viewer on <code>http://127.0.0.1:8000</code> with zero external web dependencies.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Terminal Bank Inspector <span class="glossary-tag">inspect</span></h4>
+<p class="glossary-desc"><code>python -m tools.ffn_observatory inspect --run &lt;dir&gt; --bank "layer:0/routed:0" --limit 10</code><br>Displays formatted terminal table of neuron firing rates.</p>
+</div>
+<div class="glossary-card">
+<h4 class="glossary-term">Integrity Verifier <span class="glossary-tag">verify</span></h4>
+<p class="glossary-desc"><code>python -m tools.ffn_observatory verify --run &lt;dir&gt;</code><br>Executes 63 invariant checks confirming bank hashes, finite counts, and zero violations.</p>
+</div>
+</div>
+</aside>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "model_name": "mnist_logic_gate_network",
+  "gates_per_layer": [
+    8000,
+    8000,
+    8000,
+    8000
+  ],
+  "input_signal_count": 768,
+  "thermometer_thresholds": [
+    64,
+    128,
+    192
+  ],
+  "number_of_classes": 10,
+  "output_group_size": 800,
+  "tau": 10.0,
+  "epochs": 10,
+  "learning_rate": 0.01,
+  "batch_size": 128,
+  "random_seed": 0,
+  "gate_function_names": [
+    "FALSE",
+    "AND",
+    "A_AND_NOT_B",
+    "A",
+    "NOT_A_AND_B",
+    "B",
+    "XOR",
+    "OR",
+    "NOR",
+    "XNOR",
+    "NOT_B",
+    "A_OR_NOT_B",
+    "NOT_A",
+    "NOT_A_OR_B",
+    "NAND",
+    "TRUE"
+  ],
+  "gate_record_bytes": 5,
+  "gate_record_format": "[function_index uint8, input_a uint16 LE, input_b uint16 LE]",
+  "discretized_integer_test_accuracy_percent": 95.35,
+  "gate_bin_sha256": "e87fda1539750033202fa2589c856127dc4984e150aecbad937757bd9bdea09b",
+  "golden_cases": 100
+}

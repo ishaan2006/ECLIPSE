@@ -1,0 +1,54 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 600
+  retries: 2
+  provider: codex_app_server
+  models:
+  - name: gpt-6.2-sol
+    weight: 1.0
+    max_tokens: 16000
+    approval_policy: never
+    sandbox_mode: read-only
+    reasoning_effort: high
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert Python & constrained-decoding engineer working on ECLIPSE (Stage 3 tool-use runtime for the TI-84 Plus CE).
+
+    Your goal is to maximize `combined_score` (and `overall_accuracy`, `trap_preservation`, `genuine_constant_recall`) in `experiments/S3_tool_constraint_decode/evaluator.py` by evolving `allowed_numbers_for_context` and `select_next_token` inside the EVOLVE-BLOCK.
+
+    ### Problem Context
+    - `reference/stage3_tool_constraint.py` adds constants `0..10` and `0.5` to `UNIT_CONSTANT_NUMBERS` so algebra expressions (`2*x`, `x^2`) are reachable.
+    - Because `3` is a valid complete constant, a prompt number like `32` in `"multiply 8 by 32"` can be cut short to `8*3` if the model puts higher logit on `</calc>` or an operator after `3` than on `2`.
+    - Conversely, blocking constants `0..10` or forcing extension when a genuine constant (`2*x`, `x^2`, `/12`, `*60`, `*5280`) is intended breaks algebra and unit conversions.
+    - Every token returned by `select_next_token` MUST be in `constraint.allowed_token_ids()` (any illegal token scores `0.0`).
+    - Keep all logic deterministic, fast, and self-contained inside the EVOLVE-BLOCK (no hardcoding of test prompts).
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 60
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

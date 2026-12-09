@@ -1,0 +1,28 @@
+diff --git a/tests/autotester/headless_cli.cpp b/tests/autotester/headless_cli.cpp
+index fa2951e..a58a873 100644
+--- a/tests/autotester/headless_cli.cpp
++++ b/tests/autotester/headless_cli.cpp
+@@ -340,6 +340,23 @@ bool runCommand(const std::string& line)
+         respond(std::string("OK screen-hash ") + hash);
+         return true;
+     }
++    if (command == "dump-ram") {
++        /* ECLIPSE addition: writes calculator RAM 0xD00000-0xD657FF (0x65800 bytes) raw to a file. */
++        std::string path;
++        std::getline(input >> std::ws, path);
++        std::ofstream ram_file(path, std::ios::binary);
++        if (path.empty() || !ram_file) {
++            respond("ERR cannot open " + path);
++        } else {
++            ram_file.write(reinterpret_cast<const char*>(cemucore::mem.ram.block), 0x65800);
++            if (!ram_file) {
++                respond("ERR failed to write " + path);
++            } else {
++                respond("OK dump-ram " + path);
++            }
++        }
++        return true;
++    }
+     if (command == "send-file") {
+         std::string arguments;
+         std::string location_text;

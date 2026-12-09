@@ -1,0 +1,24 @@
+"""Usage: python3 record.py <spec.json>. spec: {"commit":..,"features":{ID:{"status","files":[],"tests":[],"evidence":[],"docs":[],"limitations_add":[],"limitations_set":[]}},"transitions_file":path|null,"task_key":..,"task_status":..}"""
+import json, sys
+spec = json.load(open(sys.argv[1]))
+root = "/Users/ishaandixit/orca/workspaces/TIG1/Finish-Project/agent_state/ffn_observatory/"
+d = json.load(open(root + "FEATURES.json")); F = {f["id"]: f for f in d["features"]}
+for fid, u in spec["features"].items():
+    f = F[fid]
+    f["status"] = u["status"]
+    for k, src in (("implementation_files", "files"), ("tests", "tests"), ("acceptance_evidence", "evidence"), ("docs", "docs")):
+        for v in u.get(src, []):
+            if v not in f[k]: f[k].append(v)
+    if "limitations_set" in u: f["limitations"] = u["limitations_set"]
+    f["limitations"] = list(f["limitations"]) + u.get("limitations_add", [])
+    if u["status"] == "verified": f["last_verified_commit"] = spec["commit"]
+json.dump(d, open(root + "FEATURES.json", "w"), indent=2, ensure_ascii=False)
+if spec.get("transitions_file"):
+    st = json.load(open(root + "state_transitions.json"))
+    new = json.load(open(spec["transitions_file"]))
+    st["transitions"].extend(new)
+    json.dump(st, open(root + "state_transitions.json", "w"), indent=1, ensure_ascii=False)
+if spec.get("task_key"):
+    sp = "/private/tmp/claude-501/-Users-ishaandixit-orca-workspaces-TIG1-Finish-Project/2d1445ab-f2b6-4626-a44d-cb4696a3a44e/scratchpad/specs/status.json"
+    s = json.load(open(sp)); s[spec["task_key"]] = spec.get("task_status", "merged"); json.dump(s, open(sp, "w"))
+import collections; print(collections.Counter(f["status"] for f in d["features"]))

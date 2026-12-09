@@ -1,0 +1,12 @@
+{
+  "boundary_counts": {
+    "at_maximum": 1058143,
+    "boundary_total": 8585887,
+    "quantization_zero_total": 0,
+    "saturation_total": 1058062,
+    "zero_total": 7527744
+  },
+  "falsified": true,
+  "falsifying_number": "quantization_zero_total <= saturation_total",
+  "label": "[host]"
+}

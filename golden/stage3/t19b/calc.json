@@ -1,0 +1,121 @@
+{
+  "fixture_only_prompt": "<ste><user>what is 6 * 7?<bot>",
+  "prompt_token_ids": [
+    929,
+    8,
+    3,
+    943,
+    74,
+    171,
+    929,
+    992,
+    929,
+    995,
+    929,
+    989,
+    965,
+    4
+  ],
+  "generated_token_ids": [
+    929,
+    6,
+    992,
+    995,
+    989,
+    7,
+    929,
+    988,
+    983,
+    929,
+    944,
+    929,
+    5
+  ],
+  "model_step_logit_hashes": [
+    {
+      "step": 0,
+      "context_tokens": 14,
+      "logit_sha256_i64le": "990d8dab1196a76888acaf77198d7ee7af827518239cd4ed41578638e9f26b1d",
+      "selected_token_id": 929
+    },
+    {
+      "step": 1,
+      "context_tokens": 15,
+      "logit_sha256_i64le": "ad3c2c18a61746ec591ffbdaf75501e8b63bdf0a9fd83b32243a17bd7c90556b",
+      "selected_token_id": 6
+    },
+    {
+      "step": 2,
+      "context_tokens": 16,
+      "logit_sha256_i64le": "2fd7a9c84e9113d8cf9104fdfb21002342a5a3c0ab4dd1be4d755a2e452b905e",
+      "selected_token_id": 992,
+      "constrained_candidate_count": 14
+    },
+    {
+      "step": 3,
+      "context_tokens": 17,
+      "logit_sha256_i64le": "9b7d4b10d0ef8570028bede636cdc57845f51031a4b1fec497e25690a65de821",
+      "selected_token_id": 995,
+      "constrained_candidate_count": 9
+    },
+    {
+      "step": 4,
+      "context_tokens": 18,
+      "logit_sha256_i64le": "948a14d9170ccd7ef0de9c191a2bacee155039d32a6fd20c992c507202fe23f0",
+      "selected_token_id": 989,
+      "constrained_candidate_count": 14
+    },
+    {
+      "step": 5,
+      "context_tokens": 19,
+      "logit_sha256_i64le": "e81b369272a0c3c73c5b466ffdf117496fff6dcbef0b3e300b07e17d2c4c1bff",
+      "selected_token_id": 7,
+      "constrained_candidate_count": 8
+    },
+    {
+      "step": 6,
+      "context_tokens": 23,
+      "logit_sha256_i64le": "c21c13e3669e6184efb4883a3a9a247b5f56cb7e7c771008dba4a9c390e3f3de",
+      "selected_token_id": 929
+    },
+    {
+      "step": 7,
+      "context_tokens": 24,
+      "logit_sha256_i64le": "122ee903664258f6fd1cf615d654418c0189f822f95eac051b84877c80ffa657",
+      "selected_token_id": 944
+    },
+    {
+      "step": 8,
+      "context_tokens": 25,
+      "logit_sha256_i64le": "7623127bb6d087476c007278834e5955abf9563e94b0cc0e8524a93212ae173b",
+      "selected_token_id": 929
+    },
+    {
+      "step": 9,
+      "context_tokens": 26,
+      "logit_sha256_i64le": "e23819f41048f88a8c6785b3fe50b39a845afeb6d92abb776b0801abee7e2f3a",
+      "selected_token_id": 5
+    }
+  ],
+  "injections": [
+    {
+      "after_generated_token_index": 5,
+      "expression": "6*7",
+      "result_text": "42",
+      "encoded_result_token_ids": [
+        929,
+        988,
+        983
+      ],
+      "dropped_leading_token_929": false,
+      "injected_token_ids": [
+        929,
+        988,
+        983
+      ],
+      "truncated_to_reply_cap": false
+    }
+  ],
+  "ended": true,
+  "decoded_generated_text": "<calc>6*7</calc> 42 . <end>"
+}

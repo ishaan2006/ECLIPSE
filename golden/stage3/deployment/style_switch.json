@@ -1,0 +1,142 @@
+{
+  "fixture_only_prompt": "<ste><user>talk normally<normal><bot>",
+  "prompt_token_ids": [
+    929,
+    8,
+    3,
+    931,
+    138,
+    952,
+    50,
+    41,
+    945,
+    670,
+    9,
+    4
+  ],
+  "generated_token_ids": [
+    929,
+    6,
+    983,
+    986,
+    995,
+    983,
+    982,
+    7,
+    988,
+    992,
+    982,
+    929,
+    944,
+    929,
+    5
+  ],
+  "model_step_logit_hashes": [
+    {
+      "step": 0,
+      "context_tokens": 12,
+      "logit_sha256_i64le": "ac0566156f635a41fa4de898537d1daf30fc9fd76831085310e634bda44b40d4",
+      "logit_fnv1a32_i32le": 99083129,
+      "selected_token_id": 929
+    },
+    {
+      "step": 1,
+      "context_tokens": 13,
+      "logit_sha256_i64le": "6a861f5e37b3dacf4e36ddc2a51ebd4b541e5e080b72a214efbe3187800f91d6",
+      "logit_fnv1a32_i32le": 4094862664,
+      "selected_token_id": 6
+    },
+    {
+      "step": 2,
+      "context_tokens": 14,
+      "logit_sha256_i64le": "ed8f938a2772051dc574b3efcf789e93b9941aa1a043c9e46bff5fe70da3dd3a",
+      "logit_fnv1a32_i32le": 2298664360,
+      "selected_token_id": 983
+    },
+    {
+      "step": 3,
+      "context_tokens": 15,
+      "logit_sha256_i64le": "9ada5889557cfdb09284d9da91deea3a349842cdda46fa4ad166cc089a0a69f9",
+      "logit_fnv1a32_i32le": 1794499441,
+      "selected_token_id": 986
+    },
+    {
+      "step": 4,
+      "context_tokens": 16,
+      "logit_sha256_i64le": "2eed6b6fd742dc360b015e3679b920178e116af33aa9dafeb5e89cddbf5c05c8",
+      "logit_fnv1a32_i32le": 1951111059,
+      "selected_token_id": 995
+    },
+    {
+      "step": 5,
+      "context_tokens": 17,
+      "logit_sha256_i64le": "aa67fe595ec183b4ae05d09e9871d23f51fe107131d766d7e858b75566a5bab5",
+      "logit_fnv1a32_i32le": 1095980692,
+      "selected_token_id": 983
+    },
+    {
+      "step": 6,
+      "context_tokens": 18,
+      "logit_sha256_i64le": "f4f494cb5070c46ebbab48ffd6633ac13a763fe9df54b38446d3c25e3d1de329",
+      "logit_fnv1a32_i32le": 351133723,
+      "selected_token_id": 982
+    },
+    {
+      "step": 7,
+      "context_tokens": 19,
+      "logit_sha256_i64le": "bb896b9e51a1f589a0ff176f7db54658be06f293662d4e1d1a2bd2501c34ae1f",
+      "logit_fnv1a32_i32le": 3777478754,
+      "selected_token_id": 7
+    },
+    {
+      "step": 8,
+      "context_tokens": 23,
+      "logit_sha256_i64le": "216bbe99dbaa10212eb761cbefe52e426782fe5e40e702a46b77e1d3f360577f",
+      "logit_fnv1a32_i32le": 3623769694,
+      "selected_token_id": 929
+    },
+    {
+      "step": 9,
+      "context_tokens": 24,
+      "logit_sha256_i64le": "5097a2b152b8f5f8794e88f9d61bc77b1b65577cea4c291b336274eb23e91d1b",
+      "logit_fnv1a32_i32le": 3783605575,
+      "selected_token_id": 944
+    },
+    {
+      "step": 10,
+      "context_tokens": 25,
+      "logit_sha256_i64le": "22e7f8b96ab91758bfea3733ded668277ae55f2c1dd8d29b0603635f06d072a7",
+      "logit_fnv1a32_i32le": 1532231471,
+      "selected_token_id": 929
+    },
+    {
+      "step": 11,
+      "context_tokens": 26,
+      "logit_sha256_i64le": "664cc98c109db3ecbc760ef1e8f2ab94ee4df7f95c4cfeec2c809fea6aa564b2",
+      "logit_fnv1a32_i32le": 108856388,
+      "selected_token_id": 5
+    }
+  ],
+  "injections": [
+    {
+      "after_generated_token_index": 7,
+      "expression": "23*20",
+      "result_text": "460",
+      "encoded_result_token_ids": [
+        929,
+        988,
+        992,
+        982
+      ],
+      "dropped_leading_token_929": true,
+      "injected_token_ids": [
+        988,
+        992,
+        982
+      ],
+      "truncated_to_reply_cap": false
+    }
+  ],
+  "ended": true,
+  "decoded_generated_text": "<calc>23*20</calc>460 . <end>"
+}

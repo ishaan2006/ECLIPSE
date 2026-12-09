@@ -1,0 +1,22 @@
+{
+  "identity_correct": 76,
+  "label": "[host]",
+  "note": "diagnostic ceiling on selection rows only; not deployable; the historical 130/150 is not used",
+  "oracle_correct": 117,
+  "oracle_status_counts": {
+    "no_calc_span_in_gold": 1,
+    "no_calc_span_in_output": 1,
+    "no_change": 76,
+    "produced_syntax_invalid": 2,
+    "substituted": 53
+  },
+  "oracle_version": "oracle-copy-positional-v1",
+  "remaining_failure_counts_after_oracle": {
+    "copy_plus_structure": 1,
+    "no_expression": 2,
+    "operator_direction": 10,
+    "syntax": 2,
+    "unscored": 1
+  },
+  "rows": 133
+}

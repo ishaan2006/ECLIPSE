@@ -1,0 +1,109 @@
+2026-11-18 05:07:50,522 - INFO - Logging to experiments/S3_numeric_services_openevolve/openevolve_output/logs/openevolve_20261118_050750.log
+2026-11-18 05:07:50,560 - INFO - Set random seed to 42 for reproducibility
+2026-11-18 05:07:50,560 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 05:07:50,560 - INFO - Initialized LLM ensemble with models: sonnet (weight: 1.00)
+2026-11-18 05:07:50,560 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 05:07:50,563 - INFO - Initialized prompt sampler
+2026-11-18 05:07:50,564 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-18 05:07:50,564 - INFO - Initialized program database with 0 programs
+2026-11-18 05:07:50,564 - INFO - Successfully loaded evaluation function from experiments/S3_numeric_services_openevolve/evaluator.py
+2026-11-18 05:07:50,564 - INFO - Initialized evaluator with experiments/S3_numeric_services_openevolve/evaluator.py
+2026-11-18 05:07:50,564 - INFO - Initialized OpenEvolve with experiments/S3_numeric_services_openevolve/initial_program.c
+2026-11-18 05:07:50,564 - INFO - Adding initial program to database
+2026-11-18 05:07:51,944 - INFO - Evaluated program 665a6ddf-b4ab-4279-afcf-948068eaab06 in 1.38s: combined_score=1.8563, bit_exact=True, binary_bytes=5387.0000, reason=passed all CAS unit tests, binary=5387B
+2026-11-18 05:07:51,945 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 5, 'diversity': 0}
+2026-11-18 05:07:51,956 - INFO - Initialized process parallel controller with 1 workers
+2026-11-18 05:07:51,956 - INFO - Set max None tasks per child
+2026-11-18 05:07:51,957 - INFO - Started process pool with 1 processes
+2026-11-18 05:07:51,957 - INFO - Using island-based evolution with 2 islands
+2026-11-18 05:07:51,957 - INFO - Island Status:
+2026-11-18 05:07:51,957 - INFO -  * Island 0: 1 programs, best=1.8563, avg=1.8563, diversity=0.00, gen=0 (best: 665a6ddf-b4ab-4279-afcf-948068eaab06)
+2026-11-18 05:07:51,957 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 05:07:51,957 - INFO - Starting process-based evolution from iteration 1 for 15 iterations (total: 16)
+2026-11-18 05:07:51,962 - INFO - Early stopping disabled
+2026-11-18 05:08:06,396 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 9, 'diversity': 5}
+2026-11-18 05:08:06,397 - INFO - Iteration 1: Program aa4391fb-9c50-4e99-ad52-4115709614f7 (parent: 665a6ddf-b4ab-4279-afcf-948068eaab06) completed in 14.13s
+2026-11-18 05:08:06,397 - INFO - Metrics: combined_score=1.7479, bit_exact=1.0000, binary_bytes=5721.0000, reason=passed all CAS unit tests, binary=5721B
+2026-11-18 05:08:21,011 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 9, 'diversity': 0}
+2026-11-18 05:08:21,013 - INFO - Iteration 2: Program 800e05b7-f2b5-42a1-b1d3-3ca3dc0eb505 (parent: 665a6ddf-b4ab-4279-afcf-948068eaab06) completed in 14.61s
+2026-11-18 05:08:21,013 - INFO - Metrics: combined_score=1.7569, bit_exact=1.0000, binary_bytes=5692.0000, reason=passed all CAS unit tests, binary=5692B
+2026-11-18 05:08:38,923 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 7, 'diversity': 0}
+2026-11-18 05:08:38,923 - INFO - Iteration 3: Program dcbf7a0f-f09f-46a1-bf00-eb160276d9f4 (parent: aa4391fb-9c50-4e99-ad52-4115709614f7) completed in 17.90s
+2026-11-18 05:08:38,923 - INFO - Metrics: combined_score=1.7727, bit_exact=1.0000, binary_bytes=5641.0000, reason=passed all CAS unit tests, binary=5641B
+Iteration 4: only 2 of 3 SEARCH block(s) matched the parent program
+2026-11-18 05:08:57,742 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 1, 'diversity': 9}
+2026-11-18 05:08:57,743 - INFO - Iteration 4: Program fafc628c-9a14-4a28-b420-0d28f0f20d70 (parent: 800e05b7-f2b5-42a1-b1d3-3ca3dc0eb505) completed in 18.82s
+2026-11-18 05:08:57,744 - INFO - Metrics: combined_score=0.0000, bit_exact=0.0000, reason=build failed: src/numeric_services.c:143:13: error: call to undeclared function 'reduce_ratio_positive_den'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  143 |     res.x = reduce_ratio_positive_den(det_x, det);
+      |             ^
+src/numeric_services.c:143
+2026-11-18 05:09:28,831 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 0, 'diversity': 9}
+2026-11-18 05:09:28,833 - INFO - Iteration 5: Program 8364326e-c665-419e-92fe-10ba68cd46c4 (parent: aa4391fb-9c50-4e99-ad52-4115709614f7) completed in 31.09s
+2026-11-18 05:09:28,833 - INFO - Metrics: combined_score=1.7082, bit_exact=1.0000, binary_bytes=5854.0000, reason=passed all CAS unit tests, binary=5854B
+2026-11-18 05:09:28,833 - INFO - Checkpoint interval reached at iteration 5
+2026-11-18 05:09:28,834 - INFO - Island Status:
+2026-11-18 05:09:28,835 - INFO -  * Island 0: 4 programs, best=1.8563, avg=1.7713, diversity=124.18, gen=3 (best: 665a6ddf-b4ab-4279-afcf-948068eaab06)
+2026-11-18 05:09:28,835 - INFO -    Island 1: 2 programs, best=1.7569, avg=0.8784, diversity=114.90, gen=2 (best: 800e05b7-f2b5-42a1-b1d3-3ca3dc0eb505)
+2026-11-18 05:09:28,838 - INFO - Saved database with 6 programs to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_5
+2026-11-18 05:09:28,839 - INFO - Saved best program at checkpoint 5 with metrics: combined_score=1.8563, bit_exact=True, binary_bytes=5387.0000, reason=passed all CAS unit tests, binary=5387B
+2026-11-18 05:09:28,839 - INFO - Saved checkpoint at iteration 5 to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_5
+2026-11-18 05:09:44,547 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 9, 'diversity': 2}
+2026-11-18 05:09:44,548 - INFO - Iteration 6: Program e5457c0b-b19d-430d-aa65-c7fd6a5c3c91 (parent: 800e05b7-f2b5-42a1-b1d3-3ca3dc0eb505) completed in 15.71s
+2026-11-18 05:09:44,548 - INFO - Metrics: combined_score=1.7640, bit_exact=1.0000, binary_bytes=5669.0000, reason=passed all CAS unit tests, binary=5669B
+2026-11-18 05:10:13,174 - INFO - Island 0 MAP-Elites cell replaced: {'complexity': 0, 'diversity': 9} (fitness: 1.708 -> 1.708)
+2026-11-18 05:10:13,175 - INFO - Iteration 7: Program 80f8abfe-ddbe-4132-9ee6-be4e5fde38dd (parent: dcbf7a0f-f09f-46a1-bf00-eb160276d9f4) completed in 28.62s
+2026-11-18 05:10:13,175 - INFO - Metrics: combined_score=1.7085, bit_exact=1.0000, binary_bytes=5853.0000, reason=passed all CAS unit tests, binary=5853B
+2026-11-18 05:10:37,641 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 4, 'diversity': 2}
+2026-11-18 05:10:37,641 - INFO - Iteration 8: Program a92d8208-857f-48dd-b99d-233e4006fe78 (parent: e5457c0b-b19d-430d-aa65-c7fd6a5c3c91) completed in 24.47s
+2026-11-18 05:10:37,641 - INFO - Metrics: combined_score=1.5926, bit_exact=1.0000, binary_bytes=6279.0000, reason=passed all CAS unit tests, binary=6279B
+2026-11-18 05:10:56,902 - INFO - Island 0 MAP-Elites cell replaced: {'complexity': 0, 'diversity': 9} (fitness: 1.708 -> 1.717)
+2026-11-18 05:10:56,902 - INFO - Iteration 9: Program 303fc159-ec09-4daa-9acb-6298e4bf85f0 (parent: 80f8abfe-ddbe-4132-9ee6-be4e5fde38dd) completed in 19.25s
+2026-11-18 05:10:56,902 - INFO - Metrics: combined_score=1.7173, bit_exact=1.0000, binary_bytes=5823.0000, reason=passed all CAS unit tests, binary=5823B
+2026-11-18 05:11:17,478 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 6, 'diversity': 1}
+2026-11-18 05:11:17,479 - INFO - Iteration 10: Program 6cc9f565-b240-4e70-9387-ee5971bd0d37 (parent: e5457c0b-b19d-430d-aa65-c7fd6a5c3c91) completed in 20.58s
+2026-11-18 05:11:17,479 - INFO - Metrics: combined_score=1.7596, bit_exact=1.0000, binary_bytes=5683.0000, reason=passed all CAS unit tests, binary=5683B
+2026-11-18 05:11:17,479 - INFO - Checkpoint interval reached at iteration 10
+2026-11-18 05:11:17,479 - INFO - Island Status:
+2026-11-18 05:11:17,479 - INFO -  * Island 0: 4 programs, best=1.8563, avg=1.7735, diversity=190.33, gen=5 (best: 665a6ddf-b4ab-4279-afcf-948068eaab06)
+2026-11-18 05:11:17,479 - INFO -    Island 1: 5 programs, best=1.7640, avg=1.3746, diversity=49.78, gen=5 (best: e5457c0b-b19d-430d-aa65-c7fd6a5c3c91)
+2026-11-18 05:11:17,486 - INFO - Saved database with 9 programs to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_10
+2026-11-18 05:11:17,486 - INFO - Saved best program at checkpoint 10 with metrics: combined_score=1.8563, bit_exact=True, binary_bytes=5387.0000, reason=passed all CAS unit tests, binary=5387B
+2026-11-18 05:11:17,486 - INFO - Saved checkpoint at iteration 10 to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_10
+2026-11-18 05:11:44,549 - INFO - Iteration 11: Program c8af6933-31c2-4d72-aab8-181790ba3d1b (parent: aa4391fb-9c50-4e99-ad52-4115709614f7) completed in 27.06s
+2026-11-18 05:11:44,549 - INFO - Metrics: combined_score=1.7147, bit_exact=1.0000, binary_bytes=5832.0000, reason=passed all CAS unit tests, binary=5832B
+2026-11-18 05:12:04,319 - INFO - Iteration 12: Program ab736b70-d6ab-4727-9be2-fca47cc14ff8 (parent: 800e05b7-f2b5-42a1-b1d3-3ca3dc0eb505) completed in 19.77s
+2026-11-18 05:12:04,320 - INFO - Metrics: combined_score=1.7596, bit_exact=1.0000, binary_bytes=5683.0000, reason=passed all CAS unit tests, binary=5683B
+2026-11-18 05:12:25,961 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 2, 'diversity': 5}
+2026-11-18 05:12:25,961 - INFO - Iteration 13: Program b166b6e7-9697-4240-b6e7-634fea6d5b31 (parent: dcbf7a0f-f09f-46a1-bf00-eb160276d9f4) completed in 21.65s
+2026-11-18 05:12:25,962 - INFO - Metrics: combined_score=1.7250, bit_exact=1.0000, binary_bytes=5797.0000, reason=passed all CAS unit tests, binary=5797B
+2026-11-18 05:12:54,541 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 9, 'diversity': 3}
+2026-11-18 05:12:54,542 - INFO - Iteration 14: Program 156e6d1d-e7ab-41f1-8af3-6c054b0de9d0 (parent: e5457c0b-b19d-430d-aa65-c7fd6a5c3c91) completed in 28.57s
+2026-11-18 05:12:54,542 - INFO - Metrics: combined_score=1.7640, bit_exact=1.0000, binary_bytes=5669.0000, reason=passed all CAS unit tests, binary=5669B
+2026-11-18 05:13:11,092 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 0, 'diversity': 7}
+2026-11-18 05:13:11,092 - INFO - Iteration 15: Program bbe93aa0-46eb-4606-bdd8-d5f81b648588 (parent: 303fc159-ec09-4daa-9acb-6298e4bf85f0) completed in 16.55s
+2026-11-18 05:13:11,092 - INFO - Metrics: combined_score=1.7132, bit_exact=1.0000, binary_bytes=5837.0000, reason=passed all CAS unit tests, binary=5837B
+2026-11-18 05:13:11,093 - INFO - Checkpoint interval reached at iteration 15
+2026-11-18 05:13:11,093 - INFO - Island Status:
+2026-11-18 05:13:11,093 - INFO -  * Island 0: 7 programs, best=1.8563, avg=1.7496, diversity=167.67, gen=8 (best: 665a6ddf-b4ab-4279-afcf-948068eaab06)
+2026-11-18 05:13:11,093 - INFO -    Island 1: 7 programs, best=1.7640, avg=1.4852, diversity=58.10, gen=7 (best: e5457c0b-b19d-430d-aa65-c7fd6a5c3c91)
+2026-11-18 05:13:11,102 - INFO - Saved database with 14 programs to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:13:11,103 - INFO - Saved best program at checkpoint 15 with metrics: combined_score=1.8563, bit_exact=True, binary_bytes=5387.0000, reason=passed all CAS unit tests, binary=5387B
+2026-11-18 05:13:11,103 - INFO - Saved checkpoint at iteration 15 to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:13:11,103 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-11-18 05:13:11,110 - INFO - Saved database with 14 programs to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:13:11,110 - INFO - Saved best program at checkpoint 15 with metrics: combined_score=1.8563, bit_exact=True, binary_bytes=5387.0000, reason=passed all CAS unit tests, binary=5387B
+2026-11-18 05:13:11,110 - INFO - Saved checkpoint at iteration 15 to experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 05:13:11,117 - INFO - Stopped process pool
+2026-11-18 05:13:11,118 - INFO - Using tracked best program: 665a6ddf-b4ab-4279-afcf-948068eaab06
+2026-11-18 05:13:11,118 - INFO - Evolution complete. Best program has metrics: combined_score=1.8563, bit_exact=True, binary_bytes=5387.0000, reason=passed all CAS unit tests, binary=5387B
+2026-11-18 05:13:11,119 - INFO - Saved best program to experiments/S3_numeric_services_openevolve/openevolve_output/best/best_program.c with program info to experiments/S3_numeric_services_openevolve/openevolve_output/best/best_program_info.json
+
+Evolution complete!
+Best program metrics:
+  combined_score: 1.8563
+  bit_exact: 1.0000
+  binary_bytes: 5387.0000
+  reason: passed all CAS unit tests, binary=5387B
+
+Latest checkpoint saved at: experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_15
+To resume, use: --checkpoint experiments/S3_numeric_services_openevolve/openevolve_output/checkpoints/checkpoint_15

@@ -1,0 +1,20 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E028,S2MIX_position0,embedding_time,timer_32k_ticks,1641,CEmu-standin-rom,31,1641,1640,1641,1,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,rmsnorm_time,timer_32k_ticks,73596,CEmu-standin-rom,31,73596,73592,73600,3,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,requantization_time,timer_32k_ticks,256921,CEmu-standin-rom,31,256921,256888,256963,36,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,int8_dot_product_time,timer_32k_ticks,85849,CEmu-standin-rom,31,85849,85805,85874,36,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,ternary_kernel_time,timer_32k_ticks,1228195,CEmu-standin-rom,31,1228195,1228194,1228198,2,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,attention_time,timer_32k_ticks,27231,CEmu-standin-rom,31,27231,27229,27233,1,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,mlp_linear_group_time,timer_32k_ticks,1138188,CEmu-standin-rom,31,1138188,1138147,1138218,20,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,attention_projection_group_time,timer_32k_ticks,432775,CEmu-standin-rom,31,432775,432762,432800,15,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,output_head_time,timer_32k_ticks,2018747,CEmu-standin-rom,31,2018747,2018746,2018747,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,whole_forward_time,timer_32k_ticks,3843077,CEmu-standin-rom,31,3843077,3843077,3843078,1,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,embedding_share_of_median_forward,percent_of_median,0.04270015927341555,derived from CEmu-standin-rom medians,1,0.04270015927341555,0.04270015927341555,0.04270015927341555,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,rmsnorm_share_of_median_forward,percent_of_median,1.9150279840867097,derived from CEmu-standin-rom medians,1,1.9150279840867097,1.9150279840867097,1.9150279840867097,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,requantization_share_of_median_forward,percent_of_median,6.685294101575378,derived from CEmu-standin-rom medians,1,6.685294101575378,6.685294101575378,6.685294101575378,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,int8_dot_product_share_of_median_forward,percent_of_median,2.2338610441581057,derived from CEmu-standin-rom medians,1,2.2338610441581057,2.2338610441581057,2.2338610441581057,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,ternary_kernel_share_of_median_forward,percent_of_median,31.95863626984315,derived from CEmu-standin-rom medians,1,31.95863626984315,31.95863626984315,31.95863626984315,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,attention_share_of_median_forward,percent_of_median,0.7085728441038261,derived from CEmu-standin-rom medians,1,0.7085728441038261,0.7085728441038261,0.7085728441038261,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,output_head_share_of_median_forward,percent_of_median,52.52944450501512,derived from CEmu-standin-rom medians,1,52.52944450501512,52.52944450501512,52.52944450501512,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,other_uninstrumented_share_of_median_forward,percent_of_median,3.9264630919442935,derived from CEmu-standin-rom medians,1,3.9264630919442935,3.9264630919442935,3.9264630919442935,0,e886d3a,2026-11-12T12:09:12+00:00
+E028,S2MIX_position0,requantization_share_of_linear_median,percent_of_median_linear,16.354363533705122,derived from CEmu-standin-rom medians,1,16.354363533705122,16.354363533705122,16.354363533705122,0,e886d3a,2026-11-12T12:09:12+00:00

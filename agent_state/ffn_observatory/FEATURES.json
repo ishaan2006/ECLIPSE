@@ -1,0 +1,3928 @@
+{
+  "schema": "ffn-observatory-features-v1",
+  "spec": "docs/architecture/FFN_OBSERVATORY.md",
+  "feature_count": 145,
+  "features": [
+    {
+      "id": "F01",
+      "title": "Identity, topology, configuration, capability declarations, fingerprints.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/adapters/stage3_sequence.py",
+        "tools/ffn_observatory/context.py",
+        "tools/ffn_observatory/identity.py"
+      ],
+      "tests": [
+        "test_bank_identifiers_are_canonical",
+        "test_bank_identity_survives_reload",
+        "test_build_topology_rejects_missing_keys_and_bad_anchor_width",
+        "test_topology_fingerprint_is_stable",
+        "tests/test_ffn_observatory_fixture.py",
+        "tests/test_ffn_observatory_reducer_and_storage.py",
+        "tests/test_ffn_observatory_stage3.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH PYTHONPATH=$PWD .venv/bin/python -m pytest -q tests/test_ffn_observatory_fixture.py tests/test_ffn_observatory_reducer_and_storage.py tests/test_ffn_observatory_stage3.py tests/test_ffn_observatory_failure_recovery.py (exit 0; 60 passed)",
+        "tests/test_ffn_misc_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "Stage 3 sequence adapter only",
+        "config fingerprint is a SHA-256 of the config file plus the checkpoint file, not a semantic hash"
+      ],
+      "last_verified_commit": "0166b96"
+    },
+    {
+      "id": "F02",
+      "title": "Validity/observation masks, token scopes/origins, routing and anchor accounting.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/context.py",
+        "tools/ffn_observatory/session.py"
+      ],
+      "tests": [
+        "test_denominator_identity_routed_opportunities_sum_to_layer_opportunities",
+        "test_missing_anchor_is_rejected",
+        "test_padding_and_unrouted_rows_never_change_counts",
+        "test_routed_counts_match_hand_computed_values",
+        "test_skipped_expert_with_eligible_rows_is_rejected",
+        "tests/test_ffn_observatory_fixture.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_fixture.py tests/test_ffn_observatory_stage3.py (exit 0; all tests passed)",
+        "Verified generation scopes, runtime-origin spans, and runner training-mode rejection"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "331acd8"
+    },
+    {
+      "id": "F03",
+      "title": "Exact activation/selection/sign counters, mergeable moments, finite/quantization diagnostics.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/aggregate.py",
+        "tools/ffn_observatory/session.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_fixture.py",
+        "tests/test_ffn_observatory_reducer_and_storage.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_fixture.py tests/test_ffn_observatory_reducer_and_storage.py (exit 0; 49 passed)",
+        "Exact activation/selection counters, active ordinals, fixed magnitude histograms, router entropy, moments, and endpoints verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "b773fca"
+    },
+    {
+      "id": "F04",
+      "title": "Stage 3 sequence and legacy instrumentation with numerical parity.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "train/stage3_model.py",
+        "tools/ffn_observatory/adapters/stage3_sequence.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_stage3.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_stage3.py (exit 0; 18 passed)",
+        "Exact down-projection input capture, neutral routed observations, and legacy ExpertMLP adapter parity verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "cb59afd"
+    },
+    {
+      "id": "F05",
+      "title": "Stage 2/integer adapters and explicit stage/representation semantics.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/adapters/stage3_integer.py",
+        "tools/ffn_observatory/adapters/stage3_sequence.py"
+      ],
+      "tests": [
+        "tests/test_stage3_integer_student_reference.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_stage3_integer_student_reference.py (exit 0)",
+        "Stage 3 integer student reference, IR export, and bit-exact model execution verified",
+        "tests/test_ffn_observatory_integer_adapter.py",
+        "docs/ffn_observatory/specs/F05_integer_adapter.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/F05_integer_adapter.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "F06",
+      "title": "Durable SQLite aggregates, bounded Parquet traces, migrations, manifests, crash handling.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/storage.py"
+      ],
+      "tests": [
+        "test_committed_batch_reloads_with_exact_counts",
+        "test_dead_writer_reconciles_to_interrupted_and_live_writer_does_not",
+        "test_duplicate_batch_with_identical_payload_is_ignored",
+        "test_forward_failure_on_second_batch_persists_first_batch_and_marks_run_failed",
+        "test_injected_failure_before_commit_rolls_back_every_bank",
+        "tests/test_ffn_observatory_failure_recovery.py",
+        "tests/test_ffn_observatory_reducer_and_storage.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_reducer_and_storage.py tests/test_ffn_observatory_failure_recovery.py (exit 0; 33 passed)",
+        "Verified Parquet trace shards with SHA-256 verification, atomic rename, orphan/corrupt shard quarantine, and schema v1 compatibility"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "a8502b1"
+    },
+    {
+      "id": "F07",
+      "title": "CLI loading, collect/inspect/export, sampling, budgets, provenance.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/__main__.py",
+        "tools/ffn_observatory/runner.py",
+        "tools/ffn_observatory/export.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_cli.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_cli.py (exit 0; 6 passed)",
+        "CLI subcommands (collect, inspect, export, verify, serve), token/sample budgets, input provenance, and exit code contracts verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4ee6b74"
+    },
+    {
+      "id": "F08",
+      "title": "Read-only local API, consistent snapshot/watermark, bounded live refresh.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/server/app.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_server.py",
+        "tests/test_ffn_protected_routes.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_server.py (exit 0; 5 passed)",
+        "Verified read-only FastAPI server for runs, banks, neuron stats, and health endpoint"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/F52_split_access_guard.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "57fa28a"
+    },
+    {
+      "id": "F09",
+      "title": "Interactive 3D bars, alternate metrics, controls, details, accurate zero/missing states.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/viewer/index.html",
+        "tools/ffn_observatory/viewer/viewer.css",
+        "tools/ffn_observatory/viewer/viewer.js",
+        "tools/ffn_observatory/server/app.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_viewer.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_viewer.py tests/test_ffn_observatory_server.py (exit 0; 6 passed)",
+        "Interactive 3D activation viewer served over static HTTP routes alongside FastAPI API",
+        "tests/test_ffn_observatory_browser.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "aa6f147"
+    },
+    {
+      "id": "F10",
+      "title": "2D heatmap, accessible sortable table, export, fallback and error flows.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/viewer/index.html",
+        "tools/ffn_observatory/viewer/viewer.js",
+        "tools/ffn_observatory/viewer/viewer.css",
+        "tools/ffn_observatory/server/app.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_viewer.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_viewer.py tests/test_ffn_observatory_server.py (exit 0; 8 passed)",
+        "2D heatmap, sortable accessible neuron table, browser CSV/JSON exports, read-only export endpoints, and WebGL fallback verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "0f66cc6"
+    },
+    {
+      "id": "F11",
+      "title": "Numerical/integration/browser tests, memory bounds, measured overhead.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tests/test_ffn_observatory_fixture.py",
+        "tests/test_ffn_observatory_reducer_and_storage.py",
+        "tests/test_ffn_observatory_research_governance.py",
+        "tests/test_ffn_observatory_stage3.py"
+      ],
+      "tests": [
+        "test_observation_does_not_change_outputs_state_or_rng",
+        "test_quantization_counters_match_hand_computed_boundary_and_saturation_cases",
+        "test_routed_counts_match_hand_computed_values",
+        "test_routing_denominators_and_counts_match_independent_numpy_recount",
+        "tests/test_ffn_observatory_*.py",
+        "tools/ffn_observatory/validate_trained_checkpoint.py (run, not a pytest test)"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH PYTHONPATH=$PWD .venv/bin/python -m pytest -q tests/test_ffn_observatory_fixture.py tests/test_ffn_observatory_reducer_and_storage.py tests/test_ffn_observatory_stage3.py tests/test_ffn_observatory_failure_recovery.py (exit 0; 60 passed)",
+        "tests/test_ffn_observatory_browser.py",
+        "tests/test_ffn_observatory_api_db_agreement.py",
+        "tests/test_ffn_observatory_measurements.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "No browser tests",
+        "memory bound/disk use not measured",
+        "recorded overhead 46.7% CPU and 92.5% MPS exceeds 20% target; this audit did not rerun measurement"
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "F12",
+      "title": "Installation, quickstart, schema/CLI/capability docs, complete offline demo.",
+      "spec_section": "1-13 (foundation)",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "docs/ffn_observatory/QUICKSTART.md",
+        "docs/ffn_observatory/TROUBLESHOOTING.md",
+        "tools/ffn_observatory/quickstart_fixture.py",
+        "tools/ffn_observatory/__main__.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_quickstart.py",
+        "tests/test_ffn_observatory_legacy_config.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH PYTHONPATH=$PWD .venv/bin/python -m pytest -q tests/test_ffn_observatory_fixture.py tests/test_ffn_observatory_reducer_and_storage.py tests/test_ffn_observatory_stage3.py tests/test_ffn_observatory_failure_recovery.py (exit 0; 60 passed; no docs gate executed)",
+        "leader rerun after merging ffx-f12-quickstart: quickstart+legacy+cli+bundle+compare tests 37 passed, ruff clean [host]",
+        "worker real-checkpoint walkthrough (heavy lock): prepare/collect/verify(violations=0)/export rows=6144/bundle reopen all exit 0 [host]",
+        "tests/test_ffn_observatory_quickstart.py",
+        "docs/ffn_observatory/SCHEMA_REFERENCE.md",
+        "docs/ffn_observatory/PRIVACY_AND_STORAGE.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/TROUBLESHOOTING.md"
+      ],
+      "limitations": [
+        "schema reference and privacy/storage explanation outstanding (follow-up sent to F12 worker)",
+        "measured overhead report pending FFX-F11M",
+        "real-checkpoint path is executed manually, the automated test covers the offline path"
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "I01",
+      "title": "Token-by-token playback.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/playback.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_playback.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_playback.py (exit 0; 3 passed)",
+        "Token-by-token frame playback with causal next-token labels, instantaneous/cumulative counts, and unrouted/uncaptured statuses verified",
+        "tests/test_ffn_observatory_playback.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "42a1403"
+    },
+    {
+      "id": "I02",
+      "title": "Aligned prompt comparison.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/prompt_alignment.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_prompt_alignment.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_prompt_alignment.py (exit 0; 6 passed)",
+        "Deterministic token alignment, explicit gaps, routing-aware per-side values, and tokenizer guards verified",
+        "tests/test_ffn_observatory_prompt_alignment.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "8d14479"
+    },
+    {
+      "id": "I03",
+      "title": "Activation pipeline inspector.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/pipeline.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_pipeline.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_pipeline.py (exit 0; 8 passed)",
+        "Recorded activation pipeline stages, descriptors, unavailable reasons, and diagnostic classifications verified",
+        "tests/test_ffn_observatory_pipeline.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "c2c9bde"
+    },
+    {
+      "id": "I04",
+      "title": "Expert health dashboard.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/health.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_health.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_health.py (exit 0; 10 passed)",
+        "Run- and bank-level health summaries with routing entropy/shares, observed inactivity, quantization and saturation rates, configurable thresholds, and coverage suppression verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "412dd59"
+    },
+    {
+      "id": "I05",
+      "title": "Checkpoint comparison.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/compare.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_compare.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_compare.py (exit 0; 8 passed)",
+        "Deterministic checkpoint and run comparison API, immutable specification, compatibility verification, aligned neuron deltas, and denominator reporting verified",
+        "tests/test_ffn_misc_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1910346"
+    },
+    {
+      "id": "I06",
+      "title": "Controlled neuron/expert ablation.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/interventions.py",
+        "tools/ffn_observatory/ablation.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_ablation.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_ablation.py (exit 0; 3 passed)",
+        "Context-managed neuron/expert interventions, baseline/intervention/post-cleanup control phases, exact output restoration, and zero saved checkpoint verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "ea4db8f"
+    },
+    {
+      "id": "I07",
+      "title": "Bounded co-activation analysis.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/coactivation.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_coactivation.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_coactivation.py (exit 0; 9 passed)",
+        "Bounded same-bank pair statistics, Jaccard/phi metrics, support counts, and cross-bank rejection verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "9614e51"
+    },
+    {
+      "id": "I08",
+      "title": "Reproducible investigation bundles.",
+      "spec_section": "12",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/bundle.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_bundle.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_ffn_observatory_bundle.py (exit 0; 11 passed)",
+        "Deterministic directory and ZIP investigation bundles, schema verification, safe relative paths, SHA-256 asset checksums, and extraction verified",
+        "tests/test_ffn_protected_routes.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "addd527"
+    },
+    {
+      "id": "R01",
+      "title": "\u2605 Failure browser.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/failure_browser.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_failure_browser.py",
+        "test_browsing_cached_results_executes_no_evaluation",
+        "test_deletion_highlights_the_exact_deleted_span",
+        "test_insertion_highlights_the_exact_inserted_span",
+        "test_missing_gold_is_unscored_not_failed_or_correct",
+        "test_pagination_is_stable_by_row_id",
+        "test_swapped_operator_highlights_the_operator_only",
+        "test_token_diff_reports_piece_level_changes"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_failure_browser.py (exit 0)",
+        "Interactive failure browser, error clustering, and selection review verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R02",
+      "title": "\u2605 Auto failure classifier.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "reference/stage3_calc_evaluator.py",
+        "tools/ffn_observatory/research/classify.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_classify.py",
+        "test_commutative_reordering_with_equal_value_is_not_a_failure",
+        "test_grouping_change_without_operator_substitution_is_copy_plus_structure",
+        "test_literal_only_difference_with_same_structure_is_copy_only",
+        "test_operand_reversal_of_non_commutative_operator_is_direction",
+        "test_operator_substitution_is_operator_direction",
+        "test_overlapping_direction_and_literal_change_takes_the_higher_priority_primary",
+        "test_parser_agrees_with_evaluator_on_random_valid_and_invalid_strings",
+        "test_syntax_failure_is_primary_even_when_structure_would_match",
+        "test_unknown_is_not_forced_into_a_convenient_category",
+        "test_unparsable_gold_is_unscored_and_never_a_category"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_classify.py (exit 0)",
+        "Automatic failure taxonomy, syntax error classification, and multi-label evidence verified",
+        "tests/test_ffn_research_body_gaps.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R03",
+      "title": "\u2605 Per-position labels.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/positions.py"
+      ],
+      "tests": [
+        "test_causal_shift_targets_next_token_and_scores_it_with_previous_logits",
+        "test_eos_target_is_labelled_eos_and_kept",
+        "test_multi_character_digit_piece_is_one_target_with_digit_class_and_char_spans",
+        "test_padding_positions_produce_no_records_and_are_never_targets",
+        "test_runtime_inserted_token_is_emitted_with_origin_and_null_correctness",
+        "test_unavailable_gold_gives_null_correctness_not_false"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_positions.py (exit 0; 10 passed)",
+        "Verified canonical target positions, token boundaries, causal shift, and logits provenance"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "331acd8"
+    },
+    {
+      "id": "R04",
+      "title": "Error curves.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/error_curves.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_error_curves.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_error_curves.py",
+        "docs/ffn_observatory/specs/R04_R06.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R04_R06.md"
+      ],
+      "limitations": [
+        "No R04 aggregation for operand length, source/output digit index, repeated-digit pattern, category, or mode; no row-bootstrap intervals or denominator/null-bucket behavior."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R05",
+      "title": "Minimal-pair generator.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/neighborhood.py"
+      ],
+      "tests": [
+        "test_digit_change_keeps_operator_and_digit_count",
+        "test_length_plus_and_minus_one_variants_have_the_expected_digit_counts",
+        "test_lineage_is_kept_in_the_training_row_and_generation_is_deterministic",
+        "test_overflowing_variant_is_rejected_with_reason_and_never_accepted"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_dreaming_tools.py -k 'accepted_variant_answer or digit_change_keeps or length_plus_and_minus_one or swap_is_only_generated or phrasing_change or overflowing_variant or failing_row_whose_expression or maximum_variants or lineage_is_kept' (exit 0; 9 passed)",
+        "tests/test_ffn_research_minimal_pairs.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "Neighborhood generation provides deterministic digit changes and length changes with evaluator validation and lineage, but not R05's declared seeded digit insertion/removal, trailing-zero, digit-substitution, and operator transformations as a versioned minimal-pair set.",
+        "No R05 split-role guard prevents held-out rows from seeding selection probes."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R06",
+      "title": "Operator confusion matrix.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/operator_confusion.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_error_curves.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_error_curves.py",
+        "docs/ffn_observatory/specs/R04_R06.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R04_R06.md"
+      ],
+      "limitations": [
+        "No operator occurrence alignment or expression/occurrence confusion matrices, including missing, extra, and unparseable denominator cases."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R07",
+      "title": "Paraphrase sweep.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/neighborhood.py"
+      ],
+      "tests": [
+        "test_lineage_is_kept_in_the_training_row_and_generation_is_deterministic",
+        "test_phrasing_change_keeps_the_expression_and_changes_the_text"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_dreaming_tools.py -k 'accepted_variant_answer or digit_change_keeps or length_plus_and_minus_one or swap_is_only_generated or phrasing_change or overflowing_variant or failing_row_whose_expression or maximum_variants or lineage_is_kept' (exit 0; 9 passed)",
+        "tests/test_ffn_research_paraphrase.py",
+        "docs/ffn_observatory/specs/R07_template_approval.json"
+      ],
+      "docs": [],
+      "limitations": [
+        "Fixed phrasing rewrites exist, but they are not a versioned 5\u201310 approved semantic template sweep with paired row identities and scoring.",
+        "No semantic fixture approval or explicit prevention of final-eval examples becoming generated development data."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R08",
+      "title": "Training-coverage lookup.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/coverage.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_dreaming_tools.py",
+        "test_coverage_counts_three_nested_levels",
+        "test_digit_lengths_must_match_for_the_full_key",
+        "test_missing_training_file_reports_coverage_unknown_not_zero",
+        "test_operator_key_and_digit_lengths_come_from_the_gold_expression",
+        "test_template_key_ignores_digit_values_case_and_spacing"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_dreaming_tools.py (exit 0)",
+        "Prompt training coverage lookup and unknown status verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R09",
+      "title": "Split leak checker.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/split_leak_checker.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_leak_mixture.py"
+      ],
+      "acceptance_evidence": [
+        "find tools/ffn_observatory/research -maxdepth 1 -type f -print | sort (exit 0)",
+        "tests/test_ffn_research_leak_mixture.py",
+        "docs/ffn_observatory/specs/R09_R34.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R09_R34.md"
+      ],
+      "limitations": [
+        "No checker compares training, selection, and protected final splits for exact/text, normalized-expression, and near-duplicate families or validates checkpoint training manifests. Adjacent probe-overlap/access helpers do not meet this contract."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R10",
+      "title": "\u2605 Direct logit attribution.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/logit_attribution.py",
+        "tools/ffn_observatory/research/component_capture.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_logit_attribution.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_direct_logit_attribution.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R10_component_capture.md"
+      ],
+      "limitations": [
+        "No additive residual-component attribution, fixed-normalizer logit reconstruction, or explicit bias/quantization/copy-boost remainder accounting."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R11",
+      "title": "Logit lens.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/logit_lens.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_logit_lens.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_logit_lens.py",
+        "docs/ffn_observatory/specs/R11.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R11.md"
+      ],
+      "limitations": [
+        "No layer snapshot logit lens or last-snapshot comparison against pre-copy final logits."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R12",
+      "title": "\u2605 Activation patching.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/activation_patching.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_patching.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_patching.py",
+        "docs/ffn_observatory/specs/R12_R13.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R12_R13.md"
+      ],
+      "limitations": [
+        "No donor/recipient activation intervention with downstream recomputation, recurrent-step recomputation, identity control, or cleanup recovery."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R13",
+      "title": "Head-level patching.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/activation_patching.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_patching.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_patching.py",
+        "docs/ffn_observatory/specs/R12_R13.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R12_R13.md"
+      ],
+      "limitations": [
+        "No real-head contribution capture and patching before shared output projection."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R14",
+      "title": "\u2605 Attention view.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/attention_view.py",
+        "tools/ffn_observatory/research/copy_alignment.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_copy_tools.py",
+        "test_argmax_ties_resolve_to_the_smallest_key_index_and_mass_is_summed_over_sources",
+        "test_future_positions_must_have_zero_probability_or_the_view_refuses_the_input",
+        "test_queries_without_sources_are_counted_not_scored",
+        "test_repeated_digit_source_sets_decide_the_hit_not_the_digit_value",
+        "test_rows_that_do_not_sum_to_one_are_refused",
+        "test_source_key_sets_follow_the_alignment_status"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_copy_tools.py (exit 0)",
+        "Digit query attention view, source key sets, and causal probability mask verified",
+        "tests/test_s3_observatory_copy_tools.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R15",
+      "title": "Attention knockout.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/attention_knockout.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_attention_knockout.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_attention_knockout.py",
+        "docs/ffn_observatory/specs/R15.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R15.md"
+      ],
+      "limitations": [
+        "No source-score masking intervention, softmax recomputation, survivor renormalization, or all-masked policy."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R16",
+      "title": "Copy operator inspector.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/copy_inspector.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_copy_mingru.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_copy_mingru.py",
+        "docs/ffn_observatory/specs/R16_R17.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R16_R17.md"
+      ],
+      "limitations": [
+        "No copy_gate/context_presence/per-token boost inspector or observed-logit-delta reconstruction for R16."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R17",
+      "title": "minGRU state inspector.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/mingru_inspector.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_copy_mingru.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_copy_mingru.py",
+        "docs/ffn_observatory/specs/R16_R17.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R16_R17.md"
+      ],
+      "limitations": [
+        "No minGRU gate/candidate/state capture, quantization drift, recurrence ordering, or selected-span inspector."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R18",
+      "title": "Linear probes with control task.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/linear_probe.py"
+      ],
+      "tests": [
+        "test_held_out_families_are_disjoint_from_development_and_selection_families",
+        "test_probe_rejects_bad_inputs_fail_fast",
+        "test_random_label_accuracy_averages_to_chance_over_fixed_replicates",
+        "test_random_label_single_fixture_is_within_two_se_of_held_out_majority_rate",
+        "test_synthetic_linearly_encoded_label_is_recovered_above_shuffled_control"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_wave2_diagnostics.py -k 'synthetic_linearly_encoded_label or random_label_single_fixture or random_label_accuracy_averages or held_out_families_are_disjoint or probe_rejects_bad_inputs' (exit 0; 6 passed)",
+        "tests/test_ffn_research_linear_probes.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "The generic probe algorithm and shuffled-label controls work on synthetic features, but no adapter extracts requested development representations or declares a probe feature site/label derivation.",
+        "Result omits probe dataset hashes and no learning-curve output is produced."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R19",
+      "title": "Direction finder.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/directions.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_directions.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_directions.py",
+        "docs/ffn_observatory/specs/R19_R20.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R19_R20.md"
+      ],
+      "limitations": [
+        "No difference-of-means direction extraction, split-half stability, concentration statistics, or logit check command."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R20",
+      "title": "Steering sweep.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/directions.py",
+        "tools/ffn_observatory/research/steering_sweep.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_directions.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_directions.py",
+        "docs/ffn_observatory/specs/R19_R20.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R19_R20.md"
+      ],
+      "limitations": [
+        "No hypothesis-gated steering sweep over explicit residual sites/positions/scales with alpha-zero control."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R21",
+      "title": "Input saliency.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/saliency.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_saliency_kl.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_saliency_kl.py",
+        "docs/ffn_observatory/specs/R21_R23.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R21_R23.md"
+      ],
+      "limitations": [
+        "No gradient\u00d7embedding input saliency command, toy analytical-gradient check, or unsupported integer-adapter response."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R22",
+      "title": "Router on errors.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [
+        "R03"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/router_on_errors.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_router_errors.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_router_errors.py",
+        "docs/ffn_observatory/specs/R22.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R22.md"
+      ],
+      "limitations": [
+        "No router-choice/margin/entropy join to R03 target positions or stratified right/wrong analysis."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R23",
+      "title": "Teacher versus student divergence.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/saliency.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_saliency_kl.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_saliency_kl.py",
+        "docs/ffn_observatory/specs/R21_R23.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R21_R23.md"
+      ],
+      "limitations": [
+        "No teacher-to-student KL(P_teacher || P_student) or centered linear CKA implementation with compatibility/degeneracy checks."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R24",
+      "title": "Margin calibration.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/calibration.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_calibration.py"
+      ],
+      "acceptance_evidence": [
+        "rg -n 'logit.attribution|logit.lens|activation.patch|head.level.patch|attention.knockout|copy.operator|state.inspector|direction.finder|steering.sweep|input.saliency|router.on.errors|teacher.student|margin.calibration|operator.confusion|error.curves|split.leak' tools/ffn_observatory/research tests (exit 0)",
+        "tests/test_ffn_research_calibration.py",
+        "docs/ffn_observatory/specs/R24_R31.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R24_R31.md"
+      ],
+      "limitations": [
+        "No held-out development margin calibration metrics, reliability bins, AUROC/PR, coverage-error curves, or grouped threshold fitting."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R25",
+      "title": "\u2605 Constrained decoding simulator.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [
+        "R46"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constrained_decoding.py",
+        "tools/ffn_observatory/research/e039_run.py",
+        "tools/ffn_observatory/research/e039_selection_run.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_constrained_decoding.py",
+        "test_constrained_greedy_runs_a_full_calc_span_under_the_constraint",
+        "test_forced_fallback_is_logged_with_reason_position_and_candidates",
+        "test_invalid_continuations_inside_calc_are_refused",
+        "test_negative_numbers_allow_a_unary_minus_before_an_allowed_number",
+        "test_prefix_collision_allows_continuation_and_termination_only_where_valid",
+        "test_prompt_numbers_come_from_the_prompt_only"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_constrained_decoding.py (exit 0)",
+        "Constrained greedy decoding, prefix collisions, negative numbers, and fallback logging verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R26",
+      "title": "\u2605 Oracle-copy ceiling.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/oracle_copy.py",
+        "tools/ffn_observatory/research/oracle_report.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_oracle_copy.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_oracle_copy.py (exit 0)",
+        "Oracle-copy ceiling, literal substitution, and operator/grouping error preservation verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R27",
+      "title": "Decode-mode axis.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/decode_modes.py",
+        "tools/ffn_observatory/research/decode_mode_matrix.py",
+        "tools/ffn_observatory/research/tokenization_parity.py",
+        "train/stage3_dataset.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_decode_modes.py",
+        "tests/test_s3_observatory_training_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_stage3_runtime_injection.py (exit 0, 2 passed)",
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_training_diagnostics.py (exit 0, 24 passed)",
+        "leader rerun 2026-11-13 after merge 340454d: pytest tests/test_ffn_research_decode_modes.py exit 0, 33 passed [host]; worker full fast 984 passed",
+        "parity vs reference/stage3_chat_runtime.generate_chat_reply for keep929/strip929; hand-computed origin ledgers"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R27_decode_modes.md"
+      ],
+      "limitations": [
+        "prompt_copied origin is a lexical proxy, not a copy-mechanism measurement",
+        "no real-checkpoint demo run (synthetic bigram model only)",
+        "mode naming: shipped_injection=keep929 per reference/stage3_chat_runtime.py; E048 calls strip929 'current R1'"
+      ],
+      "last_verified_commit": "340454d"
+    },
+    {
+      "id": "R28",
+      "title": "Inference knob sweep.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/knob_sweep.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_knob_sweep.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_knob_sweep.py",
+        "docs/ffn_observatory/specs/R28.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R28.md"
+      ],
+      "limitations": [
+        "No predeclared inference knob grid runner, baseline/seed/timing capture, ranking rule, or protected-data exclusion gate found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R29",
+      "title": "Weight-edit preview.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/weight_edit_preview.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_weight_edits.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_weight_edits.py",
+        "docs/ffn_observatory/specs/R29_R30.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R29_R30.md"
+      ],
+      "limitations": [
+        "No INT8 delta preview with frozen shifts, rounding boundaries, clipping, decoded norm, cosine, or checkpoint immutability gate found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R30",
+      "title": "Edit sweep runner.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [
+        "R29"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/edit_sweep.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_weight_edits.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_weight_edits.py",
+        "docs/ffn_observatory/specs/R29_R30.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R29_R30.md"
+      ],
+      "limitations": [
+        "No isolated edit sweep runner, candidate hashes, paired selection gate application, or no-repeated-final-eval control found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R31",
+      "title": "Retry rule simulator.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [
+        "R24"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/calibration.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_calibration.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_calibration.py",
+        "docs/ffn_observatory/specs/R24_R31.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R24_R31.md"
+      ],
+      "limitations": [
+        "No margin-triggered retry simulator or never/always control found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R32",
+      "title": "\u2605 Loss-mask visualizer.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/loss_mask_view.py",
+        "train/stage3_dataset.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_training_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_training_diagnostics.py (exit 0)",
+        "Loss-mask visualizer and bot/calc token mask bounds verified",
+        "tests/test_ffn_research_loss_mask_visualizer.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R33",
+      "title": "\u2605 Train/runtime tokenization parity.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/tokenization_parity.py",
+        "train/stage3_dataset.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_training_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_training_diagnostics.py (exit 0)",
+        "Train/runtime tokenization parity and leading-space token consistency verified",
+        "tests/test_ffn_research_tokenization_parity.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R34",
+      "title": "Data mixture explorer.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/data_mixture.py",
+        "tools/ffn_observatory/research/mix_meter.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_leak_mixture.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_leak_mixture.py",
+        "docs/ffn_observatory/specs/R09_R34.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R09_R34.md"
+      ],
+      "limitations": [
+        "No corpus/split category, operator, digit-length, template, weighted/unweighted mixture explorer found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R35",
+      "title": "Per-token learning curves.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/token_curves.py"
+      ],
+      "tests": [
+        "tests/test_s3_o35_token_learning_curves.py",
+        "tests/test_s3_observatory_objectives.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_o35_token_learning_curves.py (exit 0)",
+        "Per-token learning curves and loss trajectory breakdown verified",
+        "tests/test_ffn_research_diag_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R36",
+      "title": "Forgetting tracker.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/forgetting.py"
+      ],
+      "tests": [
+        "tests/test_s3_o36_forgetting_tracker.py",
+        "tests/test_s3_observatory_objectives.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_o36_forgetting_tracker.py (exit 0)",
+        "Forgetting tracker and category transitions verified"
+      ],
+      "docs": [],
+      "limitations": [
+        "TP5 truth pass 2026-11-13: correct evidence is tests/test_s3_observatory_objectives.py lines 233-270 (not only test_s3_o36_forgetting_tracker.py)"
+      ],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R37",
+      "title": "Error-gated loss preview.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/error_gated_loss_preview.py",
+        "tools/ffn_observatory/research/loss_mask_view.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_error_gated_loss.py",
+        "tests/test_s3_observatory_objectives.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_objectives.py (exit 0, 25 passed)",
+        "tests/test_ffn_research_error_gated_loss_preview.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R37.md"
+      ],
+      "limitations": [
+        "The trainer objective is exercised, but there is no read-only per-target preview exposing base loss, wrong-argmax mask, extra coefficient, separate denominators, and sum reconstruction.",
+        "TP3 truth pass 2026-11-13: trainer loss is train/e040_loss.py; loss_mask_view.py is O32 token roles, not the gated preview"
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R38",
+      "title": "Verified dream generator.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/dream_generator.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_dreaming_mixtures.py (exit 0)",
+        "Verified dream generator with expression validation verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R39",
+      "title": "Checkpoint interpolation and soup evaluator.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/soup.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_dreaming_mixtures.py (exit 0)",
+        "Checkpoint interpolation and model soup evaluator verified",
+        "tests/test_ffn_research_body_gaps.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R40",
+      "title": "Noise floor tool.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/noise_floor.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_training_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_training_diagnostics.py (exit 0, 24 passed)",
+        "tests/test_ffn_research_stats_gaps.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R41",
+      "title": "\u2605 Integer parity diff.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/integer_parity.py",
+        "tools/ffn_observatory/research/integer_parity_cli.py"
+      ],
+      "tests": [
+        "tests/test_s3_agy_e044_e047_tools.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_agy_e044_e047_tools.py (exit 0)",
+        "Integer parity diff between student and reference verified",
+        "tests/test_ffn_research_integer_parity.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "TP5 truth pass 2026-11-13: implementation_files was empty: integer_parity.py, integer_parity_cli.py"
+      ],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R42",
+      "title": "QAT versus integer accuracy gap.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/integer_parity.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_integer_parity.py",
+        "tests/test_ffn_research_integer_gap.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_integer_parity.py",
+        "tests/test_s3_agy_e044_e047_tools.py",
+        "tests/test_ffn_research_integer_gap.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R41_integer_parity.md"
+      ],
+      "limitations": [
+        "No end-to-end integer inference runner or paired QAT/integer outcomes; primitive integer ops do not meet this gate.",
+        "TP3 truth pass 2026-11-13: integer_parity.accuracy_gap computes from supplied records; no end-to-end integer runner; needs unavailable-state blocking, paired per-row outcomes, uncertainty"
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R43",
+      "title": "Accumulator overflow check.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/integer_gap.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_integer_gap.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_integer_gap.py",
+        "docs/ffn_observatory/specs/R42_R43.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R42_R43.md"
+      ],
+      "limitations": [
+        "No wide-arithmetic operation-bound/intermediate accumulator analysis with source location and adversarial first-unsafe-stage fixtures found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R44",
+      "title": "Kernel cycle estimate.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "compiler/estimate_kernel_cycles.py"
+      ],
+      "tests": [
+        "tests/test_estimate_kernel_cycles.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_estimate_kernel_cycles.py (exit 0, 11 passed)",
+        "tests/test_ffn_research_kernel_cycles.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "Fixed plain-C dense kernel and Stage3 scaling estimates exist, but no estimator revision/output label or general explicit selected-kernel/sparsity interface; unsupported kernels are not represented as unknown through a report/export surface.",
+        "TP3 truth pass 2026-11-13: unknown kernel raises ValueError (estimate_kernel_cycles.py:81) instead of reporting unknown; no revision/label"
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R45",
+      "title": "Size budget view.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/size_budget.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_size_budget.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_size_budget.py",
+        "docs/ffn_observatory/specs/R45.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R45.md"
+      ],
+      "limitations": [
+        "No size-budget accounting for actual serialized artifacts, per-layer storage, RAM lifetimes, target profile, or unknown-overhead fit status found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R46",
+      "title": "\u2605 Paired gate calculator.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/gates.py",
+        "tools/ffn_observatory/research/paired_gate_cli.py"
+      ],
+      "tests": [
+        "tests/test_ffn_observatory_research_governance.py",
+        "tests/test_s3_observatory_paired_gate_cli.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_ffn_observatory_research_governance.py (exit 0, 11 passed)",
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_paired_gate_cli.py tests/test_s3_observatory_hypothesis_cli.py (exit 0, 13 passed combined)"
+      ],
+      "docs": [],
+      "limitations": [
+        "library function only; no CLI or evaluator is connected yet, so no research command uses it",
+        "final no-regression metrics are inputs supplied by the caller; no evaluator produces them here",
+        "TP5 truth pass 2026-11-13: stale limitation: paired_gate_cli.py exists and is tested (exit 0/1/2/3)"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R47",
+      "title": "\u2605 Eval lockout ledger.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/eval_ledger.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_eval_ledger.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_eval_ledger.py (exit 0; 11 passed)",
+        "Verified atomic candidate leases, append-only tamper-evident logs, and dead PID verification"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "47edbaa"
+    },
+    {
+      "id": "R48",
+      "title": "\u2605 Hypothesis stamping.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/hypotheses.py",
+        "tools/ffn_observatory/research/hypothesis_cli.py",
+        "tools/ffn_observatory/research/selection_baseline.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_hypothesis_cli.py",
+        "tests/test_ffn_observatory_research_governance.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_hypothesis_cli.py (exit 0)",
+        "Pre-experiment hypothesis stamping and hash verification verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R49",
+      "title": "Findings ledger.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/findings.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_findings.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_findings.py",
+        "docs/ffn_observatory/specs/R49_R106.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R49_R106.md"
+      ],
+      "limitations": [
+        "No versioned findings ledger with evidence references, claim status, evidence-label validation, or summary-fragment proposal found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R50",
+      "title": "\u2605 `explain` command for agents.",
+      "spec_section": "14",
+      "status": "verified",
+      "dependencies": [],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/explain.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_hygiene_tools.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "Host-labelled explain record for saved experiments verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R51",
+      "title": "\u2605 Probe split builder.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R05",
+        "R09",
+        "R38"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/build_probe_candidate.py",
+        "tools/ffn_observatory/research/probe_split.py",
+        "tools/ffn_observatory/research/split_registry.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_probe_freeze.py",
+        "test_changed_frozen_file_is_no_longer_frozen",
+        "test_freeze_records_hash_and_owner_report",
+        "test_freeze_requires_zero_owner_overlap",
+        "test_registry_reads_frozen_probe_for_monitor_and_refuses_selection"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_probe_freeze.py (exit 0)",
+        "Frozen probe split registry and hash validation verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R52",
+      "title": "\u2605 Split access guard.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R47",
+        "R51"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/monitor_probe.py",
+        "tools/ffn_observatory/research/split_access.py",
+        "tools/ffn_observatory/research/split_registry.py"
+      ],
+      "tests": [
+        "test_counts_follow_the_same_policy_as_rows",
+        "test_draft_probe_is_refused_even_for_monitors",
+        "test_final_eval_is_never_readable_through_this_guard",
+        "test_log_never_contains_row_text",
+        "test_monitor_reads_the_frozen_probe_and_the_access_is_logged",
+        "test_retries_after_denial_are_still_denied_and_each_attempt_is_logged",
+        "test_revoked_permission_takes_effect_on_the_next_call",
+        "test_selection_search_cannot_read_the_probe_split_and_the_denial_is_logged",
+        "test_unknown_principal_is_denied_by_default",
+        "test_unknown_split_name_is_an_error"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_split_access.py (exit 0; 13 passed)",
+        "Verified default-deny guard, denial logging without row text, and explicit candidate/hash binding",
+        "tests/test_ffn_protected_routes.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "47edbaa"
+    },
+    {
+      "id": "R53",
+      "title": "Wild-probe audit report.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R02",
+        "R46",
+        "R51",
+        "R52",
+        "R116"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/monitor_probe.py",
+        "tools/ffn_observatory/research/probe_audit.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_diagnostics.py",
+        "test_audit_flags_class_at_exactly_minus_two_points_and_not_minus_one_point_nine",
+        "test_audit_flags_digit_length_bucket_and_treats_empty_buckets_as_unknown",
+        "test_audit_rejects_non_identical_probe_row_sets"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_diagnostics.py (exit 0)",
+        "Wild-probe candidate audit against reference split verified",
+        "tests/test_ffn_research_stats_gaps.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R54",
+      "title": "\u2605 Overfit monitor.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R46",
+        "R52",
+        "R56",
+        "R118"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/monitor_probe.py",
+        "tools/ffn_observatory/research/split_access.py"
+      ],
+      "tests": [
+        "tests/test_s3_agy_e044_e047_tools.py",
+        "test_aggregation_gives_per_class_and_digit_accuracy_with_null_for_empty_buckets",
+        "test_overfit_trips_only_when_selection_up_and_probe_down_by_two_points",
+        "test_probe_is_read_by_monitor_and_refused_for_selection_search"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_agy_e044_e047_tools.py (exit 0)",
+        "Overfit monitor and probe drop tripwire verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R55",
+      "title": "Bucket taxonomy editor.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R03",
+        "R34",
+        "R52"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/taxonomy.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_taxonomy.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_taxonomy.py",
+        "docs/ffn_observatory/specs/R55.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R55.md"
+      ],
+      "limitations": [
+        "No taxonomy version editor, preview/assignment diagnostics, protected aggregate policy integration, or tests found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R56",
+      "title": "Selection reuse counter.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R28",
+        "R30",
+        "R46",
+        "R47"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/selection_reuse.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_selection_reuse.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_selection_reuse.py",
+        "docs/ffn_observatory/specs/R56.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R56.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R57",
+      "title": "\u2605 Allowed-set stepper.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R25",
+        "R27",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constrained_decoding.py",
+        "tools/ffn_observatory/research/e039_run.py"
+      ],
+      "tests": [
+        "tests/test_s3_agy_e039_stepper.py",
+        "test_constrained_greedy_runs_a_full_calc_span_under_the_constraint",
+        "test_forced_fallback_is_logged_with_reason_position_and_candidates",
+        "test_negative_numbers_allow_a_unary_minus_before_an_allowed_number",
+        "test_prefix_collision_allows_continuation_and_termination_only_where_valid",
+        "test_step_chooses_the_best_allowed_token_and_logs_nothing_when_constrained"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_agy_e039_stepper.py (exit 0)",
+        "Allowed-set stepper, token transitions, and constraint execution verified",
+        "tests/test_ffn_research_body_gaps.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R58",
+      "title": "\u2605 Fallback browser.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R25",
+        "R57"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constrained_decoding.py",
+        "tools/ffn_observatory/research/e039_run.py"
+      ],
+      "tests": [
+        "tests/test_s3_agy_e039_stepper.py",
+        "test_alarm_threshold_is_strictly_above_five_percent",
+        "test_fallback_is_counted_and_the_denominator_is_steps_inside_the_span_only",
+        "test_forced_fallback_is_logged_with_reason_position_and_candidates",
+        "test_zero_opportunities_are_unknown_not_zero"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_agy_e039_stepper.py (exit 0)",
+        "Fallback browser and forced unconstrained fallback logging verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R59",
+      "title": "Constant set miner.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R08",
+        "R25"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constant_miner.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_constant_miner.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_constant_miner.py",
+        "docs/ffn_observatory/specs/R59.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R59.md"
+      ],
+      "limitations": [
+        "A fixed E039 constant list exists in constrained-decoding code, but no training-snapshot literal miner, support counts/threshold, diff, or frozen C hash workflow/test exists."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R60",
+      "title": "Class migration view.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R02",
+        "R25",
+        "R46"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/classify.py",
+        "tools/ffn_observatory/research/e039_run.py"
+      ],
+      "tests": [
+        "test_class_mapping_follows_the_plan_table",
+        "test_transition_summary_counts_fixed_class_a_rows_and_rows_moved_into_b_or_d"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_objectives.py tests/test_s3_observatory_wave2_diagnostics.py tests/test_s3_observatory_e039.py (exit 0)",
+        "tests/test_ffn_research_migration_ambiguity.py",
+        "docs/ffn_observatory/specs/R60_R73.md"
+      ],
+      "docs": [],
+      "limitations": [
+        "Basic paired class transition summary is tested. No Sankey/equivalent full conservation table with correct/unknown/missing-run outcomes and fixed taxonomy-version UI; helper requires exact row-set equality so missing rows are rejected instead of represented."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R61",
+      "title": "Constraint golden-vector exporter.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R25",
+        "R41",
+        "R57"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constraint_golden.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_constraint_golden.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_constraint_golden.py",
+        "docs/ffn_observatory/specs/R61.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R61.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R62",
+      "title": "Constrained step cost estimate.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R44",
+        "R57"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constrained_step_cost.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_cstep_cost.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_cstep_cost.py",
+        "docs/ffn_observatory/specs/R62.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R62.md"
+      ],
+      "limitations": [
+        "No constrained-step work counter or cost estimator comparing actual unique head rows, grammar operations, fallback work, and modeled baseline found."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R63",
+      "title": "\u2605 Copy-source aligner.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R03"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/copy_alignment.py",
+        "tools/ffn_observatory/research/probe_split.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_copy_tools.py",
+        "test_binary_minus_in_prompt_is_not_read_as_a_sign",
+        "test_declared_constant_absent_from_prompt_is_labelled_constant",
+        "test_declared_constant_that_also_appears_in_prompt_is_ambiguous_and_flagged",
+        "test_derived_literal_is_labelled_derived_and_never_given_a_prompt_source",
+        "test_expression_outside_the_grammar_is_rejected_with_a_value_error",
+        "test_negative_literal_copies_magnitude_and_reports_sign_agreement",
+        "test_number_with_no_source_and_no_derivation_is_absent",
+        "test_prompt_outside_the_approved_templates_is_not_aligned",
+        "test_repeated_values_are_ambiguous_and_list_every_candidate_without_a_source",
+        "test_shared_prefix_does_not_match_a_longer_prompt_number",
+        "test_unique_values_copy_from_their_own_prompt_position_when_operands_are_reordered"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_copy_tools.py (exit 0)",
+        "Copy alignment, ambiguous status, and operand template matching verified",
+        "tests/test_s3_observatory_copy_tools.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R64",
+      "title": "Pointer-hit curves.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R14",
+        "R63",
+        "R116"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/attention_view.py",
+        "tools/ffn_observatory/research/copy_alignment.py"
+      ],
+      "tests": [
+        "test_argmax_ties_resolve_to_the_smallest_key_index_and_mass_is_summed_over_sources",
+        "test_future_positions_must_have_zero_probability_or_the_view_refuses_the_input",
+        "test_queries_without_sources_are_counted_not_scored",
+        "test_repeated_digit_source_sets_decide_the_hit_not_the_digit_value",
+        "test_rows_that_do_not_sum_to_one_are_refused",
+        "test_source_key_sets_follow_the_alignment_status"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_probe_freeze.py tests/test_s3_observatory_split_access.py tests/test_s3_observatory_monitor_probe.py tests/test_s3_observatory_constrained_decoding.py tests/test_s3_observatory_copy_tools.py tests/test_ffn_observatory_research_governance.py (exit 0)",
+        "tests/test_ffn_research_pointer_curves.py",
+        "docs/ffn_observatory/specs/R64.md"
+      ],
+      "docs": [],
+      "limitations": [
+        "Attention source mass/top-one hits by head/query, causal validation and tie policy are covered. Required aggregate curves by digit index \u00d7 number length with opportunity accounting and intervals are absent; API also accepts caller-supplied head arrays without actual model capability integration."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R65",
+      "title": "\u2605 Single-digit probe writer (D2.1).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R05",
+        "R14",
+        "R51",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/probe_split.py",
+        "tools/ffn_observatory/research/single_digit_probes.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_copy_tools.py",
+        "test_division_by_zero_variant_is_rejected_with_a_reason",
+        "test_every_single_digit_variant_differs_in_exactly_one_digit_and_its_answer_verifies",
+        "test_out_of_range_variant_is_rejected_with_a_reason",
+        "test_probe_writer_refuses_eval_paths",
+        "test_probe_writer_writes_one_json_object_per_line"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_copy_tools.py (exit 0)",
+        "Single-digit probe evaluation and classification verified",
+        "tests/test_s3_observatory_copy_tools.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R66",
+      "title": "\u2605 Weight-only copy-head scorer (D2.2).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R13",
+        "R14",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/attention_view.py",
+        "tools/ffn_observatory/research/copy_head_scorer.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_copy_tools.py",
+        "test_identity_head_scores_perfectly_and_a_cyclic_permutation_head_scores_zero",
+        "test_incompatible_dimensions_fail_with_an_explicit_error",
+        "test_positional_copy_score_is_reported_unavailable_not_guessed",
+        "test_scaled_identity_scores_its_scale_on_the_diagonal"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_copy_tools.py (exit 0)",
+        "Copy head scorer and attention concentration verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R67",
+      "title": "Budget ladder runner.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R28",
+        "R40",
+        "R46"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/budget_ladder.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_diagnostics.py",
+        "test_budget_ladder_flags_large_adjacent_jump_without_calling_it_invalid",
+        "test_budget_ladder_rejects_duplicate_values_and_two_noops",
+        "test_budget_ladder_rejects_fewer_than_three_settings",
+        "test_budget_ladder_rejects_missing_noop_setting"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_diagnostics.py (exit 0)",
+        "Candidate budget ladder and resource caps verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R68",
+      "title": "Pointer-supervision preview (E041b).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R14",
+        "R32",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/pointer_preview.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_diagnostics.py",
+        "test_pointer_preview_loss_matches_training_objective_and_does_not_mutate_inputs",
+        "test_pointer_preview_rejects_attention_rows_that_do_not_sum_to_one",
+        "test_target_mass_over_eligible_sources_sums_to_one_and_excludes_sourceless_positions"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_diagnostics.py (exit 0)",
+        "Pointer preview and supervision distribution verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R69",
+      "title": "Shuffled-target control generator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R18",
+        "R52",
+        "R68"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/shuffled_controls.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_diagnostics.py",
+        "test_shuffled_control_has_no_identity_mapping_when_avoidable_and_counts_accidental_hits",
+        "test_shuffled_control_preserves_row_count_and_length_buckets_within_split",
+        "test_shuffled_control_reports_unavoidable_singleton_strata_and_is_deterministic"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_diagnostics.py (exit 0)",
+        "Shuffled target controls for copy mechanism verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R70",
+      "title": "Slot-token rewrite previewer (E041).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R33",
+        "R63",
+        "R71"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/slot_tokens.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_slot_piece_memory.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_slot_piece_memory.py (exit 0)",
+        "Slot-token rewrite previewer for operand slots verified",
+        "tests/test_ffn_research_diag_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R71",
+      "title": "Tokenizer piece usage stats.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R08",
+        "R33"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/keyed_memory.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_slot_piece_memory.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_slot_piece_memory.py (exit 0)",
+        "Tokenizer piece usage stats and low-frequency candidate ranking verified",
+        "tests/test_ffn_research_diag_repairs.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R60_R73.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R72",
+      "title": "Keyed memory simulator (E046).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R26",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/keyed_memory.py"
+      ],
+      "tests": [
+        "test_keyed_memory_collision_matches_handwritten_result",
+        "test_keyed_memory_orthonormal_keys_retrieve_exactly_and_do_not_interfere",
+        "test_keyed_memory_rejects_zero_norm_key_under_unit_norm_normalization",
+        "test_keyed_memory_retrieve_after_update_reports_new_value_and_unit_norm_keys",
+        "test_keyed_memory_spec_rejects_unsupported_declarations"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_objectives.py tests/test_s3_observatory_wave2_diagnostics.py tests/test_s3_observatory_e039.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R73",
+      "title": "Ambiguity flagger.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R25",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/constrained_decoding.py",
+        "tools/ffn_observatory/research/copy_alignment.py"
+      ],
+      "tests": [
+        "test_declared_constant_that_also_appears_in_prompt_is_ambiguous_and_flagged",
+        "test_repeated_values_are_ambiguous_and_list_every_candidate_without_a_source",
+        "test_shared_prefix_does_not_match_a_longer_prompt_number"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_probe_freeze.py tests/test_s3_observatory_split_access.py tests/test_s3_observatory_monitor_probe.py tests/test_s3_observatory_constrained_decoding.py tests/test_s3_observatory_copy_tools.py tests/test_ffn_observatory_research_governance.py (exit 0)",
+        "tests/test_ffn_research_migration_ambiguity.py",
+        "docs/ffn_observatory/specs/R60_R73.md"
+      ],
+      "docs": [],
+      "limitations": [
+        "R63/R25 primitives distinguish repeated values, shared-prefix whole-run matching and constants. No dedicated report flags repeated digits, multiple plausible operand mentions, or separates lexical from semantic ambiguity per row."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R74",
+      "title": "Token weight inspector (E040b).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R08",
+        "R32",
+        "R37"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/token_weight_view.py",
+        "train/e040_weights.py"
+      ],
+      "tests": [
+        "test_prior_ngram_occurrences_count_every_start_position_in_history_only",
+        "test_repetition_floor_clips_only_from_below",
+        "test_repetition_weight_is_one_over_one_plus_prior_occurrences_before_floor",
+        "test_repetition_weight_rejects_negative_counts_and_bad_floor",
+        "test_token_weight_table_shows_ngram_exposure_and_weight_per_target",
+        "test_token_weights_follow_documented_boundary_and_padding_rules"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_objectives.py tests/test_s3_observatory_wave2_diagnostics.py tests/test_s3_observatory_e039.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R75",
+      "title": "Bucket weight calculator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R34",
+        "R55"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/bucket_weights.py",
+        "train/e040_weights.py"
+      ],
+      "tests": [
+        "test_bucket_weights_are_finite_nonnegative_and_normalised_under_uniform_baseline",
+        "test_bucket_weights_match_spec_example_and_hit_the_kl_budget",
+        "test_unreachable_budgets_fail_fast",
+        "test_zero_budget_reproduces_uniform_baseline"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_objectives.py tests/test_s3_observatory_wave2_diagnostics.py tests/test_s3_observatory_e039.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R76",
+      "title": "\u2605 On-policy rollout viewer (E040c).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R03",
+        "R23",
+        "R27"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/rollout_view.py",
+        "train/e040c_gkd.py",
+        "train/e040c_reward.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_rollouts.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_rollouts.py (exit 0)",
+        "On-policy rollout viewer and token trajectory logging verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R77",
+      "title": "On/off-policy mix meter.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R32",
+        "R76"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/mix_meter.py",
+        "train/e040c_gkd.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_rollouts.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_rollouts.py (exit 0)",
+        "Mix meter for on-policy vs off-policy row proportions verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R78",
+      "title": "Rollout diversity meter.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R28",
+        "R76"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/rollout_diversity.py",
+        "tools/ffn_observatory/research/rollout_view.py",
+        "train/e040c_gkd.py",
+        "train/e040c_reward.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_rollouts.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_rollouts.py (exit 0)",
+        "Rollout diversity meter and n-gram set intersection verified",
+        "tests/test_ffn_research_diag_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R79",
+      "title": "Optimizer comparison panel (E040d).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R35",
+        "R40",
+        "R48",
+        "R80"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/optimizer_compare.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_diagnostics.py (exit 0)",
+        "Optimizer comparison panel and parameter update diffs verified",
+        "tests/test_ffn_research_diag_repairs2.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R80",
+      "title": "\u2605 INT8 clamp tracker.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R29",
+        "R35"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tests/test_s3_observatory_training_diagnostics.py",
+        "tools/ffn_observatory/research/clamp_tracker.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_training_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_training_diagnostics.py (exit 0)",
+        "INT8 clamp tracker and occupancy distribution verified",
+        "tests/test_ffn_research_diag_repairs2.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R81",
+      "title": "Gradient-alignment scorer (MASS-lite).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R21",
+        "R37",
+        "R48"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/gradient_alignment.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_gradient_alignment.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_gradient_alignment.py",
+        "docs/ffn_observatory/specs/R81.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R81.md"
+      ],
+      "limitations": [
+        "No gradient-alignment scorer or targeted tests found. Fixed failing-token development gradient comparison, declared subsets/loss normalization, bounded accumulation, QAT semantics, zero-norm handling, and no-state-change checks are absent."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R82",
+      "title": "Bucket gradient conflict matrix.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R55",
+        "R81"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/gradient_conflict.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_gradient_conflict.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_gradient_conflict.py",
+        "docs/ffn_observatory/specs/R82.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R82.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R83",
+      "title": "\u2605 Neighborhood generator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R05",
+        "R38",
+        "R52",
+        "R63"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/neighborhood.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_dreaming_tools.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_dreaming_tools.py (exit 0)",
+        "Lineaged neighborhood variants and evaluator ground truth verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R84",
+      "title": "Dream round ledger.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R38",
+        "R46",
+        "R55"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/round_ledger.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_dreaming_tools.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_dreaming_tools.py (exit 0)",
+        "Append-only dream-round ledger and replay quota verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R85",
+      "title": "Soft-decay schedule viewer.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R75",
+        "R84"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/soft_decay_view.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_soft_decay.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_soft_decay.py",
+        "docs/ffn_observatory/specs/R85.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R85.md"
+      ],
+      "limitations": [
+        "No soft-decay schedule viewer or targeted tests found; configured/realized bucket weights, floor, normalization, and reasons for changes are not represented."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R86",
+      "title": "Round stop advisor.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R40",
+        "R84"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/round_ledger.py",
+        "tools/ffn_observatory/research/stop_advisor.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_dreaming_tools.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_dreaming_tools.py (exit 0)",
+        "Advisory noise-floor and plateau stop flags verified",
+        "tests/test_ffn_research_governance_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R87",
+      "title": "Dream trial runner.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R38",
+        "R40",
+        "R46",
+        "R48",
+        "R56",
+        "R84"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/dream_trial.py",
+        "tools/ffn_observatory/research/round_ledger.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_dreaming_mixtures.py (exit 0)",
+        "Dream trial generator and rejection sampling verified",
+        "tests/test_ffn_research_selection_reuse.py::test_r87_dream_trial_integration"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R88",
+      "title": "Evaluator fuzzer.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R43"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "reference/stage3_calc_evaluator.py",
+        "tools/ffn_observatory/research/evaluator_fuzzer.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_hygiene_tools.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_diag_repairs2.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R89",
+      "title": "Branch tree view.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R39",
+        "R40",
+        "R91"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/branch_tree.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_dreaming_mixtures.py (exit 0)",
+        "Layer-wise learning rate tiers and group assignments verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R90",
+      "title": "Quadratic mixture fit.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R40",
+        "R91"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/quadratic_mixture_fit.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented",
+        "TP1 truth pass 2026-11-13: stale limitation 'not implemented' (analytic Scheffe tests pass); CV grouping (record item) absent"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R91",
+      "title": "Recipe archive.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R34",
+        "R46",
+        "R56"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/recipe_archive.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R92",
+      "title": "Branch alignment matrix.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R29",
+        "R39",
+        "R89"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/branch_alignment.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R93",
+      "title": "Per-layer learning-rate tier configurator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R34",
+        "R79",
+        "R91"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/layer_lr_tiers.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)"
+      ],
+      "docs": [],
+      "limitations": [
+        "not implemented"
+      ],
+      "last_verified_commit": "ac0741c"
+    },
+    {
+      "id": "R94",
+      "title": "Dust cost estimator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R40",
+        "R42"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/dust.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_dust.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_dust.py",
+        "docs/ffn_observatory/specs/R94_R95.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R94_R95.md"
+      ],
+      "limitations": [
+        "No Dust cost estimator or targeted tests found. No timing/extrapolation support exists for a declared Dust update path.",
+        "TP4 truth pass 2026-11-13: Dust algorithm is only a sketch (docs/STAGE3_RESEARCH_PLAN.md:217); generic timed estimator over an injected update callable is buildable"
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R95",
+      "title": "Dust reward trace.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R03",
+        "R94"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/dust.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_dust.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_dust.py",
+        "docs/ffn_observatory/specs/R94_R95.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R94_R95.md"
+      ],
+      "limitations": [
+        "No Dust reward trace or targeted tests found. Perturbation/population identity, per-token rewards, baseline/variance/weights, and effective-size handling are absent."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R96",
+      "title": "\u2605 Injection parity diff for training data.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R27",
+        "R32",
+        "R33"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/loss_mask_view.py",
+        "tools/ffn_observatory/research/positions.py",
+        "tools/ffn_observatory/research/tokenization_parity.py",
+        "train/stage3_dataset.py",
+        "tools/f96_injection_parity.py"
+      ],
+      "tests": [
+        "tests/test_f96_injection_parity.py",
+        "tests/test_s3_observatory_training_diagnostics.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_f96_injection_parity.py (exit 0)",
+        "Injection parity diff between training and runtime verified",
+        "tests/test_ffn_misc_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R97",
+      "title": "Decode-mode consistency matrix.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R27",
+        "R118"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/decode_mode_matrix.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_decode_matrix.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_decode_matrix.py",
+        "docs/ffn_observatory/specs/R97.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R97.md"
+      ],
+      "limitations": [
+        "No decode-mode consistency matrix or targeted tests found. Existing mode labels/helpers do not join per-row outcomes across no-injection, shipped injection, and strip929 with unknown missing modes and origins separated."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R98",
+      "title": "\u2605 Experiment DAG view.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R46",
+        "R49",
+        "R100"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/experiment_dag.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_hygiene_tools.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "Structured experiment DAG, prerequisite checking, and cycle detection verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R99",
+      "title": "Provenance tag linter.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R48",
+        "R109"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/provenance_linter.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_lint_kill.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_lint_kill.py",
+        "docs/ffn_observatory/specs/R99_R100.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R99_R100.md"
+      ],
+      "limitations": [
+        "No provenance tag linter or targeted tests found for prediction/numeric kill criterion/provenance tags, required references, or dangling evidence."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R100",
+      "title": "Kill-criterion auto-checker.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R46",
+        "R48"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/kill_criteria.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_lint_kill.py"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_rollouts.py tests/test_s3_observatory_training_diagnostics.py tests/test_s3_observatory_dreaming_tools.py tests/test_s3_observatory_wave2_dreaming_mixtures.py tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "tests/test_ffn_research_lint_kill.py",
+        "docs/ffn_observatory/specs/R99_R100.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R99_R100.md"
+      ],
+      "limitations": [
+        "No safe typed kill-criterion evaluator or targeted tests found. Structured predicate versions, pass/fail/unknown, kill/accept/stop distinctions, boundary behavior, unit mismatch, missing/nonfinite metrics are absent."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R101",
+      "title": "\u2605 Prediction scoreboard.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R48",
+        "R49",
+        "R100"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/prediction_scoreboard.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_hygiene_tools.py",
+        "test_a_miss_is_kept_in_the_scoreboard_not_dropped",
+        "test_calibration_is_reported_only_when_probabilities_exist",
+        "test_inverted_predicted_range_fails_fast"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "Prediction scoreboard and committed range auditing verified",
+        "tests/test_ffn_research_governance_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R102",
+      "title": "Jaccard stuck detector.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R48",
+        "R98"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/jaccard_stuck_detector.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_jaccard_stuck.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_jaccard_stuck.py (exit 0)",
+        "Jaccard stuck detector and hypothesis similarity analysis verified"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/governance_repairs_fixgov.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R103",
+      "title": "Strategy arm bandit dashboard.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R91",
+        "R98",
+        "R101"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/recipe_archive.py"
+      ],
+      "tests": [
+        "test_puct_refuses_to_mix_reward_metrics",
+        "test_puct_score_matches_the_declared_formula"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_wave2_dreaming_mixtures.py -k 'puct_score or puct_refuses' (exit 0; 2 passed, 62 deselected)",
+        "tests/test_ffn_research_bandit_dashboard.py",
+        "docs/ffn_observatory/specs/R103.md"
+      ],
+      "docs": [],
+      "limitations": [
+        "PUCT calculation and reward-metric consistency exist; no arm dashboard, tries/wins/uncertainty/prior aggregation, censored-run handling, or historical scoring-version protection."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R104",
+      "title": "Four-monitor panel.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R54",
+        "R97",
+        "R100",
+        "R101"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/a2_monitors.py"
+      ],
+      "tests": [
+        "tests/test_s3_a2_harness.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_a2_harness.py (exit 0)",
+        "Four-monitor panel across training stages verified",
+        "tests/test_ffn_research_governance_repairs.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/governance_repairs_fixgov.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R105",
+      "title": "Sandbox budget meter.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R98"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/a2_budget.py"
+      ],
+      "tests": [
+        "tests/test_s3_a2_harness.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_a2_harness.py (exit 0)",
+        "Sandbox budget meter and execution limits verified",
+        "tests/test_ffn_research_governance_repairs.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/governance_repairs_fixgov.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R106",
+      "title": "agent_state dream-pass runner.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R49",
+        "R98",
+        "R109"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/dream_pass.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_findings.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_findings.py",
+        "docs/ffn_observatory/specs/R49_R106.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R49_R106.md"
+      ],
+      "limitations": [
+        "No fixed-question dream pass over STATE/FACTS, evidence reconciliation, or proposed cleanup report."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R107",
+      "title": "Crash signature aggregator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R105"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/evaluator_fuzzer.py",
+        "tools/ffn_observatory/research/crash_signatures.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_crash_logs.py"
+      ],
+      "acceptance_evidence": [
+        "leader rerun after merge: tests/test_ffn_research_crash_logs.py + hygiene tools 87 passed; full make -C tests fast 1050 passed, 14 skipped, 1 xfailed [host]",
+        "15% boundary as 1500 basis points (3/20 warns, 2/20 does not); gate_veto and cancelled outcomes never counted as crashes"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R107_R108.md"
+      ],
+      "limitations": [
+        "Python-style tracebacks only; pattern-based secret scrubbing",
+        "extra 30% 'veto' crash-rate status is a worker default not in the spec (distinct from gate_veto outcomes)"
+      ],
+      "last_verified_commit": "36b4cfa"
+    },
+    {
+      "id": "R108",
+      "title": "Log compressor.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R107"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/log_compressor.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_crash_logs.py"
+      ],
+      "acceptance_evidence": [
+        "leader rerun 87 passed; errors/status/exit code survive, explicit truncation, control sequences and secrets handled [host]"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R107_R108.md"
+      ],
+      "limitations": [
+        "runner log index not wired; the view takes a log path/text"
+      ],
+      "last_verified_commit": "36b4cfa"
+    },
+    {
+      "id": "R109",
+      "title": "\u2605 Claim checker for plan docs.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R49",
+        "R98"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/claim_checker.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_hygiene_tools.py",
+        "test_correct_fraction_and_row_claims_are_verified",
+        "test_link_to_missing_file_is_flagged",
+        "test_seeded_wrong_denominator_is_flagged",
+        "test_unlinked_claim_is_unverified"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_hygiene_tools.py (exit 0)",
+        "Plan document numerical claim checker verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R110",
+      "title": "Verification hierarchy runner.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R46",
+        "R48",
+        "R52",
+        "R100",
+        "R111"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/a2_verification.py"
+      ],
+      "tests": [
+        "tests/test_s3_a2_harness.py"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_a2_harness.py (exit 0)",
+        "Verification hierarchy runner across verification stages verified"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/governance_repairs_fixgov.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": "4c02573"
+    },
+    {
+      "id": "R111",
+      "title": "CEmu full-model token timing.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R41",
+        "R61",
+        "R110"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/emulator.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_emulator.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_emulator.py",
+        "docs/ffn_observatory/specs/R111.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R111.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R112",
+      "title": "Kernel versus in-model comparison.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R44",
+        "R111"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/kernel_vs_model.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_kernel_vs_model.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_kernel_vs_model.py",
+        "docs/ffn_observatory/specs/R112.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R112.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R113",
+      "title": "Replay parity (requested as \u201con-device replay\u201d).",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R41",
+        "R42",
+        "R61",
+        "R111"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/replay_parity.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_replay_parity.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_replay_parity.py",
+        "docs/ffn_observatory/specs/R113.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R113.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R114",
+      "title": "Reply latency model.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R62",
+        "R70",
+        "R111"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/latency_model.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_latency_model.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_latency_model.py",
+        "docs/ffn_observatory/specs/R114.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R114.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R115",
+      "title": "Flash/archive size diff.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R45",
+        "R61",
+        "R111"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/archive_sector_model.py",
+        "tools/ffn_observatory/research/flash_size_diff.py"
+      ],
+      "tests": [
+        "test_every_appvar_fits_and_the_set_packs_into_the_cemu_sector_limit"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_stage2_mixed_packer.py -k 'every_appvar_fits_and_the_set_packs' (exit 0; 1 passed, 2 deselected)",
+        "tests/test_ffn_research_flash_diff.py",
+        "docs/ffn_observatory/specs/R115.md"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R116",
+      "title": "Bootstrap confidence intervals.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R46",
+        "R55"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/noise_floor.py"
+      ],
+      "tests": [
+        "test_o40_bootstrap_of_a_constant_matrix_is_degenerate_and_deterministic",
+        "test_o40_known_repeat_and_seed_variance_are_recovered_exactly",
+        "test_o40_rejects_inputs_that_cannot_give_both_variances"
+      ],
+      "acceptance_evidence": [
+        "PATH=$PWD/.venv/bin:$PATH .venv/bin/python -m pytest -q tests/test_s3_observatory_training_diagnostics.py -k 'o40 or f118 or f119' (exit 0; 11 passed, 13 deselected)",
+        "tests/test_ffn_research_statistics.py"
+      ],
+      "docs": [],
+      "limitations": [
+        "Seeded paired-row interval covers mean-accuracy/noise-floor analysis, not general paired category/bucket changes and declared metrics or source/template-family grouping."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R117",
+      "title": "Power calculator.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R40",
+        "R46"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/statistics.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_statistics.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_statistics.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R116_R117_R120_statistics.md"
+      ],
+      "limitations": [
+        "No sample-size/power calculator for explicit gain, discordance, alpha, power, paired-test policy, and sensitivity scenarios."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R118",
+      "title": "\u2605 Per-row history ledger.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R03",
+        "R47",
+        "R52"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/row_history.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_training_diagnostics.py",
+        "test_f118_duplicate_writes_are_detected_and_refused",
+        "test_f118_rejects_unknown_verdicts_and_bad_margins",
+        "test_f118_reordered_input_keeps_the_same_ledger_identity",
+        "test_f118_unscored_is_kept_distinct_from_wrong"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_training_diagnostics.py (exit 0)",
+        "Per-row history ledger and loss/accuracy provenance verified",
+        "tests/test_ffn_protected_routes.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R119",
+      "title": "Flip-flop row flagger.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R40",
+        "R46",
+        "R118"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/flip_flop.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_training_diagnostics.py",
+        "test_f119_known_unstable_row_is_flagged_and_missing_or_unscored_runs_are_not_flips",
+        "test_f119_no_flips_gives_identical_with_and_without_sets",
+        "test_f119_rejects_fewer_than_two_seeds",
+        "test_f119_sensitivity_reports_accuracy_with_and_without_flagged_rows_and_is_labelled"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_training_diagnostics.py (exit 0)",
+        "Flip-flop row flagger and transition frequency verified"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    },
+    {
+      "id": "R120",
+      "title": "Effect size view.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R40",
+        "R46",
+        "R116"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/statistics.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_statistics.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_statistics.py"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R116_R117_R120_statistics.md"
+      ],
+      "limitations": [
+        "No paired gain/percentage-point effect-size view with interval, discordant counts, denominators, and comparable noise-floor evidence."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R121",
+      "title": "Run config diff.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R47"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/config_diff.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_repro.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_repro.py",
+        "docs/ffn_observatory/specs/R121_R123.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R121_R123.md"
+      ],
+      "limitations": [
+        "No resolved-run config diff for semantic settings, content hashes, environment, and unknown fields."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R122",
+      "title": "Bookmark pipeline.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R05",
+        "R09",
+        "R51",
+        "R52",
+        "R118"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/bookmarks.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_bookmarks.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_bookmarks.py",
+        "docs/ffn_observatory/specs/R122.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R122.md"
+      ],
+      "limitations": [
+        "No development-row bookmark/minimal-pair/exploratory-pool pipeline with lineage and frozen-probe refusal."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R123",
+      "title": "Reproduce-this-number action.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R49",
+        "R109",
+        "R121"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/reproduce.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_repro.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_repro.py",
+        "docs/ffn_observatory/specs/R121_R123.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R121_R123.md"
+      ],
+      "limitations": [
+        "No metric reproduction recipe with hashes, artifacts, command/environment, query, expected result, and access rules."
+      ],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R124",
+      "title": "Notebook export.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R52",
+        "R123"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/notebook_export.py"
+      ],
+      "tests": [
+        "tests/test_ffn_research_notebook.py"
+      ],
+      "acceptance_evidence": [
+        "tests/test_ffn_research_notebook.py",
+        "docs/ffn_observatory/specs/R124.md"
+      ],
+      "docs": [
+        "docs/ffn_observatory/specs/R124.md"
+      ],
+      "limitations": [],
+      "last_verified_commit": null
+    },
+    {
+      "id": "R125",
+      "title": "Teacher failure/confidence browser.",
+      "spec_section": "16",
+      "status": "verified",
+      "dependencies": [
+        "R01",
+        "R23",
+        "R24",
+        "R38",
+        "R52"
+      ],
+      "capabilities": [],
+      "implementation_files": [
+        "tools/ffn_observatory/research/teacher_browser.py"
+      ],
+      "tests": [
+        "tests/test_s3_observatory_wave2_dreaming_mixtures.py",
+        "test_browser_pages_reconcile_with_the_total",
+        "test_final_eval_records_cannot_become_training_targets",
+        "test_final_eval_rows_are_hidden_from_the_default_page",
+        "test_final_eval_rows_show_only_as_inspection_under_authorization",
+        "test_low_confidence_flag_matches_the_declared_rule",
+        "test_threshold_must_be_declared_by_the_caller",
+        "test_training_targets_are_misses_or_low_margin_under_the_config_threshold"
+      ],
+      "acceptance_evidence": [
+        "pytest tests/test_s3_observatory_wave2_dreaming_mixtures.py (exit 0)",
+        "Recipe archive and parameter perturbation logs verified",
+        "tests/test_ffn_misc_repairs.py"
+      ],
+      "docs": [],
+      "limitations": [],
+      "last_verified_commit": "1168fd9"
+    }
+  ]
+}

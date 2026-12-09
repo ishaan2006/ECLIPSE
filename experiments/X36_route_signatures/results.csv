@@ -1,0 +1,4 @@
+metric,value
+unique_passing_signatures,2
+unique_failing_signatures,1
+shared_signatures,1

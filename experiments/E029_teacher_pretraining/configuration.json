@@ -1,0 +1,41 @@
+{
+  "experiment_id": "E029_teacher_pretraining",
+  "label": "[host]",
+  "seed": 20261112,
+  "device": "mps",
+  "model_arguments": {
+    "dim": 512,
+    "n_layers": 8,
+    "n_heads": 8,
+    "n_kv_heads": 2,
+    "vocab_size": 1024,
+    "hidden_dim": 1408,
+    "multiple_of": 128,
+    "max_seq_len": 128,
+    "dropout": 0.0
+  },
+  "parameter_count": 23077376,
+  "iterations": 300,
+  "batch_size": 64,
+  "sequence_length": 128,
+  "warmup_iterations": 100,
+  "peak_learning_rate": 0.001,
+  "minimum_learning_rate": 0.0001,
+  "weight_decay": 0.1,
+  "validation_batches": 20,
+  "summary": {
+    "status": "done",
+    "device": "mps",
+    "parameter_count": 23077376,
+    "iterations": 300,
+    "batch_size": 64,
+    "sequence_length": 128,
+    "tokens_seen": 2457600,
+    "initial_validation_loss": 7.0195,
+    "final_validation_loss": 2.4922,
+    "best_validation_loss": 2.4922,
+    "elapsed_sec": 165.77,
+    "tokens_per_sec": 14825.4,
+    "checkpoint": "build/S3-T08/teacher_pretrained.pt"
+  }
+}

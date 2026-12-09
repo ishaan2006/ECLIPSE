@@ -1,0 +1,68 @@
+{
+  "by_class": {
+    "A": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "rows": 32
+    },
+    "B": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "rows": 93
+    },
+    "D": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "rows": 13
+    },
+    "correct": {
+      "accuracy": 1.0,
+      "correct": 42,
+      "rows": 42
+    },
+    "syntax_or_no_calc": {
+      "accuracy": 0.0,
+      "correct": 0,
+      "rows": 20
+    }
+  },
+  "by_digit_length": {
+    "1": {
+      "accuracy": 0.058823529411764705,
+      "correct": 2,
+      "rows": 34
+    },
+    "2": {
+      "accuracy": 0.23529411764705882,
+      "correct": 8,
+      "rows": 34
+    },
+    "3": {
+      "accuracy": 0.2647058823529412,
+      "correct": 9,
+      "rows": 34
+    },
+    "4": {
+      "accuracy": 0.3235294117647059,
+      "correct": 11,
+      "rows": 34
+    },
+    "5": {
+      "accuracy": 0.20588235294117646,
+      "correct": 7,
+      "rows": 34
+    },
+    "6": {
+      "accuracy": 0.16666666666666666,
+      "correct": 5,
+      "rows": 30
+    }
+  },
+  "label": "[host]",
+  "mode": "constrained_shipped",
+  "overall": {
+    "accuracy": 0.21,
+    "correct": 42,
+    "rows": 200
+  }
+}

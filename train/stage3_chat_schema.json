@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": ["conversations"],
+  "properties": {
+    "conversations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["style", "category", "turns"],
+        "properties": {
+          "style": {"enum": ["ste", "normal"]},
+          "category": {"type": "string"},
+          "turns": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["role", "text", "style_after"],
+              "properties": {
+                "role": {"enum": ["user", "bot"]},
+                "text": {"type": "string"},
+                "style_after": {"type": ["string", "null"], "enum": ["ste", "normal", null]}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+{
+  "experiment_id": "D014",
+  "arm_id": "arm_numbers",
+  "seed": 42,
+  "attempt": 1,
+  "constraint_mode": "numbers",
+  "num_examples": 132
+}

@@ -1,0 +1,12 @@
+{
+  "commit": "fe7aea1a9858f2f913f1471955687d4340462c61",
+  "committed_blob_sha": "a517eeda2af9e2e67a279778b59b1a76dd35f49c",
+  "content_sha256": "4b3cf38d0e56b35621724510835d55a1bef888b87994020d6023d1ad89cc7010",
+  "head_commit": "fe7aea1a9858f2f913f1471955687d4340462c61",
+  "hypothesis_blob_sha": "a517eeda2af9e2e67a279778b59b1a76dd35f49c",
+  "missing_sections": [],
+  "relative_path": "experiments/E039_constrained_calc_decoding_plan_v3/hypothesis.md",
+  "stamped_at_utc": "2026-11-12T22:27:18+00:00",
+  "status": "committed-matching",
+  "working_blob_sha": "a517eeda2af9e2e67a279778b59b1a76dd35f49c"
+}

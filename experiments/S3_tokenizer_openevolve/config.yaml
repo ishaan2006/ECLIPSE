@@ -1,0 +1,51 @@
+max_iterations: 6
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 30000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 C optimization engineer working on ECLIPSE (TI-84 Plus CE Python, CEdev `ez80-clang -Wall -Wextra -Oz`).
+
+    Your goal is to minimize 32,768 Hz timer ticks (`tok_ticks`) of `S3TOK` encoding and decoding all 20 golden prompts (`S3TKG`) using vocabulary `S3TKN`, while remaining 100% BIT-EXACT (`mismatch_count == 0`, `decode_mism == 0`, `token_fnv1a32 == 2436909761`, `decode_fnv1a32 == 2287476072`).
+
+    ### Why the Seed is Slow (4,053,656 ticks = 123.7 seconds!)
+    1. `find_token_id_for_piece_bytes()` does a **linear scan over all 1,021 vocabulary records in archived serial flash** on every single BPE candidate pair!
+    2. `merge_symbol_pairs_until_no_piece_matches()` re-scans every adjacent pair in the prompt after every single merge, AND `check_every_symbol_has_a_piece()` + `encode_prompt_into_token_ids()` do extra redundant lookups.
+    3. `setup_tokenizer()` runs once before timing and may read `piece_table_bytes` (`S3TKN`) **only** (NEVER `golden_bytes` / `S3TKG`!) to build fast RAM lookup structures (e.g., an open-addressing hash table of 2,048 or 4,096 slots, cached `int16_t` piece scores in RAM, etc. — keep static `.bss` comfortably under ~60 KB).
+    4. Compiled with `-Wall -Wextra -Oz` (`sizeof(int) == 3`, `sizeof(long) == 4`), so avoid unused warnings and keep `EVOLVE-BLOCK-START` / `EVOLVE-BLOCK-END` intact.
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 260
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

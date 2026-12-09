@@ -1,0 +1,528 @@
+"""Task specs for the FFN Observatory finish swarm. Each entry: key, title, ids, deps(keys), may_edit, body."""
+
+TP_BODY = """CHANGE (READ-ONLY LEDGER TRUTH PASS, no code changes, no commits): for each ID below report its true state.
+  REMAINING IDs (ledger says in_progress/not_started): {rem}
+  SPOT-CHECK IDs (ledger says verified; random sample): {spot}
+  For every ID: read its full spec entry (FFN_OBSERVATORY.md; F/I IDs in sections 9-13, R01-R50 section 14,
+  R51-R125 section 16), its FEATURES.json entry (implementation_files, tests, acceptance_evidence, limitations), the
+  named code and tests. Run the named tests yourself (targeted pytest, small fixtures; no heavy lock needed unless you
+  load the real checkpoint, which you should not). Classify: `verified` (a passing behavioural test checks the spec
+  gate; cite test names + exit code), `implemented_unverified` (code exists, missing gate checks: list them),
+  `partial` (precise gap list against the spec gate), or `not_started`. DOWNGRADE any ledger-verified ID whose tests
+  merely restate the implementation (expected values computed by the same code path, tautologies, mocks of the thing
+  under test) or that do not cover the spec gate; say exactly which test and why. For remaining IDs, give the
+  concrete file-level deliverable list a builder needs (existing reusable modules/functions, what is missing).
+MAY EDIT: nothing. Do not commit. Do not create files in the repo (scratch notes in /tmp only if needed).
+FINISH OVERRIDE: report with worker_done, status done, and a per-ID table: id | ledger status | true status |
+  evidence (tests run + exit codes) | gaps / builder notes. Be concrete and short."""
+
+TASKS = [
+    # ---------------- truth pass ----------------
+    dict(key="TP1", title="Ledger truth pass slice 1", ids="F11 F12 R04-R16 + spot", deps=[], name="ffx-tp1", readonly=True,
+         body=TP_BODY.format(rem="F11 F12 R04 R05 R06 R07 R09 R10 R11 R12 R13 R15 R16",
+                             spot="F02 F03 F09 I03 I07 R14 R67 R80 R90 R118")),
+    dict(key="TP2", title="Ledger truth pass slice 2", ids="R17-R31 + spot", deps=[], name="ffx-tp2", readonly=True,
+         body=TP_BODY.format(rem="R17 R18 R19 R20 R21 R22 R23 R24 R27 R28 R29 R30 R31",
+                             spot="F01 F04 F07 I05 R40 R52 R53 R71 R78 R96")),
+    dict(key="TP3", title="Ledger truth pass slice 3", ids="R34-R62 + spot", deps=[], name="ffx-tp3", readonly=True,
+         body=TP_BODY.format(rem="R34 R37 R42 R43 R44 R45 R49 R55 R56 R59 R60 R61 R62",
+                             spot="R02 R35 R41 R57 R63 R65 R68 R77 R101 R105")),
+    dict(key="TP4", title="Ledger truth pass slice 4", ids="R64-R107 + spot", deps=[], name="ffx-tp4", readonly=True,
+         body=TP_BODY.format(rem="R64 R73 R81 R82 R85 R94 R95 R97 R99 R100 R103 R106 R107",
+                             spot="F05 I01 R01 R08 R32 R86 R87 R89 R104 R125")),
+    dict(key="TP5", title="Ledger truth pass slice 5", ids="R108-R124 + spot", deps=[], name="ffx-tp5", readonly=True,
+         body=TP_BODY.format(rem="R108 R111 R112 R113 R114 R115 R116 R117 R120 R121 R122 R123 R124",
+                             spot="I02 I08 R03 R33 R36 R39 R46 R70 R79 R88")),
+
+    # ---------------- wave 0 ----------------
+    dict(key="F11B", title="F11 real-browser viewer tests + API/DB numeric agreement", ids="F11", deps=[], name="ffx-f11-browser",
+         may="tools/ffn_observatory/viewer/** (fixes only), tools/ffn_observatory/server/** (fixes only), new tests/test_ffn_observatory_browser*.py, tests/test_ffn_observatory_api_db_agreement.py, pyproject.toml [tool.pytest.ini_options] markers only, tests/Makefile (add targets only; do not change `fast` semantics), new tools/ffn_observatory/viewer/package.json + lockfile if you add a JS type-check, requirements-observatory.txt, docs/ffn_observatory/specs/F11_browser_tests.md",
+         body="""CURRENT CODE: read-only API in tools/ffn_observatory/server/app.py (F08), viewer index.html/viewer.js/viewer.css
+  (F09 3D, F10 2D table/heatmap, I01-I08 panels). Existing tests: tests/test_ffn_observatory_server.py,
+  tests/test_ffn_observatory_viewer.py (no real browser). Ledger limitation: "No browser tests".
+CHANGE: (1) Install Playwright (pinned, into the shared .venv) and its Chromium browser. (2) Produce a real saved run
+  through the real CLI path (`python -m tools.ffn_observatory collect ...`) — for tests use a tiny synthetic Stage3-shaped
+  fixture model that goes through the same collect/persist code (see tests/test_ffn_observatory_fixture.py and the CLI
+  tests); additionally, once, under the heavy lock, a run from the real checkpoint on training-corpus rows (D019; see
+  tools/ffn_observatory/prepare_stage3_chat_input.py and validate_trained_checkpoint.py) saved under
+  build/ffn_observatory/ (gitignored) for screenshots. (3) Browser tests (pytest + Playwright, marker `browser`, new
+  make target `make -C tests browser`; keep them out of `fast` unless the whole browser file runs in < 15 s) that start
+  `serve` on a free port, open the viewer, and check: run list loads; selecting a run/bank renders the 2D table and
+  heatmap and the 3D view (WebGL canvas present, or the documented table fallback when WebGL is unavailable); the
+  numbers shown in the table for at least 3 neurons equal the API JSON and equal values read directly from the SQLite
+  DB / parquet shards (independent read path, not the server's code); filters/empty-filter state, unobserved bank,
+  missing-capture, unsupported-view, error state on a stopped server (spec section 18 UI row); null values render as
+  null/unavailable, never 0. Save screenshots to build/ffn_observatory/screenshots/ and list their paths.
+  (4) A non-browser numeric API-vs-DB agreement test that runs in `fast`. (5) If you add a JS type-check (optional,
+  recommended: `tsc --checkJs --noEmit` via a package.json in the viewer folder with a committed lockfile), make it pass
+  and add `make -C tests viewer-check`. Fix real viewer/server bugs you find (in scope); record each bug in the report.
+ACCEPTANCE: `make -C tests browser` passes (report counts + exit code); screenshots exist; agreement test fails if
+  the API returns a perturbed number (show by a negative test using a corrupted copy of the DB or a monkeypatched
+  value); fast suite still green."""),
+    dict(key="F11M", title="F11 measurements: memory bound, trace disk use, overhead [host]", ids="F11", deps=[], name="ffx-f11-measure",
+         may="tools/ffn_observatory/validate_trained_checkpoint.py, new tools/ffn_observatory/measure_resources.py, new tests/test_ffn_observatory_resources.py, docs/ffn_observatory/specs/F11_measurements.md",
+         body="""CURRENT CODE: tools/ffn_observatory/validate_trained_checkpoint.py measured overhead once (46.7% CPU, 92.5% MPS;
+  B006/D026). Memory bound and on-disk footprint were never measured (VALIDATION.md "Limitations").
+CHANGE: a measurement tool (CLI) that, for a given checkpoint+input, records [host]: (a) wall-time overhead of
+  observation vs a plain forward (median of >= 5 repetitions, warm-up excluded, CPU and MPS separately, with the
+  repetition values); (b) peak resident memory of the collector process (e.g. resource.getrusage / psutil if already
+  installed) plus the spec's documented memory bound per bank (compute the theoretical bound of the aggregate state from
+  the schema and check measured <= bound + documented interpreter baseline); (c) trace/aggregate disk use per run
+  directory broken down by file type, and bytes per observation. Unit tests on a tiny fixture model: disk accounting
+  equals an independent os.walk sum; bound formula checked against a hand-computed toy; a negative test where a
+  measured value above the bound is reported as `exceeded`, and an unavailable measurement (e.g. no MPS) is `unknown`/
+  null not 0. Then run it once on the real checkpoint (heavy lock; training-corpus rows per D019) and put the measured
+  table, with labels, in docs/ffn_observatory/specs/F11_measurements.md. Missing the 20% overhead target is reported,
+  not hidden; do NOT optimise the collector in this task.
+ACCEPTANCE: tests green; real measurement table with exact commands, machine description, repetition values."""),
+    dict(key="F12", title="F12 QUICKSTART end-to-end automated test + troubleshooting docs", ids="F12", deps=[], name="ffx-f12-quickstart",
+         may="docs/ffn_observatory/QUICKSTART.md, new docs/ffn_observatory/TROUBLESHOOTING.md, docs/ffn_observatory/specs/** (new files), tools/ffn_observatory/__main__.py (only if a documented step needs a small CLI fix or a `demo-fixture` style command), new tests/test_ffn_observatory_quickstart.py, new tools/ffn_observatory/quickstart_fixture.py (if needed)",
+         body="""CURRENT CODE: docs/ffn_observatory/QUICKSTART.md exists; no automated test; no troubleshooting doc; quickstart not
+  executed end to end. CLI: tools/ffn_observatory/__main__.py (collect, inspect, verify, export, serve) plus modules for
+  compare, bundle, playback etc.
+CHANGE: make QUICKSTART an executable contract covering, in order: install/env check, collect, persist, verify, inspect,
+  serve (start, query one endpoint, stop), compare (two runs), export, bundle, reopen (bundle reopen / verify after
+  reopen). Provide an offline path that needs no checkpoint (a tiny deterministic fixture model created by a documented
+  command) AND the documented real-checkpoint path. Write tests/test_ffn_observatory_quickstart.py that EXTRACTS the
+  fenced shell commands of the offline path from QUICKSTART.md (marked e.g. with ```sh quickstart-offline) and runs
+  them verbatim in a temp directory (substituting only an output-root variable that the doc itself defines), asserting
+  each step's exit code and a key output; the test must fail if a documented command is edited into something that no
+  longer works (negative test: a corrupted copy of the doc). Add TROUBLESHOOTING.md (missing assets/links per D029,
+  port in use, MPS unavailable, schema version mismatch, interrupted run reconciliation, read-only storage). Fix CLI
+  bugs the walkthrough reveals. Also execute the real-checkpoint path once under the heavy lock from a clean state and
+  report each step's exit code.
+ACCEPTANCE: quickstart test green in `fast` (keep it < 20 s), doc commands verified, troubleshooting doc exists."""),
+
+    # ---------------- wave 1: in-progress closures ----------------
+    dict(key="STATS", title="R116 R117 R120 statistics: paired bootstrap CIs, power, effect sizes", ids="R116 R117 R120", deps=[], name="ffx-stats",
+         may="tools/ffn_observatory/research/noise_floor.py (reuse/refactor only), new tools/ffn_observatory/research/statistics.py (+ cli), new tests/test_ffn_research_statistics.py, docs/ffn_observatory/specs/R116_R117_R120_statistics.md",
+         body="""CURRENT CODE: noise_floor.py has a seeded paired-row bootstrap for mean accuracy only.
+CHANGE: R116 general seeded paired bootstrap CIs for declared metrics over paired category/bucket changes, with
+  row-level and source/template-family grouped (cluster) resampling, denominators, undefined-denominator and
+  all-null-bucket handling; R117 power / sample-size calculator for paired binary outcomes (explicit gain,
+  discordance rate, alpha, power, exact McNemar / declared paired-test policy, sensitivity scenario table); R120 paired
+  gain / percentage-point effect-size view with interval, b/c discordant counts, denominators and a comparable
+  noise-floor reference (R40 noise_floor). Every output carries its declared assumptions and a status from the spec
+  section 18 metric states (defined, undefined-denominator, insufficient-coverage, nonfinite, ...).
+ACCEPTANCE: power values checked against independent references (closed-form normal approximation computed in the
+  test, and a brute-force exact binomial enumeration for small n); bootstrap determinism by seed; cluster resampling
+  test where row-level CI is provably narrower than cluster CI on a constructed correlated fixture; single-class labels,
+  zero discordance, exact threshold boundary cases; null vs 0 buckets."""),
+    dict(key="CRASH", title="R107 crash signature aggregator + R108 log compressor", ids="R107 R108", deps=[], name="ffx-crash-logs",
+         may="tools/ffn_observatory/research/evaluator_fuzzer.py (only to expose hooks), new tools/ffn_observatory/research/crash_signatures.py, new tools/ffn_observatory/research/log_compressor.py, new tests/test_ffn_research_crash_logs.py, docs/ffn_observatory/specs/R107_R108.md",
+         body="""CURRENT CODE: evaluator_fuzzer.py classifies a single exception as a crash.
+CHANGE: R107 aggregate crash signatures over recent runs: bounded stack normalisation (frame count cap, path/line
+  normalisation), secret and memory-address scrubbing (tokens, keys, home paths, 0x addresses), stable signature hash,
+  per-signature counts/first/last seen, crash-rate threshold with explicit veto vs warning distinction, unknown when no
+  runs. R108 bounded log-tail/signature summary that preserves error lines, status lines and file/commit references,
+  marks truncation explicitly, and applies a safe display policy (no secrets, bounded bytes).
+ACCEPTANCE: adversarial inputs (secrets in messages, differing addresses for the same crash -> same signature, different
+  crash -> different signature, huge logs truncated with marker, empty log -> explicit empty result not crash),
+  threshold boundary tests, null vs 0 crash rate when there are no runs."""),
+    dict(key="PAIRS", title="R05 minimal-pair generator + R07 paraphrase sweep", ids="R05 R07", deps=[], name="ffx-pairs-paraphrase",
+         may="tools/ffn_observatory/research/neighborhood.py, new tools/ffn_observatory/research/minimal_pairs.py, new tools/ffn_observatory/research/paraphrase_sweep.py, new tests/test_ffn_research_minimal_pairs.py, new tests/test_ffn_research_paraphrase.py, docs/ffn_observatory/specs/R05_R07.md",
+         body="""CURRENT CODE: neighborhood.py generates deterministic digit changes and length changes with evaluator validation
+  and lineage, plus fixed phrasing rewrites.
+CHANGE: R05 a versioned, seeded minimal-pair generator with the spec's declared transformations (digit insertion,
+  removal, trailing-zero, digit substitution, operator substitution, ...), each pair carrying parent row identity,
+  transformation id/version, seed, evaluator-validated gold, and refusal when a transformation is inapplicable.
+  R07 a versioned sweep over 5-10 approved semantic templates (approval recorded in a fixture file with hashes), paired
+  row identities across templates, per-template scoring hooks, and an explicit guard that final-eval / protected rows
+  can never become generated development data (input must come from an allowed split role; synthetic fixtures for the
+  protected case).
+ACCEPTANCE: hand-checked toy pairs per transformation; determinism by seed; protected-row input refused (synthetic
+  registry fixture); inapplicable transformations reported, not silently skipped; template changes change the version
+  hash."""),
+    dict(key="DECODE", title="R27 decode-mode axis: three-mode runner + per-token origin ledger", ids="R27", deps=[], name="ffx-decode-modes",
+         may="new tools/ffn_observatory/research/decode_modes.py (+ cli), new tests/test_ffn_research_decode_modes.py, docs/ffn_observatory/specs/R27_decode_modes.md (reuse tokenization_parity.py, train/stage3_runtime_injection.py by import; edit them only if a bug is found, and say so)",
+         body="""CURRENT CODE: token stream comparison (tokenization_parity.py) and runtime insertion (train/stage3_runtime_injection.py).
+CHANGE: an explicit three-mode experiment runner (no-injection, shipped injection, strip929 — confirm names in the
+  spec) that decodes the same rows under each mode, records a per-token origin ledger (model-generated vs
+  runtime-injected vs prompt-copied), and reports metrics separated by mode by default (never pooled silently);
+  runtime-injected digits never count as learned copying. Works on a tiny synthetic model in tests; real checkpoint only
+  on training-corpus rows if you choose to demo (heavy lock).
+ACCEPTANCE: origin ledger exact on a hand-built fixture where injection positions are known; pooled metrics refused
+  unless explicitly requested; missing mode -> unknown not 0; mode mismatch between rows -> error."""),
+    dict(key="PROBES", title="R18 linear probes: representation adapter, dataset hashes, learning curves", ids="R18", deps=[], name="ffx-probes",
+         may="tools/ffn_observatory/research/linear_probe.py, new tools/ffn_observatory/research/probe_features.py, new tests/test_ffn_research_probe_features.py, docs/ffn_observatory/specs/R18_linear_probes.md",
+         body="""CURRENT CODE: linear_probe.py has the probe algorithm and shuffled-label controls on synthetic features.
+CHANGE: an adapter that extracts requested development representations at a declared feature site (layer/stage,
+  position rule) via the existing observation/capture machinery, declares the label derivation, records dataset hashes
+  and site in the result, and outputs learning curves (train size vs accuracy with control-task gap). Input rows only
+  from allowed split roles (synthetic fixtures in tests; protected/frozen-probe split refused through split_access).
+ACCEPTANCE: on a synthetic model where a feature is linearly planted the probe recovers it and the control task does
+  not; site mismatch / missing capability -> explicit unsupported error; hashes change when data changes."""),
+    dict(key="LOSSPREV", title="R37 error-gated loss preview (read-only)", ids="R37", deps=[], name="ffx-loss-preview",
+         may="new tools/ffn_observatory/research/error_gated_loss_preview.py (+ cli), new tests/test_ffn_research_error_gated_loss.py, docs/ffn_observatory/specs/R37.md (import train/e040a_objectives.py and loss_mask_view.py; do not change trainer behaviour)",
+         body="""CHANGE: read-only per-target preview exposing base loss, wrong-argmax mask, extra coefficient, separate denominators
+  and the exact sum reconstruction of the trainer's error-gated objective (train/e040a_objectives.py), without any
+  optimizer step or model mutation.
+ACCEPTANCE: reconstruction equals the trainer objective bit-for-bit (float tolerance only where the trainer itself
+  reduces in float) on hand-built logits; zero wrong-argmax rows -> extra term 0 with denominator reported as 0 rows
+  (not NaN, not hidden); model parameters and RNG unchanged (checked)."""),
+    dict(key="KCYC", title="R44 kernel cycle estimate: revisioned estimator interface + unknown kernels", ids="R44", deps=[], name="ffx-kernel-cycles",
+         may="compiler/estimate_kernel_cycles.py (additive only), new tools/ffn_observatory/research/kernel_cycles.py (+cli), new tests/test_ffn_research_kernel_cycles.py, docs/ffn_observatory/specs/R44.md",
+         body="""CURRENT CODE: compiler/estimate_kernel_cycles.py fixed plain-C dense kernel and Stage3 scaling estimates.
+CHANGE: estimator revision id + output label ([ESTIMATE] / measured [CEmu-standin-rom] when the source is a measured
+  table), a general explicit selected-kernel/sparsity interface per layer, unsupported kernels represented as `unknown`
+  (null with reason) through the report/export surface rather than dropped or zero.
+ACCEPTANCE: estimates for a hand-computed toy layer match; unsupported kernel -> unknown with reason; totals refuse
+  to sum when any component is unknown unless asked for a lower bound (labelled); revision changes are visible."""),
+    dict(key="MIGR", title="R60 class migration view + R73 ambiguity flagger", ids="R60 R73", deps=[], name="ffx-migration-ambiguity",
+         may="new tools/ffn_observatory/research/class_migration.py, new tools/ffn_observatory/research/ambiguity_flagger.py, new tests/test_ffn_research_migration_ambiguity.py, docs/ffn_observatory/specs/R60_R73.md (reuse classify.py, copy_alignment.py, constrained_decoding.py by import)",
+         body="""CHANGE: R60 full conservation table (Sankey-equivalent) of class transitions between two runs with a fixed taxonomy
+  version, including correct/unknown/missing-run outcomes: rows missing from one run are represented, not rejected;
+  totals conserve. R73 per-row ambiguity report flagging repeated digits, multiple plausible operand mentions, declared
+  constants also in prompt, separating lexical from semantic ambiguity.
+ACCEPTANCE: conservation checked independently; missing rows counted in an explicit `missing` class; taxonomy version
+  mismatch -> error; hand-built ambiguity fixtures for each flag and a non-ambiguous control."""),
+    dict(key="BANDIT", title="R103 strategy arm bandit dashboard (service + report)", ids="R103", deps=[], name="ffx-bandit",
+         may="new tools/ffn_observatory/research/bandit_dashboard.py (+cli), new tests/test_ffn_research_bandit_dashboard.py, docs/ffn_observatory/specs/R103.md (reuse recipe_archive.py PUCT by import)",
+         body="""CHANGE: arm dashboard service/report: tries, wins, uncertainty interval, prior, PUCT score per arm, censored-run
+  handling (running/failed runs are not losses), historical scoring-version protection (arms scored under different
+  reward metric versions are not mixed). Deliver as JSON + text table CLI (viewer registration is a later task, D032).
+ACCEPTANCE: hand-computed toy arms; censored runs excluded from denominators and reported; version mix refused; zero
+  tries -> null win rate, not 0."""),
+    dict(key="ERRCURVE", title="R04 error curves + R06 operator confusion matrix", ids="R04 R06", deps=[], name="ffx-error-curves",
+         may="new tools/ffn_observatory/research/error_curves.py, new tools/ffn_observatory/research/operator_confusion.py, new tests/test_ffn_research_error_curves.py, docs/ffn_observatory/specs/R04_R06.md",
+         body="""CHANGE: R04 aggregation of errors by operand length, source/output digit index, repeated-digit pattern, category and
+  decode mode, with seeded row-bootstrap intervals, explicit denominators and null buckets. R06 operator occurrence
+  alignment and expression- and occurrence-level confusion matrices including missing, extra and unparseable
+  denominators. Inputs are saved eval_rows-style records (synthetic fixtures in tests; protected splits refused).
+ACCEPTANCE: hand-computed fixtures; empty bucket -> null with denominator 0; unparseable output counted in its own
+  column; mode pooling refused unless explicit."""),
+    dict(key="LEAKMIX", title="R09 split leak checker + R34 data mixture explorer", ids="R09 R34", deps=[], name="ffx-leak-mixture",
+         may="new tools/ffn_observatory/research/split_leak_checker.py, new tools/ffn_observatory/research/data_mixture.py, new tests/test_ffn_research_leak_mixture.py, docs/ffn_observatory/specs/R09_R34.md",
+         body="""CHANGE: R09 compares training, selection and protected-final splits for exact text, normalised-expression and
+  near-duplicate families, and validates checkpoint training manifests against declared splits. Use SYNTHETIC splits
+  for every protected case; the checker must accept a protected split only as an opaque hashed fixture through the
+  split registry/access guard and must never print protected row text. R34 corpus/split explorer by category,
+  operator, digit length, template, weighted vs unweighted mixture (training corpus may be used for a demo run).
+ACCEPTANCE: planted leaks of each kind detected, clean control passes, normalisation cases (whitespace, operand
+  order where commutative per spec); protected text never appears in output (asserted); empty split -> explicit zero
+  coverage result."""),
+    dict(key="ROUTER", title="R22 router on errors", ids="R22", deps=[], name="ffx-router-errors",
+         may="new tools/ffn_observatory/research/router_on_errors.py, new tests/test_ffn_research_router_errors.py, docs/ffn_observatory/specs/R22.md",
+         body="""CHANGE: join router choice, margin and entropy (from observations) to R03 target positions (research/positions.py)
+  and report stratified right/wrong analyses. If the Stage 3 architecture has no router at a requested site, return an
+  explicit unsupported-capability result (do not invent a router).
+ACCEPTANCE: hand-built fixture with known routing and errors; identity join on (run, sample, position, stage) not row
+  number; unrouted/padding rows excluded with reasons, not zero."""),
+
+    # ---------------- wave 1 dependents ----------------
+    dict(key="POINTER", title="R64 pointer-hit curves", ids="R64", deps=["STATS"], name="ffx-pointer-curves",
+         may="tools/ffn_observatory/research/attention_view.py (validation fix), new tools/ffn_observatory/research/pointer_hit_curves.py, new tests/test_ffn_research_pointer_curves.py, docs/ffn_observatory/specs/R64.md",
+         body="""CHANGE: aggregate pointer-hit curves by digit index x number length with opportunity accounting and intervals
+  (use research/statistics.py from R116); validate caller-supplied head arrays (shape, causal mask, head identity)
+  instead of trusting them.
+ACCEPTANCE: hand-computed curves; zero-opportunity cells null; malformed head arrays refused."""),
+    dict(key="DMATRIX", title="R97 decode-mode consistency matrix", ids="R97", deps=["DECODE"], name="ffx-decode-matrix",
+         may="new tools/ffn_observatory/research/decode_mode_matrix.py, new tests/test_ffn_research_decode_matrix.py, docs/ffn_observatory/specs/R97.md",
+         body="""CHANGE: join per-row outcomes across no-injection, shipped injection and strip929 (R27 decode_modes.py, R118) with
+  unknown for missing modes and origins kept separate; consistency matrix with counts.
+ACCEPTANCE: hand-built fixtures; missing mode -> unknown; origins never merged."""),
+    dict(key="CSTEP", title="R62 constrained step cost estimate", ids="R62", deps=["KCYC"], name="ffx-cstep-cost",
+         may="new tools/ffn_observatory/research/constrained_step_cost.py, new tests/test_ffn_research_cstep_cost.py, docs/ffn_observatory/specs/R62.md",
+         body="""CHANGE: constrained-step work counter (actual unique head rows, grammar operations, fallback work) and a cost
+  estimator vs modelled baseline using R44's revisioned estimator; labels [ESTIMATE].
+ACCEPTANCE: counts exact on a hand-built constraint trace (R57 allowed_set_stepper fixtures); unknown kernels propagate
+  as unknown."""),
+
+    # ---------------- wave 2: mechanistic interpretability ----------------
+    dict(key="MICORE", title="R10 direct logit attribution + shared component capture layer", ids="R10", deps=[], name="ffx-mi-core",
+         may="new tools/ffn_observatory/research/component_capture.py (shared hook/capture layer; you own it), new tools/ffn_observatory/research/logit_attribution.py, new tests/test_ffn_research_component_capture.py, new tests/test_ffn_research_logit_attribution.py, docs/ffn_observatory/specs/R10_component_capture.md",
+         body="""This task OWNS the shared mechanistic-interpretability capture layer used later by R11, R12, R13, R15-R17, R19-R21,
+  R23. Design it as a small registry: component sites (embedding, each block's residual contributions: attention per
+  head before output projection where real, FFN, minGRU/recurrent, copy operator, final norm), capture contexts that
+  restore model state and RNG, capability declarations (unsupported -> actionable error, no fake heads), trace byte
+  budgets. Reuse existing adapter/session/interventions code; do not create a second tracing framework (spec 15).
+CHANGE (R10): additive residual-component direct logit attribution with fixed-normaliser logit reconstruction and
+  explicit remainder accounting for bias, quantisation, copy-boost and normalisation nonlinearity.
+ACCEPTANCE: toy model where the exact decomposition is known analytically: components + remainder reconstruct the
+  logits exactly (float tolerance stated); a real Stage3-shaped tiny model reconstructs within tolerance; model outputs
+  and RNG unchanged by capture; unsupported site -> error. Document the capture API in the spec doc for later tasks."""),
+    dict(key="LENS", title="R11 logit lens", ids="R11", deps=["MICORE"], name="ffx-logit-lens",
+         may="new tools/ffn_observatory/research/logit_lens.py, new tests/test_ffn_research_logit_lens.py, docs/ffn_observatory/specs/R11.md",
+         body="""CHANGE: layer-snapshot logit lens through the final norm + unembedding, with last-snapshot comparison against the
+  pre-copy final logits (copy operator effect separated). Use component_capture.py.
+ACCEPTANCE: last snapshot equals pre-copy final logits exactly; toy model hand-check; unsupported site -> error."""),
+    dict(key="PATCH", title="R12 activation patching + R13 head-level patching", ids="R12 R13", deps=["MICORE"], name="ffx-patching",
+         may="new tools/ffn_observatory/research/activation_patching.py, new tests/test_ffn_research_patching.py, docs/ffn_observatory/specs/R12_R13.md",
+         body="""CHANGE: R12 donor/recipient activation intervention with downstream recomputation (including recurrent-step
+  recomputation for minGRU), identity control (patching a run with itself changes nothing), cleanup recovery after
+  exceptions (model restored or quarantined). R13 real-head contribution capture and patching before the shared output
+  projection (only where heads really exist). Use component_capture.py and existing interventions.py.
+ACCEPTANCE: identity patch is bit-exact; toy model with analytic effect; exception mid-intervention leaves model
+  restored (checked by parameter hash and output equality); nested incompatible interventions refused."""),
+    dict(key="KNOCK", title="R15 attention knockout", ids="R15", deps=["MICORE"], name="ffx-attn-knockout",
+         may="new tools/ffn_observatory/research/attention_knockout.py, new tests/test_ffn_research_attention_knockout.py, docs/ffn_observatory/specs/R15.md",
+         body="""CHANGE: source-score masking intervention with softmax recomputation, survivor renormalisation and a declared
+  all-masked policy; restore after use.
+ACCEPTANCE: hand-computed softmax after masking; all-masked policy explicit; identity (mask nothing) bit-exact."""),
+    dict(key="RECUR", title="R16 copy operator inspector + R17 minGRU state inspector", ids="R16 R17", deps=["MICORE"], name="ffx-copy-mingru",
+         may="new tools/ffn_observatory/research/copy_inspector.py, new tools/ffn_observatory/research/mingru_inspector.py, new tests/test_ffn_research_copy_mingru.py, docs/ffn_observatory/specs/R16_R17.md",
+         body="""CHANGE: R16 copy_gate / context_presence / per-token boost inspector with observed-logit-delta reconstruction.
+  R17 minGRU gate/candidate/state capture, quantisation drift, recurrence ordering, selected-span inspector.
+ACCEPTANCE: reconstruction of the copy logit delta exact on toy; minGRU recurrence reproduced step by step against an
+  independent loop implementation; ordering errors detected."""),
+    dict(key="DIRS", title="R19 direction finder + R20 steering sweep", ids="R19 R20", deps=["MICORE"], name="ffx-directions",
+         may="new tools/ffn_observatory/research/directions.py, new tools/ffn_observatory/research/steering_sweep.py, new tests/test_ffn_research_directions.py, docs/ffn_observatory/specs/R19_R20.md",
+         body="""CHANGE: R19 difference-of-means directions with split-half stability, concentration statistics and a logit-check
+  command. R20 hypothesis-gated steering sweep (uses existing hypothesis stamping, research/hypotheses.py) over explicit
+  residual sites, positions and scales with an alpha-zero control.
+ACCEPTANCE: planted direction recovered; alpha=0 bit-exact; launch refused without committed hypothesis (temp git repo
+  fixture, as existing hypothesis tests do)."""),
+    dict(key="SAL", title="R21 input saliency + R23 teacher vs student divergence", ids="R21 R23", deps=["MICORE"], name="ffx-saliency-kl",
+         may="new tools/ffn_observatory/research/saliency.py, new tools/ffn_observatory/research/teacher_student.py, new tests/test_ffn_research_saliency_kl.py, docs/ffn_observatory/specs/R21_R23.md",
+         body="""CHANGE: R21 gradient x embedding input saliency in a separate gradient-analysis context, with a toy analytical
+  gradient check (mandatory) and an unsupported response for the integer adapter. R23 KL(P_teacher || P_student) per
+  position and centred linear CKA with compatibility/degeneracy checks.
+ACCEPTANCE: analytic gradient match on toy; CKA of a representation with itself = 1, with an orthogonal transform = 1,
+  degenerate (constant) -> undefined not 0; KL hand-computed; integer adapter -> unsupported."""),
+
+    # ---------------- wave 2: calibration and edits ----------------
+    dict(key="CALIB", title="R24 margin calibration + R31 retry rule simulator", ids="R24 R31", deps=["STATS"], name="ffx-calibration",
+         may="new tools/ffn_observatory/research/calibration.py, new tools/ffn_observatory/research/retry_simulator.py, new tests/test_ffn_research_calibration.py, docs/ffn_observatory/specs/R24_R31.md",
+         body="""CHANGE: R24 held-out development margin calibration: reliability bins, AUROC/PR, coverage-error curves, grouped
+  threshold fitting (fit and evaluate on disjoint groups). R31 margin-triggered retry simulator with never/always
+  controls. Development rows only from allowed roles; protected refused (synthetic fixtures).
+ACCEPTANCE: AUROC against brute-force pair counting; single-class labels -> undefined; threshold fit never sees the
+  evaluation group (asserted); never-retry equals baseline exactly."""),
+    dict(key="KNOBS", title="R28 inference knob sweep", ids="R28", deps=[], name="ffx-knob-sweep",
+         may="new tools/ffn_observatory/research/knob_sweep.py, new tests/test_ffn_research_knob_sweep.py, docs/ffn_observatory/specs/R28.md",
+         body="""CHANGE: predeclared inference knob grid runner with baseline, seeds, timing capture ([host]), a declared ranking
+  rule, and a protected-data exclusion gate (refuses final-eval/protected inputs before opening files).
+ACCEPTANCE: grid frozen before running (changing after freeze refused); baseline included; protected input refused
+  before any file open (monkeypatched open assert); ties resolved by declared rule."""),
+    dict(key="EDITS", title="R29 weight-edit preview + R30 edit sweep runner", ids="R29 R30", deps=[], name="ffx-weight-edits",
+         may="new tools/ffn_observatory/research/weight_edit_preview.py, new tools/ffn_observatory/research/edit_sweep.py, new tests/test_ffn_research_weight_edits.py, docs/ffn_observatory/specs/R29_R30.md",
+         body="""CHANGE: R29 INT8 delta preview with frozen shifts, rounding boundaries, clipping, decoded norm, cosine, and a
+  checkpoint immutability gate (source checkpoint bytes hash unchanged). R30 isolated edit sweep runner: candidate
+  hashes, paired selection gate application (existing paired gate), no-repeated-final-eval control.
+ACCEPTANCE: rounding/clipping boundary hand cases; checkpoint hash unchanged; final-eval re-use refused (synthetic
+  ledger fixture); identical candidate -> same hash."""),
+    dict(key="REUSE", title="R56 selection reuse counter", ids="R56", deps=["KNOBS", "EDITS"], name="ffx-selection-reuse",
+         may="new tools/ffn_observatory/research/selection_reuse.py, new tests/test_ffn_research_selection_reuse.py, docs/ffn_observatory/specs/R56.md",
+         body="""CHANGE: selection decision / reuse event counter that distinguishes redisplays from new decisions, joined with R28,
+  R30, R46, R47 records.
+ACCEPTANCE: redisplay does not increment; new decision does; persisted across restart; synthetic fixtures."""),
+
+    # ---------------- wave 3: governance ----------------
+    dict(key="FIND", title="R49 findings ledger + R106 dream-pass runner", ids="R49 R106", deps=[], name="ffx-findings",
+         may="new tools/ffn_observatory/research/findings.py, new tools/ffn_observatory/research/dream_pass.py, new tests/test_ffn_research_findings.py, docs/ffn_observatory/specs/R49_R106.md",
+         body="""CHANGE: R49 versioned findings ledger: immutable revisions, evidence references (validated to exist), claim status,
+  evidence-label validation ([host]/[host-int]/[CEmu-standin-rom]/[ESTIMATE]/[device] — [device] rejected unless a
+  device evidence record exists, which it never does here), summary-fragment proposals. R106 fixed-question dream pass
+  over STATE/FACTS-style files producing an evidence reconciliation and a PROPOSED cleanup report (never edits the
+  inputs). Tests use temp copies/fixtures; do not read or write the real agent_state.
+ACCEPTANCE: revision immutability; dangling evidence reference flagged; mislabelled numbers flagged; dream pass is
+  read-only (input hashes unchanged)."""),
+    dict(key="TAXO", title="R55 bucket taxonomy editor", ids="R55", deps=["LEAKMIX"], name="ffx-taxonomy",
+         may="new tools/ffn_observatory/research/taxonomy.py, new tests/test_ffn_research_taxonomy.py, docs/ffn_observatory/specs/R55.md",
+         body="""CHANGE: taxonomy version editor (draft -> frozen), preview/assignment diagnostics (unassigned, multiply-assigned),
+  protected-aggregate policy integration (R52 split_access: protected aggregates only per frozen policy).
+ACCEPTANCE: frozen versions immutable; overlap/unassigned diagnostics hand-checked; protected detail refused."""),
+    dict(key="CONST", title="R59 constant set miner", ids="R59", deps=[], name="ffx-constant-miner",
+         may="new tools/ffn_observatory/research/constant_miner.py, new tests/test_ffn_research_constant_miner.py, docs/ffn_observatory/specs/R59.md",
+         body="""CHANGE: training-snapshot literal miner with support counts/threshold, diff against the fixed E039 constant list
+  (constrained_decoding), frozen C-hash workflow (hash of the emitted C constant table).
+ACCEPTANCE: hand-built corpus fixture; threshold boundary; hash stable and changes with content."""),
+    dict(key="LINT", title="R99 provenance tag linter + R100 kill-criterion auto-checker", ids="R99 R100", deps=[], name="ffx-lint-kill",
+         may="new tools/ffn_observatory/research/provenance_linter.py, new tools/ffn_observatory/research/kill_criteria.py, new tests/test_ffn_research_lint_kill.py, docs/ffn_observatory/specs/R99_R100.md",
+         body="""CHANGE: R99 linter for prediction / numeric kill-criterion / provenance tags, required references, dangling
+  evidence. R100 SAFE typed kill-criterion evaluator: structured predicate versions (a small typed AST: metric ref,
+  comparison op, threshold with unit), NO eval/exec/compile, results pass/fail/unknown, kill/accept/stop distinctions,
+  boundary behaviour, unit mismatch error, missing/nonfinite metric -> unknown.
+ACCEPTANCE: injection attempts (strings containing python code, __import__) are rejected as malformed (and a test
+  asserts builtins eval/exec are never called, e.g. monkeypatched to raise); exact-threshold boundaries; NaN -> unknown."""),
+    dict(key="REPRO", title="R121 run config diff + R123 reproduce-this-number", ids="R121 R123", deps=["FIND"], name="ffx-repro",
+         may="new tools/ffn_observatory/research/config_diff.py, new tools/ffn_observatory/research/reproduce.py, new tests/test_ffn_research_repro.py, docs/ffn_observatory/specs/R121_R123.md",
+         body="""CHANGE: R121 resolved-run config diff: semantic settings, content hashes, environment, unknown fields kept as
+  unknown. R123 metric reproduction recipe: hashes, artifacts, command/environment, query, expected result, access
+  rules (protected metrics produce a recipe that requires authorisation; never embeds protected data).
+ACCEPTANCE: diff of identical configs empty; unknown field reported; recipe reproduces a synthetic metric end to end
+  in a test; protected recipe contains no row data."""),
+    dict(key="BOOK", title="R122 bookmark pipeline", ids="R122", deps=["PAIRS", "LEAKMIX"], name="ffx-bookmarks",
+         may="new tools/ffn_observatory/research/bookmarks.py, new tests/test_ffn_research_bookmarks.py, docs/ffn_observatory/specs/R122.md",
+         body="""CHANGE: development-row bookmark -> minimal-pair (R05) -> exploratory-pool pipeline with lineage and frozen-probe
+  refusal (R51/R52 guard, R118). Synthetic fixtures only for protected/probe cases. Exploratory pools never become
+  independent held-out evidence (flagged).
+ACCEPTANCE: probe/protected rows refused; lineage chain complete; pool flagged exploratory."""),
+    dict(key="NOTEBOOK", title="R124 notebook export", ids="R124", deps=["REPRO"], name="ffx-notebook",
+         may="new tools/ffn_observatory/research/notebook_export.py, new tests/test_ffn_research_notebook.py, docs/ffn_observatory/specs/R124.md",
+         body="""CHANGE: selected-data notebook (.ipynb JSON written directly or via nbformat if installed) with provenance cell,
+  deterministic cells, NO auto-execution (no outputs, execution_count null, no kernel launch), access policy (protected
+  data refused; export cannot expand permissions).
+ACCEPTANCE: notebook validates as JSON with nbformat schema if available; byte-identical on re-export; protected
+  selection refused; no outputs present."""),
+
+    # ---------------- wave 3: gradient, dust ----------------
+    dict(key="GRADALIGN", title="R81 gradient-alignment scorer (MASS-lite)", ids="R81", deps=["SAL", "LOSSPREV"], name="ffx-grad-align",
+         may="new tools/ffn_observatory/research/gradient_alignment.py, new tests/test_ffn_research_gradient_alignment.py, docs/ffn_observatory/specs/R81.md",
+         body="""CHANGE: fixed failing-token development gradient vs candidate-subset gradient alignment with declared subsets and
+  loss normalisation, bounded accumulation, QAT semantics, zero-norm handling, no model state change.
+ACCEPTANCE: toy analytic gradients; zero-norm -> undefined; parameters/optimizer/RNG unchanged."""),
+    dict(key="GRADCONF", title="R82 bucket gradient conflict matrix", ids="R82", deps=["TAXO", "GRADALIGN"], name="ffx-grad-conflict",
+         may="new tools/ffn_observatory/research/gradient_conflict.py, new tests/test_ffn_research_gradient_conflict.py, docs/ffn_observatory/specs/R82.md",
+         body="""CHANGE: pairwise bucket gradient cosines, norms, counts, uncertainty, null for empty buckets, chunked vs exact
+  reference agreement.
+ACCEPTANCE: chunked equals exact on toy; empty bucket null; symmetric matrix with unit diagonal for non-zero norms."""),
+    dict(key="SOFTDECAY", title="R85 soft-decay schedule viewer", ids="R85", deps=[], name="ffx-soft-decay",
+         may="new tools/ffn_observatory/research/soft_decay_view.py, new tests/test_ffn_research_soft_decay.py, docs/ffn_observatory/specs/R85.md",
+         body="""CHANGE: configured vs realised bucket weights over time, floor, normalisation, and reasons for changes (R75, R84
+  records, bucket_weights.py).
+ACCEPTANCE: hand-computed schedule; floor clamps reported with reason; missing realised value -> null."""),
+
+    # ---------------- wave 4: integer ----------------
+    dict(key="INTGAP", title="R42 QAT vs integer accuracy gap + R43 accumulator overflow check", ids="R42 R43", deps=[], name="ffx-int-gap",
+         may="new tools/ffn_observatory/research/integer_gap.py, new tools/ffn_observatory/research/accumulator_bounds.py, new tests/test_ffn_research_integer_gap.py, docs/ffn_observatory/specs/R42_R43.md (import reference/stage3_integer_student_reference.py, reference/stage3_integer_ops.py, golden/stage3/*; edit reference/ only if a bug is proven, and say so)",
+         body="""CHANGE: R42 end-to-end integer inference runner using the Stage 3 integer student reference (reference/), paired
+  QAT-float vs integer outcomes per row with [host-int] labels, golden-case tests against golden/stage3/. Use
+  training-corpus rows or synthetic rows, never protected eval. R43 wide-arithmetic operation-bound / intermediate
+  accumulator analysis with source location (op name + layer) and adversarial fixtures that hit the first unsafe stage.
+ACCEPTANCE: integer runner reproduces existing golden vectors bit-exactly; overflow analysis flags an adversarial
+  fixture at the exact first unsafe stage and passes a safe control; paired outcome table with unknown for rows the
+  integer path cannot run."""),
+    dict(key="SIZE", title="R45 size budget view", ids="R45", deps=[], name="ffx-size-budget",
+         may="new tools/ffn_observatory/research/size_budget.py, new tests/test_ffn_research_size_budget.py, docs/ffn_observatory/specs/R45.md (reuse tools/archive_sector_model.py by import)",
+         body="""CHANGE: size-budget accounting for actual serialised artifacts (AppVars / weight blobs on disk), per-layer storage,
+  RAM lifetimes, target profile, unknown packaging overhead as unknown, fit status.
+ACCEPTANCE: sizes equal os.stat of fixture artifacts; unknown overhead keeps fit status `unknown` when it could flip the
+  verdict; per-layer sums conserve."""),
+    dict(key="CGOLD", title="R61 constraint golden-vector exporter", ids="R61", deps=[], name="ffx-constraint-golden",
+         may="new tools/ffn_observatory/research/constraint_golden.py, new tests/test_ffn_research_constraint_golden.py, docs/ffn_observatory/specs/R61.md, new golden/stage3_constraint/** (small, generated, committed)",
+         body="""CHANGE: export constraint golden vectors (allowed-token sets per step from R57 allowed_set_stepper / R25) with schema
+  and fingerprint metadata; an independent host-int reproduction test, and a C-runtime reproduction test if the
+  existing reference/stage3_calc_constraint.py C counterpart in calc/ can be run on host (cc) — otherwise the C part
+  goes into R113.
+ACCEPTANCE: exported vectors reproduced by an independent implementation; fingerprint changes on content change."""),
+    dict(key="CEMU", title="R111 CEmu full-model token timing harness [CEmu-standin-rom]", ids="R111", deps=["CGOLD"], name="ffx-cemu-timing",
+         may="new tools/ffn_observatory/research/emulator.py (+cli), new tests/test_ffn_research_emulator.py (emulator-marked tests for real CEmu runs + fast unit tests on recorded fixtures), docs/ffn_observatory/specs/R111.md",
+         body="""CEmu exists: third_party/CEmu/tests/autotester/cemu-headless, driven by tools/run_calculator_program_in_cemu.py;
+  stand-in ROM: eclipse_private/calculator.rom (OS 5.3, NOT a Python edition; never copy it into git). Stage 3 calculator
+  programs: calc/infer_stage3_chat etc. Results are [CEmu-standin-rom], never [device].
+CHANGE: an Observatory harness that runs the Stage 3 full model in CEmu, records per-token and (where the program
+  exposes boundaries) per-layer cycle counts, reconciles cycle boundaries (sum of parts vs total, unattributed overhead
+  explicit), and writes a timing artifact with build fingerprint and label. Fast tests parse recorded fixture output;
+  real CEmu runs are `emulator`-marked.
+ACCEPTANCE: one real CEmu run reported with exact command and exit code; unattributed overhead reported, never
+  hidden; missing boundaries -> unknown."""),
+    dict(key="KVM", title="R112 kernel vs in-model timing comparison", ids="R112", deps=["KCYC", "CEMU"], name="ffx-kernel-vs-model",
+         may="new tools/ffn_observatory/research/kernel_vs_model.py, new tests/test_ffn_research_kernel_vs_model.py, docs/ffn_observatory/specs/R112.md",
+         body="""CHANGE: join isolated kernel timings/estimates (R44) with full-model CEmu timings (R111) with measured/estimated
+  labels kept separate and integration-overhead comparison.
+ACCEPTANCE: label mixing refused; hand-computed join; missing side -> unknown."""),
+    dict(key="REPLAY", title="R113 host-int vs CEmu replay parity with mismatch localisation", ids="R113", deps=["INTGAP", "CGOLD", "CEMU"], name="ffx-replay-parity",
+         may="new tools/ffn_observatory/research/replay_parity.py, new tests/test_ffn_research_replay_parity.py, docs/ffn_observatory/specs/R113.md",
+         body="""CHANGE: replay command comparing host-int (R42) outputs with CEmu (R111) outputs per token/stage with mismatch
+  localisation (first differing token/stage/op, via fnv hashes where the program exposes them) and provenance. The
+  spec calls it "on-device replay"; here it is CEmu stand-in ROM only; label accordingly and state the device gap.
+ACCEPTANCE: synthetic traces with a planted mismatch localised exactly; one real CEmu parity run reported."""),
+    dict(key="LATENCY", title="R114 reply latency model", ids="R114", deps=["CSTEP", "CEMU"], name="ffx-latency-model",
+         may="new tools/ffn_observatory/research/latency_model.py, new tests/test_ffn_research_latency_model.py, docs/ffn_observatory/specs/R114.md",
+         body="""CHANGE: per-step target-cycle latency model summing setup, evaluator, transfer, termination, slot-token,
+  constrained and fallback costs; measured components from R111 labelled [CEmu-standin-rom], others [ESTIMATE].
+ACCEPTANCE: component sum reconciles; unknown component -> total unknown unless lower bound requested."""),
+    dict(key="FLASHDIFF", title="R115 flash/archive size diff", ids="R115", deps=["SIZE", "CGOLD", "CEMU"], name="ffx-flash-diff",
+         may="tools/archive_sector_model.py (additive), new tools/ffn_observatory/research/flash_size_diff.py, new tests/test_ffn_research_flash_diff.py, docs/ffn_observatory/specs/R115.md",
+         body="""CHANGE: candidate size diff accounting for all artifacts, alignment, RAM separately, exclusions and unknown
+  packaging overhead (builds on sector fit modelling and R45).
+ACCEPTANCE: hand-computed diff; alignment rounding cases; unknown overhead propagates."""),
+    dict(key="DUST", title="R94 Dust cost estimator + R95 Dust reward trace", ids="R94 R95", deps=["INTGAP"], name="ffx-dust",
+         may="new tools/ffn_observatory/research/dust.py, new tests/test_ffn_research_dust.py, docs/ffn_observatory/specs/R94_R95.md",
+         body="""CHANGE: R94 Dust cost estimator: timing/extrapolation for a declared Dust update path ([host] measured small runs +
+  [ESTIMATE] extrapolation with stated model). R95 reward trace: perturbation/population identity, per-token rewards,
+  baseline, variance, weights, effective sample size. Read the spec entries for what "Dust" is in this project.
+ACCEPTANCE: ESS hand-computed; extrapolation labelled; zero-variance baseline handled."""),
+]
+
+# ---------------- repair tasks from the ledger truth pass (D034/D035) ----------------
+REPAIR_HEAD = """CONTEXT: the ledger truth pass (2026-11-13) downgraded these IDs from verified; their FEATURES.json `limitations`
+  entries prefixed "TPn truth pass 2026-11-13" list the exact gaps. Close every listed gap against the spec gate, add
+  behavioural tests (independent expected values), and fix any bug test-first (write the failing test, then fix).
+"""
+TASKS += [
+    dict(key="INTPAR", title="R41 stage-level integer parity + R42 parity-gate blocking", ids="R41 R42", deps=[], name="ffx-int-parity",
+         may="tools/ffn_observatory/research/integer_parity.py, tools/ffn_observatory/research/integer_parity_cli.py, tests for them (existing test files that cover O41/O42 may be extended, or new tests/test_ffn_research_integer_parity.py), docs/ffn_observatory/specs/R41_integer_parity.md",
+         body=REPAIR_HEAD + """CHANGE: R41 stage-level capture comparison (float/QAT vs host-int reference per stage), earliest-divergence
+  localisation (first stage/op/token), explicit unavailable-stage state; never derive a global `parity` claim from final
+  outputs alone. R42 part: accuracy_gap must refuse (blocked/unavailable status) unless the integer outcomes come from a
+  real end-to-end integer runner record (provenance field), and report paired per-row outcomes with signed counts and
+  uncertainty. The end-to-end runner itself is built by task INTGAP after this merges: keep a clean interface for it.
+ACCEPTANCE: planted divergence at a known stage localised exactly; unavailable stage -> unavailable not equal; records
+  without integer-runner provenance refused."""),
+    dict(key="F05ADAPT", title="F05 integer observation adapter (stage descriptors) for the Stage 3 integer reference", ids="F05", deps=[], name="ffx-int-adapter",
+         may="new tools/ffn_observatory/adapters/stage3_integer.py, tools/ffn_observatory/adapters/__init__.py (registration only), new tests/test_ffn_observatory_integer_adapter.py, docs/ffn_observatory/specs/F05_integer_adapter.md",
+         body=REPAIR_HEAD + """CHANGE: an Observatory adapter that observes the Stage 3 integer student reference
+  (reference/stage3_integer_student_reference.py, reference/stage3_integer_ops.py) through the same observation
+  contract as the float adapter (adapters/stage3_sequence.py): stage_descriptors with integer representation semantics
+  (dtype, scale/shift, signedness, saturation), capability declarations (unsupported stages explicit), [host-int]
+  labels. Do not infer integer support from primitive operators (spec). Stage 3 ReLU and quantisation-order differences
+  vs the float model are recorded as semantic mismatches (R41 note in BLOCKERS B003).
+ACCEPTANCE: counts on a hand-computed tiny integer fixture; observation does not change integer outputs (bit-exact vs
+  golden/stage3 vectors); unsupported stage -> explicit error; a run collected with this adapter persists and verifies
+  through the normal storage path."""),
+    dict(key="FIXGOV", title="Repair R101 R104 R105 R86 (governance/monitor correctness)", ids="R101 R104 R105 R86", deps=[], name="ffx-fix-governance",
+         may="tools/ffn_observatory/research/prediction_scoreboard.py, a2_budget.py, a2_monitors.py, a2_verification.py, stop_advisor.py, their existing tests (tests/test_s3_a2_harness.py, tests/test_s3_observatory_dreaming_tools.py) or new tests/test_ffn_research_governance_repairs.py",
+         body=REPAIR_HEAD + """CHANGE: R101 verify committed predictions against git (commit exists, file bytes at that commit hash match) and
+  link an artifact per observed value. R104 NaN/missing inputs -> `unknown` (never tripped=False/healthy); trip output
+  carries baseline, window, evidence fields. R105 unmeasured compute -> unknown not 0.0; enforce wall-clock cap at
+  start_experiment; make experiments_exceeded reachable/meaningful; CPU/GPU split; nested-job de-duplication. R86
+  test that advice cannot override a hard stop (behavioural, not a constant).
+ACCEPTANCE: each gap has a test that fails on the current code."""),
+    dict(key="FIXTRAIN", title="Repair R32 loss-mask bug + R33 tokenization parity", ids="R32 R33", deps=[], name="ffx-fix-lossmask",
+         may="tools/ffn_observatory/research/loss_mask_view.py, tools/ffn_observatory/research/tokenization_parity.py, tests/test_s3_observatory_training_diagnostics.py (extend) or new tests/test_ffn_research_lossmask_tokparity.py",
+         body=REPAIR_HEAD + """CHANGE: R32 BUG: check_loss_mask([7,5,929,6,2],[0,0,0,0,0],[(1,4)]) returns [] though 929 is inside the injected
+  span (leader reproduced). Fix: every 929 inside any injected span is flagged; add trainer weighted-normalisation
+  reconstruction test, EOS and packed-sample tests. R33: test with the real tokenizer model
+  /Users/ishaandixit/TIG1/datasets/stage3_tok_v1/tok_v1.model (skip with explicit reason if absent), add a version field,
+  tokenizer-mismatch blocking (hash mismatch -> refused), and 929 flagging in the O33 diff.
+ACCEPTANCE: the leader's reproduction becomes a passing regression test."""),
+    dict(key="FIXDIAG", title="Repair R35 R70 R71 R78 (training/rollout diagnostics)", ids="R35 R70 R71 R78", deps=[], name="ffx-fix-diagnostics",
+         may="tools/ffn_observatory/research/token_curves.py, slot_tokens.py, keyed_memory.py / the slot-piece-memory module named in FEATURES R71, rollout_diversity.py, rollout_view.py, their existing tests or new tests/test_ffn_research_diag_repairs.py",
+         body=REPAIR_HEAD + """CHANGE: R35 reordered-batch identity, refusal of rows outside the frozen probe (synthetic registry), retain gold
+  margin and loss, separate free-generation. R70 unsupported (>2 literals), negative/ambiguous rewrites detected (not a
+  caller flag), real tokenizer lengths. R71 fewer-than-four candidates, control/reserved exclusion, no in-place edit,
+  replacement preview with a new fingerprint. R78 invalid outputs in coverage, metadata reporting, accuracy-presentation
+  guard."""),
+    dict(key="FIXDIAG2", title="Repair R79 R80 R88", ids="R79 R80 R88", deps=["CRASH"], name="ffx-fix-diagnostics2",
+         may="tools/ffn_observatory/research/optimizer_compare.py, clamp_tracker.py, evaluator_fuzzer.py and the hygiene module named in FEATURES R88, their tests or new tests/test_ffn_research_diag_repairs2.py",
+         body=REPAIR_HEAD + """CHANGE: R79 negatives (unmatched budget/data, unreplicated, Muon without adapter) and comparison of loss curves,
+  update norms, hyperparameters, code revision. R80 symmetric vs asymmetric endpoint policy, per-layer shifts, code
+  histograms, update-induced clipping, saturation trends, rounded pre-clamp codes. R88 resolve the xfail reference-
+  evaluator divergence (fix or document as a declared, tested normalisation), assert the depth bound."""),
+    dict(key="FIXCOPY", title="Repair R14 R65 + R63 per-digit mapping body gap", ids="R14 R65 R63", deps=[], name="ffx-fix-copy",
+         may="tools/ffn_observatory/research/copy_alignment.py, single_digit_probes.py, copy_head_scorer.py, their tests (tests/test_s3_observatory_copy_tools.py extend) or new tests/test_ffn_research_copy_repairs.py",
+         body=REPAIR_HEAD + """CHANGE: R14 every attention-mass output carries a label/flag that low attention is not evidence of low causal
+  importance, tested. R65 real attention comparison on single-digit probe pairs: aligned-span match check, unmatched
+  cells null not zero. R63 per-digit (not per-run) mapping with token spans where available."""),
+    dict(key="FIXMISC", title="Repair I05 compare, F01 fingerprint negative, R96 whitelist, R125 reconciliation", ids="I05 F01 R96 R125", deps=[], name="ffx-fix-misc",
+         may="tools/ffn_observatory/compare.py, tools/ffn_observatory/identity.py (test-driven fixes only), tools/f96_injection_parity.py, the R125 module named in FEATURES, tests/test_ffn_observatory_compare.py, tests/test_f96_injection_parity.py (extend), new tests/test_ffn_misc_repairs.py",
+         body=REPAIR_HEAD + """CHANGE: I05 identical-checkpoint zero-integer-delta test; corpus-only mismatch fixture (not confounded with bank).
+  F01 changed bank width changes topology fingerprint (negative test). R96 versioned whitelist of intentional
+  differences, corpus-level CLI test. R125 saved counts reconcile with the selected run (real reconciliation, not
+  pagination totals); fix its acceptance text in your report."""),
+    dict(key="BODY", title="Spec-body gaps R02 overrides, R57 S/C fields, R39 quantized endpoints", ids="R02 R57 R39", deps=[], name="ffx-body-gaps",
+         may="tools/ffn_observatory/research/classify.py, allowed_set_stepper.py, soup.py, their tests or new tests/test_ffn_research_body_gaps.py",
+         body=REPAIR_HEAD.replace("downgraded these IDs from verified", "found spec-body gaps in these verified IDs") + """CHANGE: R02 audited manual overrides kept apart from machine labels (override record with author/reason/time,
+  machine label preserved). R57 separate S and C fields and real parser_state (not hardcoded). R39 quantised-
+  representation endpoint check, requantisation effects measurement, shared-lineage validation, non-constant grid test."""),
+    dict(key="STATS2", title="Spec-body gaps R40 R53 (needs statistics module)", ids="R40 R53", deps=["STATS"], name="ffx-stats-gaps",
+         may="tools/ffn_observatory/research/noise_floor.py, the R53 module named in FEATURES, tests or new tests/test_ffn_research_stats_gaps.py",
+         body=REPAIR_HEAD.replace("downgraded these IDs from verified", "found spec-body gaps in these verified IDs") + """CHANGE: R40 stochastic noise recovery test, interval-method label, dev/selection-only guard. R53 paired interval
+  (use research/statistics.py), output role restriction test."""),
+    # these touch server/viewer/CLI -> after F11B / F12
+    dict(key="VIEWA", title="F09 browser gate + I03 pipeline route + I01 playback endpoints/viewer + I02 prompt-comparison route", ids="F09 I03 I01 I02", deps=["F11B", "F12"], name="ffx-view-routes",
+         may="tools/ffn_observatory/server/**, tools/ffn_observatory/viewer/**, tools/ffn_observatory/playback.py, pipeline.py, prompt_alignment.py, tests/test_ffn_observatory_browser*.py, tests/test_ffn_observatory_server.py, tests/test_ffn_observatory_viewer.py, tests/test_ffn_observatory_playback.py, tests/test_ffn_observatory_pipeline.py, tests/test_ffn_observatory_prompt_alignment.py",
+         body=REPAIR_HEAD + """CHANGE: F09 browser checks per gate (hover count equals SQLite, zero vs unobserved display, camera controls,
+  export agreement) using the F11 Playwright harness. I03 GET /api/v1/runs/{id}/pipeline route + signed negative
+  gated-product fixture. I01 playback capture mode, GET samples/frames endpoints, viewer scrubbing/keyboard/timeline
+  with bounded cache. I02 compatibility gate for direct deltas, /api/v1/comparisons/prompt route. May decompose
+  (needs_decomposition) if > 800 lines."""),
+    dict(key="PROTECT", title="R52 protected access through every route + R118 protected joins/renames + I08 bundle gaps", ids="R52 R118 I08", deps=["F11B", "F12"], name="ffx-protect-routes",
+         may="tools/ffn_observatory/research/split_access.py, row_history.py, tools/ffn_observatory/bundle.py, tools/ffn_observatory/export.py, tools/ffn_observatory/__main__.py (bundle export/inspect subcommands only), tests for them, new tests/test_ffn_protected_routes.py. Server changes: only a guard hook in tools/ffn_observatory/server/app.py if needed (coordinate: VIEWA may be live; keep the server edit minimal and in a separate function)",
+         body=REPAIR_HEAD + """CHANGE: R52 the split-access guard is enforced at CLI, API, export, viewer data, bundle, indirect joins and retries
+  (tests for each route with SYNTHETIC protected fixtures). R118 renamed files cannot break identity; unauthorised joins
+  cannot expose protected rows. I08 aligned comparisons preserved in bundles, missing-asset reporting test, symlink
+  rejection test, `bundle export` / `bundle inspect` CLI, explicit-inclusion config."""),
+]

@@ -1,0 +1,41 @@
+{
+  "_s3_dot_u8u8": {
+    "seed": {
+      "mismatches": 0,
+      "median": 331551,
+      "minimum": 331551,
+      "maximum": 331551,
+      "iqr": 0
+    },
+    "winner": {
+      "combined_score": 1.013028320709347,
+      "cycles": 327287,
+      "mismatches": 0
+    },
+    "winner_iteration": 5,
+    "cross_kernel": {
+      "_s3_dot_u8u8": {
+        "mismatches": 0,
+        "median": 327287,
+        "minimum": 327287,
+        "maximum": 327287,
+        "iqr": 0
+      },
+      "_s3_decode_group": {
+        "mismatches": 0,
+        "median": 356766,
+        "minimum": 356766,
+        "maximum": 356766,
+        "iqr": 0
+      },
+      "_stage3_dot_row_impl": {
+        "mismatches": 0,
+        "median": 821464,
+        "minimum": 821437,
+        "maximum": 821464,
+        "iqr": 0
+      }
+    },
+    "full_build_bytes": 23948
+  }
+}

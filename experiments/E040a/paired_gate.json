@@ -1,0 +1,10 @@
+{
+  "label": "[host]",
+  "status": "fail",
+  "b": 7,
+  "c": 11,
+  "net_gain": -4,
+  "one_sided_p": 0.8810577392578125,
+  "rows": 133,
+  "reason": "net gain -4 (threshold 5); one-sided p 0.881058 (threshold < 0.1)"
+}

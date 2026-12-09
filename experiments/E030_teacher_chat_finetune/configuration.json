@@ -1,0 +1,93 @@
+{
+  "experiment_id": "E030_teacher_chat_finetune",
+  "label": "[host]",
+  "seed": 20261112,
+  "device": "mps",
+  "pretrained_checkpoint": "/Users/ishaandixit/TIG1/build/S3-T08/teacher_pretrained.pt",
+  "output_checkpoint": "/Users/ishaandixit/TIG1/build/S3-T18/teacher_chat.pt",
+  "model_arguments": {
+    "dim": 512,
+    "n_layers": 8,
+    "n_heads": 8,
+    "n_kv_heads": 2,
+    "vocab_size": 1024,
+    "hidden_dim": 1408,
+    "multiple_of": 128,
+    "max_seq_len": 128,
+    "dropout": 0.0
+  },
+  "parameter_count": 23077376,
+  "iterations": 200,
+  "batch_size": 16,
+  "history": [
+    {
+      "iteration": 0,
+      "train_bot_loss": 5.3033,
+      "eval_bot_loss": 5.3033,
+      "learning_rate": 1.5e-05,
+      "elapsed_sec": 15.98
+    },
+    {
+      "iteration": 50,
+      "train_bot_loss": 1.5403,
+      "eval_bot_loss": 1.7771,
+      "learning_rate": 0.000283,
+      "elapsed_sec": 28.97
+    },
+    {
+      "iteration": 100,
+      "train_bot_loss": 1.0788,
+      "eval_bot_loss": 1.3631,
+      "learning_rate": 0.000191,
+      "elapsed_sec": 41.64
+    },
+    {
+      "iteration": 150,
+      "train_bot_loss": 0.2587,
+      "eval_bot_loss": 1.2122,
+      "learning_rate": 8e-05,
+      "elapsed_sec": 54.34
+    },
+    {
+      "iteration": 200,
+      "train_bot_loss": 0.1794,
+      "eval_bot_loss": 1.1697,
+      "learning_rate": 3e-05,
+      "elapsed_sec": 67.04
+    }
+  ],
+  "summary": {
+    "status": "done",
+    "device": "mps",
+    "parameter_count": 23077376,
+    "iterations": 200,
+    "batch_size": 16,
+    "bot_loss_before": 5.3033,
+    "bot_loss_after": 1.1697,
+    "bot_loss_reduction": 4.1336,
+    "metrics_before": {
+      "end_of_reply_rate": 0.0,
+      "repetition_4gram_rate": 0.6444,
+      "name_recall_rate": 0.75,
+      "calc_syntax_valid_rate": 0.0,
+      "calc_answer_accuracy": 0.0,
+      "ste_mean_words_per_reply": 35.2432,
+      "ste_mean_words_per_sentence": 8.7712,
+      "normal_mean_words_per_reply": 33.375,
+      "normal_mean_words_per_sentence": 8.8333
+    },
+    "metrics_after": {
+      "end_of_reply_rate": 0.9778,
+      "repetition_4gram_rate": 0.0,
+      "name_recall_rate": 0.9167,
+      "calc_syntax_valid_rate": 0.0,
+      "calc_answer_accuracy": 0.0,
+      "ste_mean_words_per_reply": 8.6757,
+      "ste_mean_words_per_sentence": 5.7613,
+      "normal_mean_words_per_reply": 11.0,
+      "normal_mean_words_per_sentence": 7.4375
+    },
+    "elapsed_sec": 74.4,
+    "checkpoint": "/Users/ishaandixit/TIG1/build/S3-T18/teacher_chat.pt"
+  }
+}

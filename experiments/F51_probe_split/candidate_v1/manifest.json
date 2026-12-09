@@ -1,0 +1,35 @@
+{
+  "digit_length_counts": {
+    "1": 34,
+    "2": 34,
+    "3": 34,
+    "4": 34,
+    "5": 34,
+    "6": 30
+  },
+  "eval_overlap_status": "pending owner run of tools/probe_eval_overlap_check.py",
+  "frozen": false,
+  "generator": "probe-generator-v1",
+  "normalization": "probe-normalize-v1",
+  "operator_class_counts": {
+    "binary": 122,
+    "division": 14,
+    "precedence": 64
+  },
+  "overlap_with_training_or_selection": 0,
+  "probe_count": 200,
+  "seed": 20261113,
+  "selection_rows": 133,
+  "selection_user_turns": 139,
+  "stage": "F51 probe split candidate",
+  "training_sources": {
+    "/Users/ishaandixit/TIG1/.worktrees/ffn-observatory/datasets/stage3_chat/arithmetic/arith_unit_train.jsonl": {
+      "distinct_prompts": 2561,
+      "sha256": "1f4604037788c0133ae34a53d02654683244145cfebd39e16ddc89433aa755bc"
+    },
+    "/Users/ishaandixit/TIG1/.worktrees/ffn-observatory/datasets/stage3_chat/train/chat_train_45tok.jsonl": {
+      "distinct_prompts": 2671,
+      "sha256": "9784477e39a28635037f8fb849fc0378076bdcf7a9a832efcd9b715cb40b556b"
+    }
+  }
+}

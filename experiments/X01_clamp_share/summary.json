@@ -1,0 +1,42 @@
+{
+  "clamp_share": {
+    "at_clamp_maximum": 1058143,
+    "by_layer": {
+      "0": {
+        "at_clamp_maximum": 161984,
+        "firings": 179232,
+        "share": 0.9037671844313515
+      },
+      "1": {
+        "at_clamp_maximum": 179231,
+        "firings": 179232,
+        "share": 0.9999944206391715
+      },
+      "2": {
+        "at_clamp_maximum": 179232,
+        "firings": 179232,
+        "share": 1.0
+      },
+      "3": {
+        "at_clamp_maximum": 179232,
+        "firings": 179232,
+        "share": 1.0
+      },
+      "4": {
+        "at_clamp_maximum": 179232,
+        "firings": 179232,
+        "share": 1.0
+      },
+      "5": {
+        "at_clamp_maximum": 179232,
+        "firings": 179232,
+        "share": 1.0
+      }
+    },
+    "firings": 1075392,
+    "share": 0.9839602675117538
+  },
+  "falsified": true,
+  "falsifying_number": "share >= 0.10",
+  "label": "[host]"
+}

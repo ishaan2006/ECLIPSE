@@ -1,0 +1,8 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E021,positive_build_P5-T01.4,hash_mismatches_32_steps,count,0,CEmu-standin-rom,3,0,0,0,0.0,ec4380a,2026-11-10T18:55:02+00:00
+E021,positive_build_P5-T01.4,token_mismatches_32_steps,count,0,CEmu-standin-rom,3,0,0,0,0.0,ec4380a,2026-11-10T18:55:02+00:00
+E021,positive_build_P5-T01.4,generation_emulated_milliseconds_32_tokens,ms,4376000,CEmu-standin-rom,3,4376000,4376000,4376000,0.0,ec4380a,2026-11-10T18:55:02+00:00
+E021,positive_build_P5-T01.4,generation_emulated_milliseconds_per_token,ms,136750.0,CEmu-standin-rom,3,136750.0,136750.0,136750.0,0.0,ec4380a,2026-11-10T18:55:02+00:00
+E021,negative_flip_ECSW00,negative_control_hash_mismatches,count,28,CEmu-standin-rom,1,28,28,28,0.0,ec4380a,2026-11-10T18:55:02+00:00
+E021,negative_flip_ECSW00,negative_control_token_mismatches,count,0,CEmu-standin-rom,1,0,0,0,0.0,ec4380a,2026-11-10T18:55:02+00:00
+E021,negative_flip_ECSW00,negative_control_first_mismatch_step,step,4,CEmu-standin-rom,1,4,4,4,0.0,ec4380a,2026-11-10T18:55:02+00:00

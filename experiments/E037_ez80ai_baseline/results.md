@@ -1,0 +1,7 @@
+# E037 eZ80-ai baseline: documented comparison blocker
+
+- Official source: `https://github.com/tornadus/ez80ai`, MIT license (the repository `LICENSE` was inspected before use); cloned commit `7326c9f9955a8ec7f2cd1dc78e44e113f6d8641e` in ignored `third_party/ez80ai/`.
+- The official 2026-06-12 release asset `NEOCHAT.zip` was downloaded to ignored `build/E037/`; archive SHA-256 is recorded in `agent_state/FACTS.md`. It contains the 28,652-byte `NEOCHAT.8xp` plus 22 archived weight AppVars (1,340,524 bytes total unpacked).
+- Attempt: transferred the release program and all weight AppVars to `[CEmu-standin-rom]`, selected the program, and ran it for 60,000 emulated ms using headless CEmu. Screenshot `build/cemu_runs/S3-T14/screen_long.png` remained at a blank TI-OS home screen; there was no prompt or model output to time. The app is documented to launch as `Asm(prgmNEOCHAT)`, while the repository runner selects ordinary CEdev programs from `[prgm]`; the release binary also has no ECLIPSE result block for the runner to detect. No CEmu timing or inference result is claimed.
+- Source-only `buildchat84.py` requires the private trained `model.npz` to rebuild. I used the matching official release binary instead of generating data or training a replacement model. The `make -C tests fast` suite is not relevant to the separate upstream source.
+- Acceptance disposition: documented reason supplied as allowed by the S3-T14 task. E037 comparison remains unmeasured; do not use a fabricated baseline value in E035 or the final results.

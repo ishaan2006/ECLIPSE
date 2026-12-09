@@ -1,0 +1,8 @@
+{
+  "experiment_id": "D014",
+  "arm_id": "arm_grammar_once",
+  "seed": 42,
+  "attempt": 1,
+  "constraint_mode": "grammar_once",
+  "num_examples": 132
+}

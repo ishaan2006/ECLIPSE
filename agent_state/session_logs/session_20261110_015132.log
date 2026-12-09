@@ -1,0 +1,19 @@
+The loop is stuck on permissions, so this iteration did not complete.
+
+**What's blocked**
+- **Build and test commands:** the shell refused `make` and `python3` (I did not retry them), so `make -C tests fast` on `main` has not run. Its baseline is unverified.
+- **State writes:** Edit was denied on `agent_state/TASKS.json`, `HUMAN_QUEUE.md`, and `LOG.md`. Nothing was recorded this session, and I did not write the files through Bash to get around the denial.
+
+**What I found**
+- The repo is at `~/TIG1` on native macOS (arm64). `main` is clean apart from the driver's `agent_state/session_logs/`.
+- The selected task is P0-T02 (host Python env). Its steps are to create `.venv`, pin `requirements.txt`, and make `make -C tests fast` pass.
+- `CEdev/bin` contains `ez80-clang`, `ez80-link`, `convbin`, `cemu-autotester`, and `cedev-config`. This suggests the H005 toolchain install is already done, but I have not run the compiler.
+- `tests/Makefile` runs `ruff check .. || true`, which hides ruff failures. That violates the fail-fast rule, so it needs fixing when P0-T02 runs.
+
+**What I intended to record (not written)**
+- P0-T02 set to `blocked_on_human`.
+- A new HUMAN_QUEUE item H006 asking you to allow `make`, `python3`, `pip`, `.venv/bin/*`, and `CEdev/bin/*` for `~/TIG1`, and to paste the `ez80-clang` listing.
+- LOG entries for steps 1 to 8 and a rewritten STATE.md.
+- `IDLE_WAITING_FOR_HUMAN` as the last action. I did not write it, because the stop reason is a permission block rather than a completed queue.
+
+**To continue:** approve Bash for those commands and Edit/Write for `agent_state/` in this folder, then rerun the loop. The P0-T02 work and the state updates can then proceed.

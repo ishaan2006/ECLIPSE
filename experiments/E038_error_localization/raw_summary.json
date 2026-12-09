@@ -1,0 +1,30 @@
+{
+  "selection_rows": 133,
+  "loop_rates": {
+    "student/none": 0.0,
+    "student/inject": 0.0,
+    "student/strip929": 0.05263157894736842,
+    "teacher/none": 0.849624060150376,
+    "teacher/inject": 0.0,
+    "teacher/strip929": 0.21804511278195488
+  },
+  "wrong_digit_positions": 61,
+  "direction_cosines": {
+    "0": 0.4351897545174536,
+    "1": 0.4516953056559903,
+    "2": 0.37456563927076036,
+    "3": 0.3306668327006709,
+    "4": 0.28606416292046344,
+    "5": 0.4071079897597649
+  },
+  "top2_direction_norm_share": 0.41052570012411027,
+  "copy": {
+    "wrong_hit_rate": 0.3114754098360656,
+    "wrong_n": 61,
+    "right_hit_rate": 0.7187017001545595,
+    "right_n": 647,
+    "mean_gate_wrong": 0.9854433165221917,
+    "mean_gate_right": 0.9480463986557086
+  },
+  "measurement_label": "[host]"
+}

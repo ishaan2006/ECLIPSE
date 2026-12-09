@@ -1,0 +1,16 @@
+{
+  "program": "S2MIX",
+  "toolchain": "CEdev v15.0, ez80-clang 19.1.0",
+  "build_flags": "-Wall -Wextra -Oz -DE028_PROFILE",
+  "rom_label": "CEmu-standin-rom",
+  "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+  "timer": "Timer 2, TIMER_32K (32768 Hz), read with timer_GetSafe(2, TIMER_UP)",
+  "warmup_repetitions": 1,
+  "timed_repetitions": 31,
+  "position": 0,
+  "input_token": 1,
+  "weights": "build/P4-T11.5.3 (E027 18-matrix INT8 mix)",
+  "hypothesis_commit": "a7c9079",
+  "profile_source_commit": "e886d3a",
+  "profile_source_sha256": "324ec52b01495fdefc928633e864873752479aba480813f7caf89a202402e0a4"
+}

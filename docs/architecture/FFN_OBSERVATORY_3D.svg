@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+<rect width="1100" height="760" fill="#f5f5f1"/>
+<text x="48" y="52" font-family="Arial,sans-serif" font-size="30" fill="#25313c">FFN neuron activation plane</text>
+<text x="48" y="83" font-family="Arial,sans-serif" font-size="16" fill="#25313c">Illustrative design only • Layer 2 / routed expert 1 • 16 neurons • invented counts</text>
+<polygon points="400,410 624,498 472,606 248,518" fill="#dce3e5" stroke="#ffffff"/>
+<polygon points="401.8,414.9 442.12,430.74 442.12,406.74 401.8,390.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="442.12,430.74 414.76,450.18 414.76,426.18 442.12,406.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="401.8,390.9 442.12,406.74 414.76,426.18 374.44000000000005,410.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="404.8" y="384.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n0: 12</text>
+<polygon points="457.8,436.9 498.11999999999995,452.74 498.11999999999995,372.74 457.8,356.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="498.11999999999995,452.74 470.76,472.18 470.76,392.18 498.11999999999995,372.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="457.8,356.9 498.11999999999995,372.74 470.76,392.18 430.44000000000005,376.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="460.8" y="350.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n1: 40</text>
+<polygon points="513.8000000000001,458.9 554.12,474.74 554.12,464.74 513.8000000000001,448.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="554.12,474.74 526.76,494.18 526.76,484.18 554.12,464.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="513.8000000000001,448.9 554.12,464.74 526.76,484.18 486.44000000000005,468.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="516.8000000000001" y="442.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n2: 5</text>
+<polygon points="569.8000000000001,480.9 610.12,496.73999999999995 610.12,366.73999999999995 569.8000000000001,350.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="610.12,496.73999999999995 582.76,516.18 582.76,386.17999999999995 610.12,366.73999999999995" fill="#285868" stroke="#ffffff"/>
+<polygon points="569.8000000000001,350.9 610.12,366.73999999999995 582.76,386.17999999999995 542.44,370.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="572.8000000000001" y="344.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n3: 65</text>
+<polygon points="363.8,441.9 404.12,457.74 404.12,457.74 363.8,441.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="404.12,457.74 376.76,477.18 376.76,477.18 404.12,457.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="363.8,441.9 404.12,457.74 376.76,477.18 336.44000000000005,461.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="366.8" y="435.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n4: 0</text>
+<polygon points="419.8,463.9 460.11999999999995,479.74 460.11999999999995,431.74 419.8,415.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="460.11999999999995,479.74 432.76,499.18 432.76,451.18 460.11999999999995,431.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="419.8,415.9 460.11999999999995,431.74 432.76,451.18 392.44000000000005,435.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="422.8" y="409.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n5: 24</text>
+<polygon points="475.8,485.9 516.12,501.74 516.12,401.74 475.8,385.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="516.12,501.74 488.76,521.1800000000001 488.76,421.18000000000006 516.12,401.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="475.8,385.9 516.12,401.74 488.76,421.18000000000006 448.44000000000005,405.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="478.8" y="379.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n6: 50</text>
+<polygon points="531.8000000000001,507.9 572.12,523.74 572.12,491.74 531.8000000000001,475.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="572.12,523.74 544.76,543.18 544.76,511.17999999999995 572.12,491.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="531.8000000000001,475.9 572.12,491.74 544.76,511.17999999999995 504.44000000000005,495.34000000000003" fill="#78b4ba" stroke="#ffffff"/>
+<text x="534.8000000000001" y="469.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n7: 16</text>
+<polygon points="325.8,468.9 366.12,484.74 366.12,468.74 325.8,452.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="366.12,484.74 338.76,504.18 338.76,488.18 366.12,468.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="325.8,452.9 366.12,468.74 338.76,488.18 298.44000000000005,472.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="328.8" y="446.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n8: 8</text>
+<polygon points="381.8,490.9 422.11999999999995,506.74 422.11999999999995,356.74 381.8,340.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="422.11999999999995,506.74 394.76,526.1800000000001 394.76,376.18000000000006 422.11999999999995,356.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="381.8,340.9 422.11999999999995,356.74 394.76,376.18000000000006 354.44000000000005,360.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="384.8" y="334.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n9: 75</text>
+<polygon points="437.8,512.9 478.11999999999995,528.74 478.11999999999995,464.74 437.8,448.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="478.11999999999995,528.74 450.76,548.1800000000001 450.76,484.18000000000006 478.11999999999995,464.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="437.8,448.9 478.11999999999995,464.74 450.76,484.18000000000006 410.44000000000005,468.34000000000003" fill="#78b4ba" stroke="#ffffff"/>
+<text x="440.8" y="442.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n10: 32</text>
+<polygon points="493.8,534.9 534.12,550.74 534.12,542.74 493.8,526.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="534.12,550.74 506.76,570.18 506.76,562.18 534.12,542.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="493.8,526.9 534.12,542.74 506.76,562.18 466.44000000000005,546.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="496.8" y="520.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n11: 4</text>
+<polygon points="287.8,495.9 328.12,511.74 328.12,475.74 287.8,459.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="328.12,511.74 300.76,531.1800000000001 300.76,495.18000000000006 328.12,475.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="287.8,459.9 328.12,475.74 300.76,495.18000000000006 260.44000000000005,479.34000000000003" fill="#78b4ba" stroke="#ffffff"/>
+<text x="290.8" y="453.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n12: 18</text>
+<polygon points="343.8,517.9 384.11999999999995,533.74 384.11999999999995,413.74 343.8,397.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="384.11999999999995,533.74 356.76,553.1800000000001 356.76,433.18000000000006 384.11999999999995,413.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="343.8,397.9 384.11999999999995,413.74 356.76,433.18000000000006 316.44000000000005,417.34000000000003" fill="#78b4ba" stroke="#ffffff"/>
+<text x="346.8" y="391.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n13: 60</text>
+<polygon points="399.8,539.9 440.11999999999995,555.74 440.11999999999995,511.74 399.8,495.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="440.11999999999995,555.74 412.76,575.1800000000001 412.76,531.1800000000001 440.11999999999995,511.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="399.8,495.9 440.11999999999995,511.74 412.76,531.1800000000001 372.44000000000005,515.34" fill="#78b4ba" stroke="#ffffff"/>
+<text x="402.8" y="489.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n14: 22</text>
+<polygon points="455.8,561.9 496.11999999999995,577.74 496.11999999999995,487.74 455.8,471.9" fill="#377d90" stroke="#ffffff"/>
+<polygon points="496.11999999999995,577.74 468.76,597.18 468.76,507.17999999999995 496.11999999999995,487.74" fill="#285868" stroke="#ffffff"/>
+<polygon points="455.8,471.9 496.11999999999995,487.74 468.76,507.17999999999995 428.44000000000005,491.34000000000003" fill="#78b4ba" stroke="#ffffff"/>
+<text x="458.8" y="465.9" font-family="Arial,sans-serif" font-size="11" fill="#25313c">n15: 45</text>
+<path d="M 394 410 h 12" stroke="#25313c"/>
+<text x="355" y="414" font-family="Arial,sans-serif" font-size="12" fill="#25313c">0</text>
+<path d="M 394 360 h 12" stroke="#25313c"/>
+<text x="355" y="364" font-family="Arial,sans-serif" font-size="12" fill="#25313c">25</text>
+<path d="M 394 310 h 12" stroke="#25313c"/>
+<text x="355" y="314" font-family="Arial,sans-serif" font-size="12" fill="#25313c">50</text>
+<path d="M 394 260 h 12" stroke="#25313c"/>
+<text x="355" y="264" font-family="Arial,sans-serif" font-size="12" fill="#25313c">75</text>
+<path d="M 394 210 h 12" stroke="#25313c"/>
+<text x="355" y="214" font-family="Arial,sans-serif" font-size="12" fill="#25313c">100</text>
+<path d="M400 410 L400 190" stroke="#25313c" stroke-width="2"/>
+<text x="230" y="175" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Z = activation count</text>
+<text x="500" y="525" font-family="Arial,sans-serif" font-size="15" fill="#25313c">X = neuron column</text>
+<text x="175" y="550" font-family="Arial,sans-serif" font-size="15" fill="#25313c">Y = neuron row</text>
+<text x="700" y="180" font-family="Arial,sans-serif" font-size="23" fill="#25313c">Selected neuron: n9</text>
+<text x="700" y="220" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Activation count: 75</text>
+<text x="700" y="250" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Bank opportunities: 100</text>
+<text x="700" y="280" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Layer opportunities: 250</text>
+<text x="700" y="310" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Conditional rate: 75%</text>
+<text x="700" y="340" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Global rate: 30%</text>
+<text x="700" y="370" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Activity: |final hidden| &gt; 0</text>
+<text x="700" y="400" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Scope: valid corpus positions</text>
+<text x="48" y="650" font-family="Arial,sans-serif" font-size="17" fill="#25313c">Plane mapping: neuron j → (j mod 4, floor(j / 4)). Each bar represents one hidden channel.</text>
+<text x="48" y="680" font-family="Arial,sans-serif" font-size="16" fill="#25313c">The grid is an index layout, not physical geometry or semantic proximity. Zero counts remain selectable.</text>
+<text x="48" y="710" font-family="Arial,sans-serif" font-size="16" fill="#25313c">Actual viewer: orbit / zoom / hover / select, plus synchronized heatmap and sortable table.</text>
+</svg>

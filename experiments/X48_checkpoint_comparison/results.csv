@@ -1,0 +1,2 @@
+metric,value
+checkpoints_available,['mnist_int8_mlp_qat.pt']

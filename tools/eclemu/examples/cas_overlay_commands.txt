@@ -1,0 +1,77 @@
+key on
+wait 1000
+key mode clear
+wait 1000
+send calc/infer_stage3_chat/bin/ECLCHAT.8xp calc/infer_stage3_chat/bin/ECLCAS*.8xv build/ECLCHAT_UPLOAD/S3*.8xv
+key clear prgm enter enter
+wait 4000
+key enter
+wait 6000
+screenshot build/cas_overlay_emu/ready.ppm
+key alpha sq log 4 sin ) * math 4 sin 0 ln sq log 0 alpha xtn / xtn alpha 0 alpha , ( alpha sq log cos alpha )
+screenshot build/cas_overlay_emu/improper_typed.ppm
+key enter
+wait 200
+screenshot build/cas_overlay_emu/improper_computing.ppm
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/improper.ppm
+key alpha ln 7 9 3 sin 0 alpha xtn ^ 2 sto 2
+screenshot build/cas_overlay_emu/quadratic_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/quadratic.ppm
+key alpha inv sq cos cos 0 sin alpha ^ ( xtn ^ 2 ) * alpha prgm 7 ln alpha ( xtn )
+screenshot build/cas_overlay_emu/derivative_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/derivative.ppm
+key alpha sq log 3 0 alpha math math 2 , 1 inv , math 1 , 2 inv inv
+screenshot build/cas_overlay_emu/inverse_typed.ppm
+key enter
+wait 3000
+screenshot build/cas_overlay_emu/inverse.ppm
+key alpha sq log 4 0 alpha xtn ^ 2 * alpha ln sq log alpha ( xtn )
+screenshot build/cas_overlay_emu/parts_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/parts.ppm
+key alpha 7 inv sin 0 1 alpha log + 3 alpha 1 alpha sto 2
+screenshot build/cas_overlay_emu/ode_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/ode.ppm
+key alpha 9 sq / 0 alpha ( 1 + 1 / xtn ) ^ xtn , alpha sq log cos alpha
+screenshot build/cas_overlay_emu/limit_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/limit.ppm
+key alpha ln sin * sq sin ln 0 ln sq log alpha ( xtn ) , 5
+screenshot build/cas_overlay_emu/series_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/series.ppm
+key alpha cos math prgm 4 7 * 0 alpha xtn ^ 4 + 4
+screenshot build/cas_overlay_emu/factor_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/factor.ppm
+key alpha sq log 4 0 alpha ( xtn ^ 2 + 1 ) / ( xtn ^ 4 + 1 )
+screenshot build/cas_overlay_emu/quartic_typed.ppm
+key enter
+run_until stage3_redraw_screen_after_cas_overlay 1 300
+wait 1500
+screenshot build/cas_overlay_emu/quartic.ppm
+key alpha inv sin 4 0 alpha math math 0 , 1 , 0 , 0 inv , math 1 , 0 , 0 , 0 inv , math 0 , 0 , 3 , 0 inv , math 0 , 0 , 0 , 2 inv inv
+screenshot build/cas_overlay_emu/determinant_typed.ppm
+key enter
+wait 3000
+screenshot build/cas_overlay_emu/determinant.ppm
+report build/cas_overlay_emu/report.txt

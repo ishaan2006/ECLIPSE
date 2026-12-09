@@ -1,0 +1,30 @@
+{
+  "experiment_id": "E039",
+  "reason_for_gate": "E038a student repeated-</calc> rate was 7/133 in counterfactual strip929 mode",
+  "selection_rows": 133,
+  "selection_split_fraction": 0.05,
+  "selection_split_seed": 20261112,
+  "mode": "leading result token 929 stripped at runtime injection",
+  "student_checkpoint": {
+    "path": "build/S3-T19b/student_best.pt",
+    "sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602"
+  },
+  "teacher_checkpoint": {
+    "path": "build/S3-T18b/teacher_chat.pt",
+    "sha256": "feeecf55463ff0c87fad50f65a77a86bbda10eadbf9f9055bace7898755d14b4"
+  },
+  "sweep": {
+    "alpha": [0.5, 1.0],
+    "selected_columns_per_layer": [8, 16, 32],
+    "top_layers": [1, 2],
+    "clamp_rejected": true,
+    "selection_script": "train/run_e039_loop_direction.py"
+  },
+  "integer_test": "tests/test_stage3_e039_integer_edit.py",
+  "measurement_label": "[host]",
+  "edit_hypothesis_commit": "ba7fae3",
+  "winner": null,
+  "arithmetic_eval_150_rows_loaded": false,
+  "old_eval_loaded": false,
+  "training_performed": false
+}

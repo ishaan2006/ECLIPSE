@@ -1,0 +1,6 @@
+2026-11-12T16:30:49Z teacher start
+num decayed parameter tensors: 57, with 23,068,672 parameters
+num non-decayed parameter tensors: 17, with 8,704 parameters
+using fused AdamW: False
+2026-11-12T16:42:20Z teacher done; student start
+2026-11-12T17:20:54Z student done

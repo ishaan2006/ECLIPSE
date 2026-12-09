@@ -1,0 +1,72 @@
+{
+ "negative_control": {
+  "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+  "emulated_milliseconds_at_finish": 4434000,
+  "emulated_milliseconds_at_launch": 58000,
+  "entries": {
+   "first_mism_step": 4,
+   "gen_steps": 32,
+   "hash_mism": 28,
+   "last_logit_fnv": 669080827,
+   "last_token": 130,
+   "token_mism": 0
+  },
+  "measurement_source": "CEmu-standin-rom",
+  "rom_label": "CEmu-standin-rom",
+  "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+  "run_status": "COMPLETE"
+ },
+ "positive": [
+  {
+   "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+   "emulated_milliseconds_at_finish": 4434000,
+   "emulated_milliseconds_at_launch": 58000,
+   "entries": {
+    "first_mism_step": 32,
+    "gen_steps": 32,
+    "hash_mism": 0,
+    "last_logit_fnv": 409597503,
+    "last_token": 130,
+    "token_mism": 0
+   },
+   "measurement_source": "CEmu-standin-rom",
+   "rom_label": "CEmu-standin-rom",
+   "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+   "run_status": "COMPLETE"
+  },
+  {
+   "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+   "emulated_milliseconds_at_finish": 4434000,
+   "emulated_milliseconds_at_launch": 58000,
+   "entries": {
+    "first_mism_step": 32,
+    "gen_steps": 32,
+    "hash_mism": 0,
+    "last_logit_fnv": 409597503,
+    "last_token": 130,
+    "token_mism": 0
+   },
+   "measurement_source": "CEmu-standin-rom",
+   "rom_label": "CEmu-standin-rom",
+   "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+   "run_status": "COMPLETE"
+  },
+  {
+   "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+   "emulated_milliseconds_at_finish": 4434000,
+   "emulated_milliseconds_at_launch": 58000,
+   "entries": {
+    "first_mism_step": 32,
+    "gen_steps": 32,
+    "hash_mism": 0,
+    "last_logit_fnv": 409597503,
+    "last_token": 130,
+    "token_mism": 0
+   },
+   "measurement_source": "CEmu-standin-rom",
+   "rom_label": "CEmu-standin-rom",
+   "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+   "run_status": "COMPLETE"
+  }
+ ]
+}

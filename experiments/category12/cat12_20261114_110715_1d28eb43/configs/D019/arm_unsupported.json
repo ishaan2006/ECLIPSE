@@ -1,0 +1,8 @@
+{
+  "experiment_id": "D019",
+  "arm_id": "arm_unsupported",
+  "seed": 42,
+  "attempt": 1,
+  "portfolio_arm": "arm_unsupported",
+  "num_examples": 1
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ffn-observatory-viewer-check",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Type-check only (tsc --checkJs). The viewer ships as plain JavaScript with no build step.",
+  "scripts": {
+    "check": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

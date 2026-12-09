@@ -1,0 +1,75 @@
+{
+  "decode": "shipped_unconstrained_greedy",
+  "label": "[host]",
+  "mean_pairwise_jaccard": 0.5313727709219028,
+  "mean_silent_per_run": 3031.5,
+  "pooled_observed_neurons": 6144,
+  "pooled_positions": 314,
+  "pooled_silent": 755,
+  "pooled_subset_of_intersection": false,
+  "prompts": [
+    {
+      "positions": 26,
+      "prompt": "46 + 38",
+      "reply": "<calc>46+388</calc>434 . <end>",
+      "silent_neurons": 3782
+    },
+    {
+      "positions": 32,
+      "prompt": "what is 91 minus 27",
+      "reply": "<calc>91-277</calc>-186 . <end>",
+      "silent_neurons": 2929
+    },
+    {
+      "positions": 25,
+      "prompt": "12 * 17",
+      "reply": "<calc>12*17</calc>204 . <end>",
+      "silent_neurons": 3231
+    },
+    {
+      "positions": 27,
+      "prompt": "845 divided by 5",
+      "reply": "<calc>845%55</calc>20 . <end>",
+      "silent_neurons": 3087
+    },
+    {
+      "positions": 33,
+      "prompt": "what is 302 plus 559",
+      "reply": "<calc>330+599</calc>929 . <end>",
+      "silent_neurons": 2974
+    },
+    {
+      "positions": 51,
+      "prompt": "73 times 6",
+      "reply": "<calc>73*6666666</calc> ERR . The result exceeds the signed 24-bit range. <end>",
+      "silent_neurons": 2070
+    },
+    {
+      "positions": 34,
+      "prompt": "-150 + 480",
+      "reply": "<calc>-15000/480</calc>-31</calc> . <end>",
+      "silent_neurons": 2991
+    },
+    {
+      "positions": 31,
+      "prompt": "999 - 123",
+      "reply": "<calc>9999-123</calc>9876 . <end>",
+      "silent_neurons": 3048
+    },
+    {
+      "positions": 23,
+      "prompt": "64 / 8",
+      "reply": "<calc>644/8</calc>80 . <end>",
+      "silent_neurons": 3330
+    },
+    {
+      "positions": 32,
+      "prompt": "what is 218 plus 77",
+      "reply": "<calc>218+777</calc>995 . <end>",
+      "silent_neurons": 2873
+    }
+  ],
+  "ratio_intersection_over_mean": 0.16262576282368466,
+  "silent_in_all_10": 493,
+  "silent_in_any": 5015
+}

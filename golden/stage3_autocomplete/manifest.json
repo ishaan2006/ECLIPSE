@@ -1,0 +1,2543 @@
+{
+  "format_version": 1,
+  "word_count": 2500,
+  "suggestion_slots": 5,
+  "case_count": 100,
+  "table_payload_bytes": 65008,
+  "golden_payload_bytes": 4204,
+  "appvar_sha256": {
+    "S3ACO": "fa4b275c8a6a2e1890220589424f02a467febfc4dd46bea2854e1a8374c93597",
+    "S3ACG": "6bf97a434290881879853d28f1f7dac3b18b6887fa35319f828cbb0eaa35ed8a"
+  },
+  "suggestions_fnv1a32_uint16_le": 790265568,
+  "bar_labels_fnv1a32_ascii": 1067894200,
+  "top_25_words": [
+    "is",
+    "x",
+    "the",
+    "what",
+    "a",
+    "how",
+    "and",
+    "of",
+    "number",
+    "many",
+    "to",
+    "that",
+    "in",
+    "find",
+    "are",
+    "y",
+    "solve",
+    "plus",
+    "dollars",
+    "times",
+    "cost",
+    "by",
+    "minus",
+    "holds",
+    "it"
+  ],
+  "cases": [
+    {
+      "prefix": "w",
+      "prev_word": "",
+      "expected_indices": [
+        3,
+        34,
+        60,
+        64,
+        66
+      ],
+      "expected_words": [
+        "what",
+        "when",
+        "was",
+        "width",
+        "with"
+      ],
+      "bar_labels": [
+        "Y=:WHAT",
+        "WIN:WHEN",
+        "ZM:WAS",
+        "TRC:WIDTH",
+        "GRF:WITH"
+      ]
+    },
+    {
+      "prefix": "wh",
+      "prev_word": "",
+      "expected_indices": [
+        3,
+        34,
+        339,
+        402,
+        414
+      ],
+      "expected_words": [
+        "what",
+        "when",
+        "who",
+        "whether",
+        "which"
+      ],
+      "bar_labels": [
+        "Y=:WHAT",
+        "WIN:WHEN",
+        "ZM:WHO",
+        "TRC:WHETHE",
+        "GRF:WHICH"
+      ]
+    },
+    {
+      "prefix": "wha",
+      "prev_word": "",
+      "expected_indices": [
+        3,
+        1731,
+        2017,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "what",
+        "whale",
+        "whatever",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:WHAT",
+        "WIN:WHALE",
+        "ZM:WHATEV",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "what",
+      "prev_word": "",
+      "expected_indices": [
+        3,
+        2017,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "what",
+        "whatever",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:WHAT",
+        "WIN:WHATEV",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "h",
+      "prev_word": "",
+      "expected_indices": [
+        5,
+        23,
+        37,
+        55,
+        56
+      ],
+      "expected_words": [
+        "how",
+        "holds",
+        "has",
+        "have",
+        "hours"
+      ],
+      "bar_labels": [
+        "Y=:HOW",
+        "WIN:HOLDS",
+        "ZM:HAS",
+        "TRC:HAVE",
+        "GRF:HOURS"
+      ]
+    },
+    {
+      "prefix": "ho",
+      "prev_word": "",
+      "expected_indices": [
+        5,
+        23,
+        56,
+        259,
+        323
+      ],
+      "expected_words": [
+        "how",
+        "holds",
+        "hours",
+        "hour",
+        "howdy"
+      ],
+      "bar_labels": [
+        "Y=:HOW",
+        "WIN:HOLDS",
+        "ZM:HOURS",
+        "TRC:HOUR",
+        "GRF:HOWDY"
+      ]
+    },
+    {
+      "prefix": "how",
+      "prev_word": "",
+      "expected_indices": [
+        5,
+        323,
+        1568,
+        1680,
+        65535
+      ],
+      "expected_words": [
+        "how",
+        "howdy",
+        "however",
+        "howled",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:HOW",
+        "WIN:HOWDY",
+        "ZM:HOWEVE",
+        "TRC:HOWLED",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "he",
+      "prev_word": "",
+      "expected_indices": [
+        101,
+        123,
+        130,
+        155,
+        418
+      ],
+      "expected_words": [
+        "he",
+        "hey",
+        "hello",
+        "her",
+        "heart"
+      ],
+      "bar_labels": [
+        "Y=:HE",
+        "WIN:HEY",
+        "ZM:HELLO",
+        "TRC:HER",
+        "GRF:HEART"
+      ]
+    },
+    {
+      "prefix": "hel",
+      "prev_word": "",
+      "expected_indices": [
+        130,
+        424,
+        667,
+        684,
+        1026
+      ],
+      "expected_words": [
+        "hello",
+        "help",
+        "helped",
+        "held",
+        "helpful"
+      ],
+      "bar_labels": [
+        "Y=:HELLO",
+        "WIN:HELP",
+        "ZM:HELPED",
+        "TRC:HELD",
+        "GRF:HELPFU"
+      ]
+    },
+    {
+      "prefix": "t",
+      "prev_word": "",
+      "expected_indices": [
+        2,
+        10,
+        11,
+        19,
+        31
+      ],
+      "expected_words": [
+        "the",
+        "to",
+        "that",
+        "times",
+        "two"
+      ],
+      "bar_labels": [
+        "Y=:THE",
+        "WIN:TO",
+        "ZM:THAT",
+        "TRC:TIMES",
+        "GRF:TWO"
+      ]
+    },
+    {
+      "prefix": "th",
+      "prev_word": "",
+      "expected_indices": [
+        2,
+        11,
+        33,
+        59,
+        81
+      ],
+      "expected_words": [
+        "the",
+        "that",
+        "they",
+        "than",
+        "there"
+      ],
+      "bar_labels": [
+        "Y=:THE",
+        "WIN:THAT",
+        "ZM:THEY",
+        "TRC:THAN",
+        "GRF:THERE"
+      ]
+    },
+    {
+      "prefix": "the",
+      "prev_word": "",
+      "expected_indices": [
+        2,
+        33,
+        81,
+        98,
+        134
+      ],
+      "expected_words": [
+        "the",
+        "they",
+        "there",
+        "them",
+        "their"
+      ],
+      "bar_labels": [
+        "Y=:THE",
+        "WIN:THEY",
+        "ZM:THERE",
+        "TRC:THEM",
+        "GRF:THEIR"
+      ]
+    },
+    {
+      "prefix": "ta",
+      "prev_word": "",
+      "expected_indices": [
+        124,
+        306,
+        331,
+        412,
+        427
+      ],
+      "expected_words": [
+        "take",
+        "tan",
+        "table",
+        "tank",
+        "takes"
+      ],
+      "bar_labels": [
+        "Y=:TAKE",
+        "WIN:TAN",
+        "ZM:TABLE",
+        "TRC:TANK",
+        "GRF:TAKES"
+      ]
+    },
+    {
+      "prefix": "tal",
+      "prev_word": "",
+      "expected_indices": [
+        484,
+        671,
+        984,
+        1165,
+        1251
+      ],
+      "expected_words": [
+        "tall",
+        "talk",
+        "tales",
+        "talked",
+        "tale"
+      ],
+      "bar_labels": [
+        "Y=:TALL",
+        "WIN:TALK",
+        "ZM:TALES",
+        "TRC:TALKED",
+        "GRF:TALE"
+      ]
+    },
+    {
+      "prefix": "talk",
+      "prev_word": "",
+      "expected_indices": [
+        671,
+        1165,
+        1538,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "talk",
+        "talked",
+        "talking",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:TALK",
+        "WIN:TALKED",
+        "ZM:TALKIN",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "u",
+      "prev_word": "",
+      "expected_indices": [
+        187,
+        191,
+        209,
+        230,
+        251
+      ],
+      "expected_words": [
+        "use",
+        "up",
+        "under",
+        "uma",
+        "using"
+      ],
+      "bar_labels": [
+        "Y=:USE",
+        "WIN:UP",
+        "ZM:UNDER",
+        "TRC:UMA",
+        "GRF:USING"
+      ]
+    },
+    {
+      "prefix": "us",
+      "prev_word": "",
+      "expected_indices": [
+        187,
+        251,
+        746,
+        1178,
+        1479
+      ],
+      "expected_words": [
+        "use",
+        "using",
+        "us",
+        "used",
+        "useful"
+      ],
+      "bar_labels": [
+        "Y=:USE",
+        "WIN:USING",
+        "ZM:US",
+        "TRC:USED",
+        "GRF:USEFUL"
+      ]
+    },
+    {
+      "prefix": "use",
+      "prev_word": "",
+      "expected_indices": [
+        187,
+        1178,
+        1479,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "use",
+        "used",
+        "useful",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:USE",
+        "WIN:USED",
+        "ZM:USEFUL",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "s",
+      "prev_word": "",
+      "expected_indices": [
+        16,
+        44,
+        45,
+        77,
+        100
+      ],
+      "expected_words": [
+        "solve",
+        "sum",
+        "square",
+        "shirts",
+        "squared"
+      ],
+      "bar_labels": [
+        "Y=:SOLVE",
+        "WIN:SUM",
+        "ZM:SQUARE",
+        "TRC:SHIRTS",
+        "GRF:SQUARE"
+      ]
+    },
+    {
+      "prefix": "st",
+      "prev_word": "",
+      "expected_indices": [
+        154,
+        164,
+        244,
+        264,
+        297
+      ],
+      "expected_words": [
+        "stickers",
+        "stamps",
+        "still",
+        "student",
+        "standard"
+      ],
+      "bar_labels": [
+        "Y=:STICKE",
+        "WIN:STAMPS",
+        "ZM:STILL",
+        "TRC:STUDEN",
+        "GRF:STANDA"
+      ]
+    },
+    {
+      "prefix": "sh",
+      "prev_word": "",
+      "expected_indices": [
+        77,
+        110,
+        140,
+        220,
+        236
+      ],
+      "expected_words": [
+        "shirts",
+        "she",
+        "shells",
+        "shipping",
+        "shared"
+      ],
+      "bar_labels": [
+        "Y=:SHIRTS",
+        "WIN:SHE",
+        "ZM:SHELLS",
+        "TRC:SHIPPI",
+        "GRF:SHARED"
+      ]
+    },
+    {
+      "prefix": "sho",
+      "prev_word": "",
+      "expected_indices": [
+        442,
+        625,
+        771,
+        816,
+        861
+      ],
+      "expected_words": [
+        "shop",
+        "shouted",
+        "show",
+        "short",
+        "showed"
+      ],
+      "bar_labels": [
+        "Y=:SHOP",
+        "WIN:SHOUTE",
+        "ZM:SHOW",
+        "TRC:SHORT",
+        "GRF:SHOWED"
+      ]
+    },
+    {
+      "prefix": "shor",
+      "prev_word": "",
+      "expected_indices": [
+        816,
+        1183,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "short",
+        "shore",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:SHORT",
+        "WIN:SHORE",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "m",
+      "prev_word": "",
+      "expected_indices": [
+        9,
+        22,
+        46,
+        52,
+        63
+      ],
+      "expected_words": [
+        "many",
+        "minus",
+        "much",
+        "more",
+        "minutes"
+      ],
+      "bar_labels": [
+        "Y=:MANY",
+        "WIN:MINUS",
+        "ZM:MUCH",
+        "TRC:MORE",
+        "GRF:MINUTE"
+      ]
+    },
+    {
+      "prefix": "my",
+      "prev_word": "",
+      "expected_indices": [
+        133,
+        1863,
+        2032,
+        2076,
+        65535
+      ],
+      "expected_words": [
+        "my",
+        "mystery",
+        "mysterious",
+        "myself",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:MY",
+        "WIN:MYSTER",
+        "ZM:MYSTER",
+        "TRC:MYSELF",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "ma",
+      "prev_word": "",
+      "expected_indices": [
+        9,
+        143,
+        289,
+        452,
+        463
+      ],
+      "expected_words": [
+        "many",
+        "marbles",
+        "matrix",
+        "makes",
+        "march"
+      ],
+      "bar_labels": [
+        "Y=:MANY",
+        "WIN:MARBLE",
+        "ZM:MATRIX",
+        "TRC:MAKES",
+        "GRF:MARCH"
+      ]
+    },
+    {
+      "prefix": "mat",
+      "prev_word": "",
+      "expected_indices": [
+        289,
+        514,
+        749,
+        1435,
+        1472
+      ],
+      "expected_words": [
+        "matrix",
+        "matrices",
+        "math",
+        "mate",
+        "matter"
+      ],
+      "bar_labels": [
+        "Y=:MATRIX",
+        "WIN:MATRIC",
+        "ZM:MATH",
+        "TRC:MATE",
+        "GRF:MATTER"
+      ]
+    },
+    {
+      "prefix": "mo",
+      "prev_word": "",
+      "expected_indices": [
+        52,
+        293,
+        378,
+        379,
+        380
+      ],
+      "expected_words": [
+        "more",
+        "morning",
+        "mod",
+        "mode",
+        "modulo"
+      ],
+      "bar_labels": [
+        "Y=:MORE",
+        "WIN:MORNIN",
+        "ZM:MOD",
+        "TRC:MODE",
+        "GRF:MODULO"
+      ]
+    },
+    {
+      "prefix": "mor",
+      "prev_word": "",
+      "expected_indices": [
+        52,
+        293,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "more",
+        "morning",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:MORE",
+        "WIN:MORNIN",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "more",
+      "prev_word": "",
+      "expected_indices": [
+        52,
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "more",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:MORE",
+        "WIN:-",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "n",
+      "prev_word": "",
+      "expected_indices": [
+        8,
+        25,
+        41,
+        93,
+        245
+      ],
+      "expected_words": [
+        "number",
+        "numbers",
+        "now",
+        "not",
+        "nora"
+      ],
+      "bar_labels": [
+        "Y=:NUMBER",
+        "WIN:NUMBER",
+        "ZM:NOW",
+        "TRC:NOT",
+        "GRF:NORA"
+      ]
+    },
+    {
+      "prefix": "na",
+      "prev_word": "",
+      "expected_indices": [
+        400,
+        525,
+        1631,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "name",
+        "named",
+        "nature",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:NAME",
+        "WIN:NAMED",
+        "ZM:NATURE",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "nam",
+      "prev_word": "",
+      "expected_indices": [
+        400,
+        525,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "name",
+        "named",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:NAME",
+        "WIN:NAMED",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "name",
+      "prev_word": "",
+      "expected_indices": [
+        400,
+        525,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "name",
+        "named",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:NAME",
+        "WIN:NAMED",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "no",
+      "prev_word": "",
+      "expected_indices": [
+        41,
+        93,
+        245,
+        262,
+        270
+      ],
+      "expected_words": [
+        "now",
+        "not",
+        "nora",
+        "notebook",
+        "notebooks"
+      ],
+      "bar_labels": [
+        "Y=:NOW",
+        "WIN:NOT",
+        "ZM:NORA",
+        "TRC:NOTEBO",
+        "GRF:NOTEBO"
+      ]
+    },
+    {
+      "prefix": "nor",
+      "prev_word": "",
+      "expected_indices": [
+        245,
+        750,
+        1199,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "nora",
+        "normal",
+        "norway",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:NORA",
+        "WIN:NORMAL",
+        "ZM:NORWAY",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "norm",
+      "prev_word": "",
+      "expected_indices": [
+        750,
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "normal",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:NORMAL",
+        "WIN:-",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "a",
+      "prev_word": "",
+      "expected_indices": [
+        4,
+        6,
+        14,
+        35,
+        40
+      ],
+      "expected_words": [
+        "a",
+        "and",
+        "are",
+        "add",
+        "at"
+      ],
+      "bar_labels": [
+        "Y=:A",
+        "WIN:AND",
+        "ZM:ARE",
+        "TRC:ADD",
+        "GRF:AT"
+      ]
+    },
+    {
+      "prefix": "an",
+      "prev_word": "",
+      "expected_indices": [
+        6,
+        216,
+        341,
+        610,
+        633
+      ],
+      "expected_words": [
+        "and",
+        "an",
+        "angle",
+        "animal",
+        "antiderivative"
+      ],
+      "bar_labels": [
+        "Y=:AND",
+        "WIN:AN",
+        "ZM:ANGLE",
+        "TRC:ANIMAL",
+        "GRF:ANTIDE"
+      ]
+    },
+    {
+      "prefix": "ar",
+      "prev_word": "",
+      "expected_indices": [
+        14,
+        50,
+        358,
+        359,
+        360
+      ],
+      "expected_words": [
+        "are",
+        "area",
+        "arccos",
+        "arcsin",
+        "arctan"
+      ],
+      "bar_labels": [
+        "Y=:ARE",
+        "WIN:AREA",
+        "ZM:ARCCOS",
+        "TRC:ARCSIN",
+        "GRF:ARCTAN"
+      ]
+    },
+    {
+      "prefix": "are",
+      "prev_word": "",
+      "expected_indices": [
+        14,
+        50,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "are",
+        "area",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:ARE",
+        "WIN:AREA",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "b",
+      "prev_word": "",
+      "expected_indices": [
+        21,
+        80,
+        151,
+        157,
+        159
+      ],
+      "expected_words": [
+        "by",
+        "books",
+        "beads",
+        "book",
+        "bag"
+      ],
+      "bar_labels": [
+        "Y=:BY",
+        "WIN:BOOKS",
+        "ZM:BEADS",
+        "TRC:BOOK",
+        "GRF:BAG"
+      ]
+    },
+    {
+      "prefix": "bo",
+      "prev_word": "",
+      "expected_indices": [
+        80,
+        157,
+        163,
+        178,
+        190
+      ],
+      "expected_words": [
+        "books",
+        "book",
+        "box",
+        "both",
+        "bought"
+      ],
+      "bar_labels": [
+        "Y=:BOOKS",
+        "WIN:BOOK",
+        "ZM:BOX",
+        "TRC:BOTH",
+        "GRF:BOUGHT"
+      ]
+    },
+    {
+      "prefix": "bi",
+      "prev_word": "",
+      "expected_indices": [
+        274,
+        436,
+        575,
+        681,
+        760
+      ],
+      "expected_words": [
+        "bill",
+        "biggest",
+        "big",
+        "bird",
+        "birthday"
+      ],
+      "bar_labels": [
+        "Y=:BILL",
+        "WIN:BIGGES",
+        "ZM:BIG",
+        "TRC:BIRD",
+        "GRF:BIRTHD"
+      ]
+    },
+    {
+      "prefix": "bir",
+      "prev_word": "",
+      "expected_indices": [
+        681,
+        760,
+        1362,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "bird",
+        "birthday",
+        "birds",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:BIRD",
+        "WIN:BIRTHD",
+        "ZM:BIRDS",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "c",
+      "prev_word": "",
+      "expected_indices": [
+        20,
+        30,
+        49,
+        65,
+        74
+      ],
+      "expected_words": [
+        "cost",
+        "convert",
+        "cm",
+        "costs",
+        "can"
+      ],
+      "bar_labels": [
+        "Y=:COST",
+        "WIN:CONVER",
+        "ZM:CM",
+        "TRC:COSTS",
+        "GRF:CAN"
+      ]
+    },
+    {
+      "prefix": "ca",
+      "prev_word": "",
+      "expected_indices": [
+        74,
+        92,
+        166,
+        222,
+        450
+      ],
+      "expected_words": [
+        "can",
+        "calculate",
+        "cards",
+        "car",
+        "calculator"
+      ],
+      "bar_labels": [
+        "Y=:CAN",
+        "WIN:CALCUL",
+        "ZM:CARDS",
+        "TRC:CAR",
+        "GRF:CALCUL"
+      ]
+    },
+    {
+      "prefix": "cal",
+      "prev_word": "",
+      "expected_indices": [
+        92,
+        450,
+        505,
+        754,
+        1468
+      ],
+      "expected_words": [
+        "calculate",
+        "calculator",
+        "call",
+        "called",
+        "calm"
+      ],
+      "bar_labels": [
+        "Y=:CALCUL",
+        "WIN:CALCUL",
+        "ZM:CALL",
+        "TRC:CALLED",
+        "GRF:CALM"
+      ]
+    },
+    {
+      "prefix": "can",
+      "prev_word": "",
+      "expected_indices": [
+        74,
+        1247,
+        1252,
+        1311,
+        1591
+      ],
+      "expected_words": [
+        "can",
+        "candy",
+        "cannot",
+        "canada",
+        "canvas"
+      ],
+      "bar_labels": [
+        "Y=:CAN",
+        "WIN:CANDY",
+        "ZM:CANNOT",
+        "TRC:CANADA",
+        "GRF:CANVAS"
+      ]
+    },
+    {
+      "prefix": "co",
+      "prev_word": "",
+      "expected_indices": [
+        20,
+        30,
+        65,
+        122,
+        153
+      ],
+      "expected_words": [
+        "cost",
+        "convert",
+        "costs",
+        "cookies",
+        "coins"
+      ],
+      "bar_labels": [
+        "Y=:COST",
+        "WIN:CONVER",
+        "ZM:COSTS",
+        "TRC:COOKIE",
+        "GRF:COINS"
+      ]
+    },
+    {
+      "prefix": "con",
+      "prev_word": "",
+      "expected_indices": [
+        30,
+        352,
+        453,
+        999,
+        1211
+      ],
+      "expected_words": [
+        "convert",
+        "cone",
+        "consecutive",
+        "confused",
+        "connection"
+      ],
+      "bar_labels": [
+        "Y=:CONVER",
+        "WIN:CONE",
+        "ZM:CONSEC",
+        "TRC:CONFUS",
+        "GRF:CONNEC"
+      ]
+    },
+    {
+      "prefix": "d",
+      "prev_word": "",
+      "expected_indices": [
+        18,
+        43,
+        58,
+        82,
+        91
+      ],
+      "expected_words": [
+        "dollars",
+        "divided",
+        "does",
+        "doubled",
+        "difference"
+      ],
+      "bar_labels": [
+        "Y=:DOLLAR",
+        "WIN:DIVIDE",
+        "ZM:DOES",
+        "TRC:DOUBLE",
+        "GRF:DIFFER"
+      ]
+    },
+    {
+      "prefix": "do",
+      "prev_word": "",
+      "expected_indices": [
+        18,
+        58,
+        82,
+        103,
+        104
+      ],
+      "expected_words": [
+        "dollars",
+        "does",
+        "doubled",
+        "dollar",
+        "do"
+      ],
+      "bar_labels": [
+        "Y=:DOLLAR",
+        "WIN:DOES",
+        "ZM:DOUBLE",
+        "TRC:DOLLAR",
+        "GRF:DO"
+      ]
+    },
+    {
+      "prefix": "de",
+      "prev_word": "",
+      "expected_indices": [
+        131,
+        243,
+        294,
+        296,
+        314
+      ],
+      "expected_words": [
+        "decimal",
+        "degrees",
+        "determinant",
+        "deviation",
+        "derivative"
+      ],
+      "bar_labels": [
+        "Y=:DECIMA",
+        "WIN:DEGREE",
+        "ZM:DETERM",
+        "TRC:DEVIAT",
+        "GRF:DERIVA"
+      ]
+    },
+    {
+      "prefix": "det",
+      "prev_word": "",
+      "expected_indices": [
+        294,
+        451,
+        1280,
+        1838,
+        65535
+      ],
+      "expected_words": [
+        "determinant",
+        "det",
+        "determined",
+        "determination",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:DETERM",
+        "WIN:DET",
+        "ZM:DETERM",
+        "TRC:DETERM",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "deta",
+      "prev_word": "",
+      "expected_indices": [
+        65535,
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:-",
+        "WIN:-",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "e",
+      "prev_word": "",
+      "expected_indices": [
+        28,
+        51,
+        85,
+        96,
+        162
+      ],
+      "expected_words": [
+        "each",
+        "equals",
+        "expand",
+        "evaluate",
+        "evenly"
+      ],
+      "bar_labels": [
+        "Y=:EACH",
+        "WIN:EQUALS",
+        "ZM:EXPAND",
+        "TRC:EVALUA",
+        "GRF:EVENLY"
+      ]
+    },
+    {
+      "prefix": "ex",
+      "prev_word": "",
+      "expected_indices": [
+        85,
+        369,
+        370,
+        694,
+        697
+      ],
+      "expected_words": [
+        "expand",
+        "exponent",
+        "exponential",
+        "explain",
+        "exactly"
+      ],
+      "bar_labels": [
+        "Y=:EXPAND",
+        "WIN:EXPONE",
+        "ZM:EXPONE",
+        "TRC:EXPLAI",
+        "GRF:EXACTL"
+      ]
+    },
+    {
+      "prefix": "exp",
+      "prev_word": "",
+      "expected_indices": [
+        85,
+        369,
+        370,
+        694,
+        969
+      ],
+      "expected_words": [
+        "expand",
+        "exponent",
+        "exponential",
+        "explain",
+        "explore"
+      ],
+      "bar_labels": [
+        "Y=:EXPAND",
+        "WIN:EXPONE",
+        "ZM:EXPONE",
+        "TRC:EXPLAI",
+        "GRF:EXPLOR"
+      ]
+    },
+    {
+      "prefix": "f",
+      "prev_word": "",
+      "expected_indices": [
+        13,
+        32,
+        36,
+        42,
+        54
+      ],
+      "expected_words": [
+        "find",
+        "feet",
+        "for",
+        "from",
+        "factor"
+      ],
+      "bar_labels": [
+        "Y=:FIND",
+        "WIN:FEET",
+        "ZM:FOR",
+        "TRC:FROM",
+        "GRF:FACTOR"
+      ]
+    },
+    {
+      "prefix": "fi",
+      "prev_word": "",
+      "expected_indices": [
+        13,
+        107,
+        217,
+        413,
+        485
+      ],
+      "expected_words": [
+        "find",
+        "first",
+        "finds",
+        "fish",
+        "field"
+      ],
+      "bar_labels": [
+        "Y=:FIND",
+        "WIN:FIRST",
+        "ZM:FINDS",
+        "TRC:FISH",
+        "GRF:FIELD"
+      ]
+    },
+    {
+      "prefix": "fo",
+      "prev_word": "",
+      "expected_indices": [
+        36,
+        438,
+        676,
+        718,
+        846
+      ],
+      "expected_words": [
+        "for",
+        "found",
+        "forest",
+        "food",
+        "fox"
+      ],
+      "bar_labels": [
+        "Y=:FOR",
+        "WIN:FOUND",
+        "ZM:FOREST",
+        "TRC:FOOD",
+        "GRF:FOX"
+      ]
+    },
+    {
+      "prefix": "fr",
+      "prev_word": "",
+      "expected_indices": [
+        42,
+        371,
+        462,
+        502,
+        632
+      ],
+      "expected_words": [
+        "from",
+        "fraction",
+        "friend",
+        "friends",
+        "friday"
+      ],
+      "bar_labels": [
+        "Y=:FROM",
+        "WIN:FRACTI",
+        "ZM:FRIEND",
+        "TRC:FRIEND",
+        "GRF:FRIDAY"
+      ]
+    },
+    {
+      "prefix": "g",
+      "prev_word": "",
+      "expected_indices": [
+        105,
+        126,
+        142,
+        156,
+        160
+      ],
+      "expected_words": [
+        "grams",
+        "good",
+        "gcd",
+        "goes",
+        "get"
+      ],
+      "bar_labels": [
+        "Y=:GRAMS",
+        "WIN:GOOD",
+        "ZM:GCD",
+        "TRC:GOES",
+        "GRF:GET"
+      ]
+    },
+    {
+      "prefix": "gi",
+      "prev_word": "",
+      "expected_indices": [
+        200,
+        201,
+        423,
+        460,
+        661
+      ],
+      "expected_words": [
+        "gigabyte",
+        "gigabytes",
+        "gives",
+        "girl",
+        "give"
+      ],
+      "bar_labels": [
+        "Y=:GIGABY",
+        "WIN:GIGABY",
+        "ZM:GIVES",
+        "TRC:GIRL",
+        "GRF:GIVE"
+      ]
+    },
+    {
+      "prefix": "go",
+      "prev_word": "",
+      "expected_indices": [
+        126,
+        156,
+        168,
+        491,
+        782
+      ],
+      "expected_words": [
+        "good",
+        "goes",
+        "go",
+        "got",
+        "goodbye"
+      ],
+      "bar_labels": [
+        "Y=:GOOD",
+        "WIN:GOES",
+        "ZM:GO",
+        "TRC:GOT",
+        "GRF:GOODBY"
+      ]
+    },
+    {
+      "prefix": "gr",
+      "prev_word": "",
+      "expected_indices": [
+        105,
+        307,
+        373,
+        497,
+        562
+      ],
+      "expected_words": [
+        "grams",
+        "greatest",
+        "graph",
+        "greetings",
+        "great"
+      ],
+      "bar_labels": [
+        "Y=:GRAMS",
+        "WIN:GREATE",
+        "ZM:GRAPH",
+        "TRC:GREETI",
+        "GRF:GREAT"
+      ]
+    },
+    {
+      "prefix": "i",
+      "prev_word": "",
+      "expected_indices": [
+        0,
+        12,
+        24,
+        27,
+        39
+      ],
+      "expected_words": [
+        "is",
+        "in",
+        "it",
+        "i",
+        "its"
+      ],
+      "bar_labels": [
+        "Y=:IS",
+        "WIN:IN",
+        "ZM:IT",
+        "TRC:I",
+        "GRF:ITS"
+      ]
+    },
+    {
+      "prefix": "in",
+      "prev_word": "",
+      "expected_indices": [
+        12,
+        47,
+        72,
+        89,
+        185
+      ],
+      "expected_words": [
+        "in",
+        "inches",
+        "integrate",
+        "into",
+        "integral"
+      ],
+      "bar_labels": [
+        "Y=:IN",
+        "WIN:INCHES",
+        "ZM:INTEGR",
+        "TRC:INTO",
+        "GRF:INTEGR"
+      ]
+    },
+    {
+      "prefix": "is",
+      "prev_word": "",
+      "expected_indices": [
+        0,
+        981,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "is",
+        "island",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:IS",
+        "WIN:ISLAND",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "ic",
+      "prev_word": "",
+      "expected_indices": [
+        795,
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "expected_words": [
+        "ice",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bar_labels": [
+        "Y=:ICE",
+        "WIN:-",
+        "ZM:-",
+        "TRC:-",
+        "GRF:-"
+      ]
+    },
+    {
+      "prefix": "j",
+      "prev_word": "",
+      "expected_indices": [
+        213,
+        228,
+        272,
+        406,
+        449
+      ],
+      "expected_words": [
+        "juices",
+        "jon",
+        "jacket",
+        "jug",
+        "just"
+      ],
+      "bar_labels": [
+        "Y=:JUICES",
+        "WIN:JON",
+        "ZM:JACKET",
+        "TRC:JUG",
+        "GRF:JUST"
+      ]
+    },
+    {
+      "prefix": "ju",
+      "prev_word": "",
+      "expected_indices": [
+        213,
+        406,
+        449,
+        923,
+        2029
+      ],
+      "expected_words": [
+        "juices",
+        "jug",
+        "just",
+        "jumped",
+        "jump"
+      ],
+      "bar_labels": [
+        "Y=:JUICES",
+        "WIN:JUG",
+        "ZM:JUST",
+        "TRC:JUMPED",
+        "GRF:JUMP"
+      ]
+    },
+    {
+      "prefix": "k",
+      "prev_word": "",
+      "expected_indices": [
+        127,
+        144,
+        146,
+        147,
+        275
+      ],
+      "expected_words": [
+        "kilograms",
+        "kelvin",
+        "kilometers",
+        "kph",
+        "kai"
+      ],
+      "bar_labels": [
+        "Y=:KILOGR",
+        "WIN:KELVIN",
+        "ZM:KILOME",
+        "TRC:KPH",
+        "GRF:KAI"
+      ]
+    },
+    {
+      "prefix": "kn",
+      "prev_word": "",
+      "expected_indices": [
+        590,
+        629,
+        721,
+        1303,
+        1681
+      ],
+      "expected_words": [
+        "knew",
+        "knowing",
+        "know",
+        "known",
+        "knight"
+      ],
+      "bar_labels": [
+        "Y=:KNEW",
+        "WIN:KNOWIN",
+        "ZM:KNOW",
+        "TRC:KNOWN",
+        "GRF:KNIGHT"
+      ]
+    },
+    {
+      "prefix": "l",
+      "prev_word": "",
+      "expected_indices": [
+        57,
+        116,
+        118,
+        135,
+        183
+      ],
+      "expected_words": [
+        "long",
+        "length",
+        "liters",
+        "lcm",
+        "leo"
+      ],
+      "bar_labels": [
+        "Y=:LONG",
+        "WIN:LENGTH",
+        "ZM:LITERS",
+        "TRC:LCM",
+        "GRF:LEO"
+      ]
+    },
+    {
+      "prefix": "li",
+      "prev_word": "",
+      "expected_indices": [
+        118,
+        281,
+        304,
+        351,
+        355
+      ],
+      "expected_words": [
+        "liters",
+        "like",
+        "line",
+        "limit",
+        "linear"
+      ],
+      "bar_labels": [
+        "Y=:LITERS",
+        "WIN:LIKE",
+        "ZM:LINE",
+        "TRC:LIMIT",
+        "GRF:LINEAR"
+      ]
+    },
+    {
+      "prefix": "lo",
+      "prev_word": "",
+      "expected_indices": [
+        57,
+        253,
+        376,
+        456,
+        493
+      ],
+      "expected_words": [
+        "long",
+        "log",
+        "logarithm",
+        "lowest",
+        "looked"
+      ],
+      "bar_labels": [
+        "Y=:LONG",
+        "WIN:LOG",
+        "ZM:LOGARI",
+        "TRC:LOWEST",
+        "GRF:LOOKED"
+      ]
+    },
+    {
+      "prefix": "o",
+      "prev_word": "",
+      "expected_indices": [
+        7,
+        38,
+        83,
+        120,
+        139
+      ],
+      "expected_words": [
+        "of",
+        "one",
+        "old",
+        "on",
+        "out"
+      ],
+      "bar_labels": [
+        "Y=:OF",
+        "WIN:ONE",
+        "ZM:OLD",
+        "TRC:ON",
+        "GRF:OUT"
+      ]
+    },
+    {
+      "prefix": "on",
+      "prev_word": "",
+      "expected_indices": [
+        38,
+        120,
+        713,
+        716,
+        1463
+      ],
+      "expected_words": [
+        "one",
+        "on",
+        "only",
+        "once",
+        "onto"
+      ],
+      "bar_labels": [
+        "Y=:ONE",
+        "WIN:ON",
+        "ZM:ONLY",
+        "TRC:ONCE",
+        "GRF:ONTO"
+      ]
+    },
+    {
+      "prefix": "p",
+      "prev_word": "",
+      "expected_indices": [
+        17,
+        26,
+        29,
+        53,
+        78
+      ],
+      "expected_words": [
+        "plus",
+        "packs",
+        "pack",
+        "pens",
+        "pencils"
+      ],
+      "bar_labels": [
+        "Y=:PLUS",
+        "WIN:PACKS",
+        "ZM:PACK",
+        "TRC:PENS",
+        "GRF:PENCIL"
+      ]
+    },
+    {
+      "prefix": "pl",
+      "prev_word": "",
+      "expected_indices": [
+        17,
+        195,
+        205,
+        225,
+        353
+      ],
+      "expected_words": [
+        "plus",
+        "plan",
+        "please",
+        "places",
+        "plot"
+      ],
+      "bar_labels": [
+        "Y=:PLUS",
+        "WIN:PLAN",
+        "ZM:PLEASE",
+        "TRC:PLACES",
+        "GRF:PLOT"
+      ]
+    },
+    {
+      "prefix": "r",
+      "prev_word": "",
+      "expected_indices": [
+        71,
+        97,
+        106,
+        141,
+        175
+      ],
+      "expected_words": [
+        "rectangle",
+        "root",
+        "radius",
+        "remainder",
+        "round"
+      ],
+      "bar_labels": [
+        "Y=:RECTAN",
+        "WIN:ROOT",
+        "ZM:RADIUS",
+        "TRC:REMAIN",
+        "GRF:ROUND"
+      ]
+    },
+    {
+      "prefix": "re",
+      "prev_word": "",
+      "expected_indices": [
+        71,
+        141,
+        266,
+        520,
+        572
+      ],
+      "expected_words": [
+        "rectangle",
+        "remainder",
+        "reads",
+        "remember",
+        "realized"
+      ],
+      "bar_labels": [
+        "Y=:RECTAN",
+        "WIN:REMAIN",
+        "ZM:READS",
+        "TRC:REMEMB",
+        "GRF:REALIZ"
+      ]
+    },
+    {
+      "prefix": "z",
+      "prev_word": "",
+      "expected_indices": [
+        196,
+        223,
+        329,
+        1517,
+        2064
+      ],
+      "expected_words": [
+        "zoe",
+        "z",
+        "zero",
+        "zane",
+        "zoomed"
+      ],
+      "bar_labels": [
+        "Y=:ZOE",
+        "WIN:Z",
+        "ZM:ZERO",
+        "TRC:ZANE",
+        "GRF:ZOOMED"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "what",
+      "expected_indices": [
+        0,
+        14,
+        58,
+        60,
+        13
+      ],
+      "expected_words": [
+        "is",
+        "are",
+        "does",
+        "was",
+        "find"
+      ],
+      "bar_labels": [
+        "Y=:IS",
+        "WIN:ARE",
+        "ZM:DOES",
+        "TRC:WAS",
+        "GRF:FIND"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "how",
+      "expected_indices": [
+        9,
+        46,
+        180,
+        83,
+        57
+      ],
+      "expected_words": [
+        "many",
+        "much",
+        "far",
+        "old",
+        "long"
+      ],
+      "bar_labels": [
+        "Y=:MANY",
+        "WIN:MUCH",
+        "ZM:FAR",
+        "TRC:OLD",
+        "GRF:LONG"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "my",
+      "expected_indices": [
+        338,
+        400,
+        546,
+        606,
+        327
+      ],
+      "expected_words": [
+        "favorite",
+        "name",
+        "last",
+        "locker",
+        "th"
+      ],
+      "bar_labels": [
+        "Y=:FAVORI",
+        "WIN:NAME",
+        "ZM:LAST",
+        "TRC:LOCKER",
+        "GRF:TH"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "name",
+      "expected_indices": [
+        0,
+        60,
+        6,
+        1197,
+        409
+      ],
+      "expected_words": [
+        "is",
+        "was",
+        "and",
+        "mira",
+        "today"
+      ],
+      "bar_labels": [
+        "Y=:IS",
+        "WIN:WAS",
+        "ZM:AND",
+        "TRC:MIRA",
+        "GRF:TODAY"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "is",
+      "expected_indices": [
+        2,
+        11,
+        3,
+        13,
+        17
+      ],
+      "expected_words": [
+        "the",
+        "that",
+        "what",
+        "find",
+        "plus"
+      ],
+      "bar_labels": [
+        "Y=:THE",
+        "WIN:THAT",
+        "ZM:WHAT",
+        "TRC:FIND",
+        "GRF:PLUS"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "talk",
+      "expected_indices": [
+        10,
+        639,
+        409,
+        578,
+        6
+      ],
+      "expected_words": [
+        "to",
+        "soon",
+        "today",
+        "right",
+        "and"
+      ],
+      "bar_labels": [
+        "Y=:TO",
+        "WIN:SOON",
+        "ZM:TODAY",
+        "TRC:RIGHT",
+        "GRF:AND"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "use",
+      "expected_indices": [
+        701,
+        750,
+        577,
+        2,
+        24
+      ],
+      "expected_words": [
+        "ste",
+        "normal",
+        "garden",
+        "the",
+        "it"
+      ],
+      "bar_labels": [
+        "Y=:STE",
+        "WIN:NORMAL",
+        "ZM:GARDEN",
+        "TRC:THE",
+        "GRF:IT"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "more",
+      "expected_indices": [
+        59,
+        5,
+        455,
+        651,
+        110
+      ],
+      "expected_words": [
+        "than",
+        "how",
+        "time",
+        "fun",
+        "she"
+      ],
+      "bar_labels": [
+        "Y=:THAN",
+        "WIN:HOW",
+        "ZM:TIME",
+        "TRC:FUN",
+        "GRF:SHE"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "the",
+      "expected_indices": [
+        8,
+        44,
+        75,
+        50,
+        25
+      ],
+      "expected_words": [
+        "number",
+        "sum",
+        "total",
+        "area",
+        "numbers"
+      ],
+      "bar_labels": [
+        "Y=:NUMBER",
+        "WIN:SUM",
+        "ZM:TOTAL",
+        "TRC:AREA",
+        "GRF:NUMBER"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "a",
+      "expected_indices": [
+        8,
+        29,
+        71,
+        103,
+        102
+      ],
+      "expected_words": [
+        "number",
+        "pack",
+        "rectangle",
+        "dollar",
+        "circle"
+      ],
+      "bar_labels": [
+        "Y=:NUMBER",
+        "WIN:PACK",
+        "ZM:RECTAN",
+        "TRC:DOLLAR",
+        "GRF:CIRCLE"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "in",
+      "expected_indices": [
+        26,
+        119,
+        32,
+        47,
+        28
+      ],
+      "expected_words": [
+        "packs",
+        "all",
+        "feet",
+        "inches",
+        "each"
+      ],
+      "bar_labels": [
+        "Y=:PACKS",
+        "WIN:ALL",
+        "ZM:FEET",
+        "TRC:INCHES",
+        "GRF:EACH"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "to",
+      "expected_indices": [
+        6,
+        11,
+        32,
+        2,
+        4
+      ],
+      "expected_words": [
+        "and",
+        "that",
+        "feet",
+        "the",
+        "a"
+      ],
+      "bar_labels": [
+        "Y=:AND",
+        "WIN:THAT",
+        "ZM:FEET",
+        "TRC:THE",
+        "GRF:A"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "can",
+      "expected_indices": [
+        48,
+        505,
+        481,
+        104,
+        607
+      ],
+      "expected_words": [
+        "you",
+        "call",
+        "we",
+        "do",
+        "t"
+      ],
+      "bar_labels": [
+        "Y=:YOU",
+        "WIN:CALL",
+        "ZM:WE",
+        "TRC:DO",
+        "GRF:T"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "do",
+      "expected_indices": [
+        270,
+        48,
+        33,
+        27,
+        184
+      ],
+      "expected_words": [
+        "notebooks",
+        "you",
+        "they",
+        "i",
+        "bags"
+      ],
+      "bar_labels": [
+        "Y=:NOTEBO",
+        "WIN:YOU",
+        "ZM:THEY",
+        "TRC:I",
+        "GRF:BAGS"
+      ]
+    },
+    {
+      "prefix": "",
+      "prev_word": "",
+      "expected_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected_words": [
+        "is",
+        "x",
+        "the",
+        "what",
+        "a"
+      ],
+      "bar_labels": [
+        "Y=:IS",
+        "WIN:X",
+        "ZM:THE",
+        "TRC:WHAT",
+        "GRF:A"
+      ]
+    }
+  ]
+}

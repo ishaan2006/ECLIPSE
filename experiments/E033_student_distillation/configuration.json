@@ -1,0 +1,121 @@
+{
+  "experiment_id": "E033_student_distillation",
+  "label": "[host]",
+  "seed": 20261112,
+  "device": "mps",
+  "student_config": {
+    "vocab_size": 1024,
+    "width": 256,
+    "num_layers": 6,
+    "layer_types": [
+      "mingru",
+      "mingru",
+      "mingru",
+      "attn",
+      "mingru",
+      "mingru"
+    ],
+    "kv_dim": 64,
+    "expert_hidden": 256,
+    "expert_count": 4,
+    "top_k_mask": 32,
+    "shared_anchor_units": 0,
+    "per_layer_embeddings": false,
+    "per_layer_emb_dim": 32,
+    "use_copy_operator": true,
+    "class_factored_head": true,
+    "qat": true,
+    "max_seq_len": 128
+  },
+  "parameter_count": 4405760,
+  "teacher_checkpoint": "/Users/ishaandixit/TIG1/build/S3-T18/teacher_chat.pt",
+  "warmstart_checkpoint": "/Users/ishaandixit/TIG1/build/S3-T17/winner_checkpoint.pt",
+  "output_checkpoint": "/Users/ishaandixit/TIG1/build/S3-T19/student_best.pt",
+  "iterations": 300,
+  "batch_size": 16,
+  "history": [
+    {
+      "iteration": 0,
+      "train_total_loss": 1.592,
+      "train_ce_loss": 1.592,
+      "train_kl_loss": 0.0,
+      "eval_bot_loss": 1.592,
+      "story_val_loss": 4.0999,
+      "shifts_frozen": 0,
+      "elapsed_sec": 3.77
+    },
+    {
+      "iteration": 60,
+      "train_total_loss": 2.1937,
+      "train_ce_loss": 2.3707,
+      "train_kl_loss": 2.0167,
+      "eval_bot_loss": 1.8336,
+      "story_val_loss": 4.3975,
+      "shifts_frozen": 0,
+      "elapsed_sec": 24.35
+    },
+    {
+      "iteration": 120,
+      "train_total_loss": 1.6578,
+      "train_ce_loss": 1.7767,
+      "train_kl_loss": 1.539,
+      "eval_bot_loss": 1.6954,
+      "story_val_loss": 4.3723,
+      "shifts_frozen": 0,
+      "elapsed_sec": 44.78
+    },
+    {
+      "iteration": 180,
+      "train_total_loss": 1.267,
+      "train_ce_loss": 1.3873,
+      "train_kl_loss": 1.1468,
+      "eval_bot_loss": 1.6013,
+      "story_val_loss": 4.301,
+      "shifts_frozen": 1,
+      "elapsed_sec": 65.34
+    },
+    {
+      "iteration": 240,
+      "train_total_loss": 1.101,
+      "train_ce_loss": 1.2642,
+      "train_kl_loss": 0.9379,
+      "eval_bot_loss": 1.5297,
+      "story_val_loss": 4.2624,
+      "shifts_frozen": 1,
+      "elapsed_sec": 85.3
+    },
+    {
+      "iteration": 300,
+      "train_total_loss": 0.9472,
+      "train_ce_loss": 1.0648,
+      "train_kl_loss": 0.8296,
+      "eval_bot_loss": 1.4661,
+      "story_val_loss": 4.243,
+      "shifts_frozen": 1,
+      "elapsed_sec": 105.33
+    }
+  ],
+  "summary": {
+    "status": "done",
+    "device": "mps",
+    "parameter_count": 4405760,
+    "iterations": 300,
+    "batch_size": 16,
+    "initial_bot_token_loss": 1.592,
+    "best_bot_token_loss": 1.4661,
+    "story_validation_loss": 4.243,
+    "free_metrics": {
+      "end_of_reply_rate": 0.9333,
+      "repetition_4gram_rate": 0.0667,
+      "name_recall_rate": 0.9167,
+      "calc_syntax_valid_rate": 0.0,
+      "calc_answer_accuracy": 0.0,
+      "ste_mean_words_per_reply": 7.8649,
+      "ste_mean_words_per_sentence": 5.4459,
+      "normal_mean_words_per_reply": 9.0,
+      "normal_mean_words_per_sentence": 5.25
+    },
+    "elapsed_sec": 173.71,
+    "checkpoint": "/Users/ishaandixit/TIG1/build/S3-T19/student_best.pt"
+  }
+}

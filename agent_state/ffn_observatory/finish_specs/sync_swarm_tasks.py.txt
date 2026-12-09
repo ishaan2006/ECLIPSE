@@ -1,0 +1,20 @@
+"""Rebuild the FFX-* entries of SWARM_TASKS.json from tasks.py + mapping.json + dispatch.json + status.json (scratch)."""
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import tasks
+SP = sys.argv[1]
+mapping = json.load(open(SP + "/mapping.json")); disp = json.load(open(SP + "/dispatch.json"))
+try: status = json.load(open(SP + "/status.json"))
+except FileNotFoundError: status = {}
+p = "agent_state/ffn_observatory/SWARM_TASKS.json"
+d = json.load(open(p)); new = []
+for t in tasks.TASKS:
+    k = t["key"]; dd = disp.get(k)
+    new.append({"task_id": "FFX-" + k, "orca_task_id": mapping.get(k), "title": t["title"], "requirement_ids": t["ids"],
+                "depends_on": ["FFX-" + x for x in t["deps"]], "owned_paths": None if t.get("readonly") else t.get("may"),
+                "dispatch_id": dd["dispatch"] if dd else None, "agent": dd["agent"] if dd else None,
+                "branch": None if (not dd or t.get("readonly")) else t["name"],
+                "status": status.get(k, "dispatched" if dd else "pending"),
+                "note": "read-only truth pass" if t.get("readonly") else ""})
+d["tasks"] = [x for x in d["tasks"] if not str(x.get("task_id", "")).startswith("FFX-")] + new
+json.dump(d, open(p, "w"), indent=1)

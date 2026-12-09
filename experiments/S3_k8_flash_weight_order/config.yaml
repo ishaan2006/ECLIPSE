@@ -1,0 +1,54 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert TI-84 Plus CE flash memory & systems optimization engineer working on ECLIPSE.
+
+    Your goal is to optimize `pack_weights_for_flash(tensors)` to minimize `k8_ticks` (32,768 Hz timer ticks on the real OS 5.8.2 ROM in CEmu `[CEmu-ti84ce-os5.8.2]`) and `sectors_used` (64 KB sectors via `archive_sector_model.py`), while guaranteeing 100% `reload_ok` and `checksum_ok`.
+
+    ### Why the Seed is Slow (184,398 ticks = 5,627 ms, 11 sectors, 45 segments)
+    - `tensors` is passed in alphabetical `stage3.eclipse.json` order (`class_head`, `copy_gate`, `final_norm`, `mlps.0...`, `sequence_mixers.0...`, `token_embedding`), whereas inference reads tensors in `exec_order` (`token_embedding -> sequence_mixers.0 -> mlps.0 -> ... -> copy_gate`).
+    - The seed packs tensors in alphabetical order into 60,000-byte AppVars, so `read_plan` (which must be in `exec_order`) jumps back and forth between AppVars, triggers repeated `find_archived_appvar_payload()` (`chkFindSym`) lookups, crosses AppVar headers and 64 KB sector boundaries mid-tensor, and wastes ~5,500 bytes per 64 KB sector (`11` sectors instead of `10`!).
+    - Notice `MAX_APPVAR_BYTES = 65512` (each 64 KB flash sector is 65,536 bytes, and a TI-OS archived AppVar has an ~18-byte header, so an AppVar up to `65512` bytes fits in **1** sector!).
+    - To optimize:
+      1. **Sort `tensors` by `exec_order` BEFORE packing!** That guarantees all AppVars are read sequentially from `E8W00` -> `E8W01` -> ... with zero backwards jumps.
+      2. **Pack up to `65512` bytes per AppVar** (instead of `60000`) to maximize sector utilization and minimize total `num_appvars` and `sectors_used` (reducing `find_archived_appvar_payload` calls and sector crossings!).
+      3. **Avoid tiny sliver segments**: if a large tensor (65,536 B) is split or packed with shifts, keep segments clean and contiguous; pack consecutive `exec_order` tensors together into the same AppVar up to `65512` bytes so `num_segs` and `num_appvars` are both minimal!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

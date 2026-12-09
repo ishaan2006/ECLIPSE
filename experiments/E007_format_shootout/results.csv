@@ -1,0 +1,14 @@
+experiment_id,variant_name,value,measurement_source
+E007,logic_gate_network_byte_one_image,55614589,CEmu-standin-rom
+E007,logic_gate_network_bit_sliced_8_images,54725440,CEmu-standin-rom
+E007,logic_gate_network_bit_sliced_8_images,6840680,CEmu-standin-rom
+E007,logic_gate_network_byte_and_bit_sliced,0,CEmu-standin-rom
+E007,logic_gate_network_byte_and_bit_sliced,160000,host
+E007,low_bit_int8_control_test_accuracy_percent_host,98.00999760627747,host
+E007,low_bit_int4_test_accuracy_percent_host,96.4900016784668,host
+E007,low_bit_ternary_group128_test_accuracy_percent_host,95.81999778747559,host
+E007,low_bit_binary_test_accuracy_percent_host,92.33999848365784,host
+E007,low_bit_ternary_lut_mismatching_images_vs_direct_dot_product,0,host
+E007,low_bit_int4_weight_bytes_exact,10560,host
+E007,low_bit_ternary_group128_weight_bytes_exact,5280,host
+E007,low_bit_binary_weight_bytes_exact,2640,host

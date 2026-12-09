@@ -1,0 +1,14 @@
+{
+  "label": "[host]",
+  "rows_with_calc_span": 132,
+  "rows_total": 133,
+  "passing_rows": 76,
+  "failing_rows": 56,
+  "failing_rows_with_tf_error": 48,
+  "failing_rows_with_tf_error_fraction": 0.8571428571428571,
+  "passing_tf_expression_token_accuracy": 0.9815837937384899,
+  "failing_tf_expression_token_accuracy": 0.8336980306345734,
+  "passing_rows_with_tf_error": 10,
+  "P1_threshold_rows": 40,
+  "P2_threshold": 0.98
+}

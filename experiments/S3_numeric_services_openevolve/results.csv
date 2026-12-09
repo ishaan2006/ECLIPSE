@@ -1,0 +1,7 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+S3_numeric_services_openevolve,baseline_euclid_mod_gcd,binary_size,bytes,5387,host_build,1,,,,,27b0ba6,2026-11-18T05:13:11Z
+S3_numeric_services_openevolve,baseline_euclid_mod_gcd,host_cas_tests_passed,bool,1,host_clang,1,,,,,27b0ba6,2026-11-18T05:13:11Z
+S3_numeric_services_openevolve,best_binary_gcd_sonnet_iter3,binary_size,bytes,5641,host_build,1,,,,,27b0ba6,2026-11-18T05:13:11Z
+S3_numeric_services_openevolve,best_binary_gcd_sonnet_iter3,host_cas_tests_passed,bool,1,host_clang,1,,,,,27b0ba6,2026-11-18T05:13:11Z
+S3_numeric_services_openevolve,sonnet_run_15_iterations,candidates_passing,count,14,host_clang,1,,,,,27b0ba6,2026-11-18T05:13:11Z
+S3_numeric_services_openevolve,sonnet_run_15_iterations,candidates_build_failed,count,1,host_build,1,,,,,27b0ba6,2026-11-18T05:13:11Z

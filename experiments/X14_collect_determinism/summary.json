@@ -1,0 +1,28 @@
+{
+  "falsified": false,
+  "label": "[host]",
+  "mps_vs_cpu": {
+    "differing_by_counter": {
+      "pre_mask_nonzero_count": 2
+    },
+    "differing_integer_entries": 2,
+    "float_nan_pattern_mismatches": 0,
+    "integer_counters_identical": false,
+    "max_relative_float_difference": 1.0822745081510226e-05,
+    "total_activation_count_a": 1075392,
+    "total_activation_count_b": 1075392,
+    "total_activation_count_difference": 0,
+    "total_activation_count_relative_difference": 0.0
+  },
+  "mps_vs_mps": {
+    "differing_by_counter": {},
+    "differing_integer_entries": 0,
+    "float_nan_pattern_mismatches": 0,
+    "integer_counters_identical": true,
+    "max_relative_float_difference": 0.0,
+    "total_activation_count_a": 1075392,
+    "total_activation_count_b": 1075392,
+    "total_activation_count_difference": 0,
+    "total_activation_count_relative_difference": 0.0
+  }
+}

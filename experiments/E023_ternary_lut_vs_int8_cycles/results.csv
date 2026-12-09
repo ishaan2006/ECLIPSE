@@ -1,0 +1,9 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E023,ternary_lut_s2lutop,layer_min_ticks_32k,ticks_32k,74275,CEmu-standin-rom,31,,74275,74276,,715fcce,2026-11-10T19:31:23Z
+E023,ternary_lut_s2lutop,layer_med_ticks_32k,ticks_32k,74275,CEmu-standin-rom,31,74275,74275,74276,,715fcce,2026-11-10T19:31:23Z
+E023,ternary_lut_s2lutop,layer_max_ticks_32k,ticks_32k,74276,CEmu-standin-rom,31,,74275,74276,,715fcce,2026-11-10T19:31:23Z
+E023,ternary_lut_s2lutop,mismatching_outputs_vs_host,count,0,CEmu-standin-rom,1,,,,,715fcce,2026-11-10T19:31:23Z
+E023,int8_zero_point_mlt_zpmlt,layer_min_ticks_32k,ticks_32k,14472,CEmu-standin-rom,31,,14472,14473,,715fcce,2026-11-10T19:31:23Z
+E023,int8_zero_point_mlt_zpmlt,layer_med_ticks_32k,ticks_32k,14472,CEmu-standin-rom,31,14472,14472,14473,,715fcce,2026-11-10T19:31:23Z
+E023,int8_zero_point_mlt_zpmlt,layer_max_ticks_32k,ticks_32k,14473,CEmu-standin-rom,31,,14472,14473,,715fcce,2026-11-10T19:31:23Z
+E023,int8_zero_point_mlt_zpmlt,mismatching_outputs_vs_host,count,0,CEmu-standin-rom,1,,,,,715fcce,2026-11-10T19:31:23Z

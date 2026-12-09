@@ -1,0 +1,20 @@
+{
+ "run_status": "COMPLETE",
+ "entries": {
+  "cmp_inf1_med": 7985829,
+  "cmp_inf1_min": 7985829,
+  "cmp_inf1_max": 7985829,
+  "cmp_inf1_ovh": 184,
+  "golden100_mism": 0,
+  "all1000_mism": 0,
+  "first_mism_idx": 1000,
+  "correct_1000": 96,
+  "logits_fnv1a32": 711050236
+ },
+ "rom_label": "CEmu-standin-rom",
+ "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+ "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+ "emulated_milliseconds_at_launch": 11000,
+ "emulated_milliseconds_at_finish": 188000,
+ "measurement_source": "CEmu-standin-rom"
+}

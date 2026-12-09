@@ -1,0 +1,14 @@
+{
+  "label": "[host]",
+  "metrics": {
+    "45_token_loss": 3.4243682534199587,
+    "story_loss": 3.9284032384554544,
+    "syntax_rate": 0.9774436090225563
+  },
+  "checks": {
+    "45_token_loss": "pass",
+    "story_loss": "pass",
+    "syntax_rate": "fail"
+  },
+  "syntax_split": "133 selection rows; protected 150-row eval not accessed"
+}

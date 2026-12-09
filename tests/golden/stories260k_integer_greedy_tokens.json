@@ -1,0 +1,1 @@
+{"description": "first 32 greedy tokens from BOS, integer reference v1 (Q16, int8 per-row weights)", "token_ids": [403, 407, 261, 378, 432, 383, 286, 261, 376, 298, 315, 421, 395, 317, 426, 338, 401, 396, 267, 337, 410, 408, 419, 292, 411, 322, 265, 282, 295, 433, 426, 385]}

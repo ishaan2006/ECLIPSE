@@ -1,0 +1,50 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 15000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert PyTorch MPS performance engineer optimizing the frozen 23M Llama teacher forward pass during Stage 3 student distillation.
+
+    Your goal is to minimize `median_ms` on MPS for `fast_teacher_forward(teacher, inp)` (`inp` shape `[16, 128]`), returning `torch.float32` logits with `KL(ref || cand) < 1e-4` (`parity_ok == 1.0`).
+
+    ### Ideas
+    - Use `with torch.inference_mode():` instead of `torch.no_grad()`.
+    - Use `torch.amp.autocast(device_type=inp.device.type, dtype=torch.float16)` (or `torch.bfloat16` if supported, checking `kl < 1e-4` and converting output `.float()`).
+    - Note: `teacher` is passed in dynamically (`TeacherSequenceWrapper`), so avoid mutating `teacher` weights permanently if multiple calls/tests expect float32 weights, OR test `autocast` which keeps weights in float32 and runs matmuls in fp16!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

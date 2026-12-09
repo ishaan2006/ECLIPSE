@@ -1,0 +1,6 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E010,mnist_mlp_256_64_64_10,selected_by_cost_model_cycles,cycles,13485088,CEmu-standin-rom (E006 plain C),0,,,,,e7943c0,2026-11-10T17:40:26Z
+E010,mnist_mlp_256_64_64_10,best_fixed_kernel_cycles,cycles,2961364,CEmu-standin-rom (E006 MLT asm),0,,,,,e7943c0,2026-11-10T17:40:26Z
+E010,mnist_mlp_256_64_64_10,selected_over_best_fixed_ratio,ratio,4.5537,derived,0,,,,,e7943c0,2026-11-10T17:40:26Z
+E010,mnist_mlp_256_64_64_10,cost_model_predicted_plain_c_cycles,cycles,13590688,model,0,,,,,e7943c0,2026-11-10T17:40:26Z
+E010,mnist_mlp_256_64_64_10,cost_model_error_on_plain_c_percent,percent,0.783,derived,0,,,,,e7943c0,2026-11-10T17:40:26Z

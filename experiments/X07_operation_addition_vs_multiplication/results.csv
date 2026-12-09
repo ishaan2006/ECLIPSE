@@ -1,0 +1,13 @@
+arm,layer,total_variation_add_vs_mul
+anecdote_pair,0,0.1988
+anecdote_pair,1,0.1103
+anecdote_pair,2,0.4289
+anecdote_pair,3,0.1125
+anecdote_pair,4,0.1255
+anecdote_pair,5,0.1001
+distribution_20pairs,0,0.0786
+distribution_20pairs,1,0.0825
+distribution_20pairs,2,0.2505
+distribution_20pairs,3,0.0683
+distribution_20pairs,4,0.1361
+distribution_20pairs,5,0.0854

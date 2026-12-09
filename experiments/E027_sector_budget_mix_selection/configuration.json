@@ -1,0 +1,7 @@
+{
+  "archive_limit": "42 sectors (E026, CEmu-standin-rom)",
+  "ticks_source": "experiments/E024_budget_constrained_kernel_choice/results.csv",
+  "rom": "eclipse_private/calculator.rom (stand-in, label CEmu-standin-rom)",
+  "emulator": "cemu-headless (CEmu 430510c build)",
+  "hardware_revision": "emulated, not measured"
+}

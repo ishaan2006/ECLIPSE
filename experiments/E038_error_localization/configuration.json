@@ -1,0 +1,26 @@
+{
+  "experiment_id": "E038",
+  "purpose": "measurement only; no training or weight changes",
+  "selection_split": {
+    "source": "datasets/stage3_chat/train/chat_train_45tok.jsonl",
+    "method": "split_selection_rows_out_of_training",
+    "fraction": 0.05,
+    "seed": 20261112,
+    "asserted_rows": 133
+  },
+  "checkpoints": {
+    "student": {
+      "path": "build/S3-T19b/student_best.pt",
+      "sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602"
+    },
+    "teacher": {
+      "path": "build/S3-T18b/teacher_chat.pt",
+      "sha256": "feeecf55463ff0c87fad50f65a77a86bbda10eadbf9f9055bace7898755d14b4"
+    }
+  },
+  "command": ".venv/bin/python train/run_e038_localization.py",
+  "measurements": "[host]",
+  "edit_commit": "f72b09d",
+  "arithmetic_eval_150_rows_loaded": false,
+  "training_performed": false
+}

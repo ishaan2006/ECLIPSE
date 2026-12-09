@@ -1,0 +1,40 @@
+{
+  "model_name": "mnist_int8_mlp",
+  "layer_sizes": [
+    256,
+    64,
+    64,
+    10
+  ],
+  "random_seed": 0,
+  "pretrain_epochs": 30,
+  "qat_epochs": 10,
+  "float_test_accuracy_percent_before_qat": 97.47999906539917,
+  "fake_quantized_test_accuracy_percent_after_qat": 98.00999760627747,
+  "integer_reference_test_accuracy_percent": 97.96000000000001,
+  "integer_minus_float_accuracy_points": 0.48000093460083804,
+  "hidden_activation_scales_real_per_uint8_step": [
+    0.01841913298064587,
+    0.030431594100652958
+  ],
+  "requantization": [
+    {
+      "multiplier_uint8": 157,
+      "shift_bits": 16,
+      "apply_relu": true,
+      "real_ratio_host_only": 0.002393535733199864
+    },
+    {
+      "multiplier_uint8": 182,
+      "shift_bits": 15,
+      "apply_relu": true,
+      "real_ratio_host_only": 0.005541469258992495
+    },
+    {}
+  ],
+  "golden_cases": 100,
+  "artifact_sha256": {
+    "mnist_int8_mlp.eclipse.json": "ac872d97880624476c98c697b61f1cfdfd4e3ab685462a28339045ca12f2feef",
+    "mnist_int8_mlp.eclipse.bin": "4de7c93f7d9f7f6a8f2235fc6018f2f85b168b1f822e224446b501f81d7e9a30"
+  }
+}

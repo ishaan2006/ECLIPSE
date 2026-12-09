@@ -1,0 +1,7 @@
+ECLIPSE Stage 3 overnight build. The owner is asleep: do not ask questions, do not ask for permission, do not wait for replies.
+
+Read AGENTS.md, then docs/STAGE3_CONTEXT.md, then docs/STAGE3_RUNBOOK.md. If agent_state/STAGE3_PROGRESS.md exists, read it and git log --oneline -15, and resume from there; otherwise start with task S3-T00.
+
+Work through the runbook task by task, running the three lanes in parallel (MPS training, Codex data generation, and your own CPU/CEmu work), decomposing large tasks, verifying each one to its required level, and committing locally after each one with no attribution lines and no push. Keep agent_state/STAGE3_PROGRESS.md and STAGE3_MORNING_REPORT.md current.
+
+Keep going until the runbook's stop condition (section 9) is met: every S3 task done, abandoned with a reason, or blocked on the physical calculator or the owner, with no background job left to run or start. If background jobs are still running, keep doing CPU work or wait in 15-minute sleeps and check them; that is not a reason to stop. Unless ECLIPSE_CODEX_LOOP=1 is set, do not end your turn before the stop condition. Before ending for any reason, run the runbook checkpoint (section 8).

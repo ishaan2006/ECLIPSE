@@ -1,0 +1,35 @@
+{
+  "experiment": "E024",
+  "task": "P4-T11.3",
+  "label": "host-CPU",
+  "checkpoint": "build/E016/none/student.pt",
+  "int8_matrix_names_in_mix": [
+    "layer0.w2",
+    "layer0.wk",
+    "layer0.wo",
+    "layer0.wq",
+    "layer0.wv",
+    "layer1.w2",
+    "layer1.wk",
+    "layer1.wv",
+    "layer2.w2",
+    "layer2.wk",
+    "layer2.wv",
+    "layer3.w2",
+    "layer3.wk",
+    "layer3.wv",
+    "layer4.wk",
+    "layer4.wv",
+    "layer5.wk",
+    "layer5.wv"
+  ],
+  "validation_loss_nats": {
+    "baseline_ternary_g128": 1.530351746082306,
+    "mix_int8_per_row_selected_set": 1.5303317606449127,
+    "fixed_int8_per_row_all_42": 1.5303506433963776
+  },
+  "requantization_error_relative_to_matrix_maximum": {
+    "max_over_matrices": 0.0038403142025586583,
+    "mean_over_matrices": 0.0031907452740479922
+  }
+}

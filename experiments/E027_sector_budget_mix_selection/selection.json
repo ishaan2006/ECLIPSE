@@ -1,0 +1,35 @@
+{
+  "experiment": "E027",
+  "task": "P4-T11.5.2",
+  "archive_limit_sectors": 42,
+  "labels": {
+    "ticks": "CEmu-standin-rom",
+    "per_token_total": "ESTIMATE"
+  },
+  "int8_matrices": [
+    "layer0_w2",
+    "layer0_wk",
+    "layer0_wo",
+    "layer0_wq",
+    "layer0_wv",
+    "layer1_w2",
+    "layer1_wk",
+    "layer1_wv",
+    "layer2_w2",
+    "layer2_wk",
+    "layer2_wv",
+    "layer3_w2",
+    "layer3_wk",
+    "layer3_wv",
+    "layer4_wk",
+    "layer4_wv",
+    "layer5_wk",
+    "layer5_wv"
+  ],
+  "int8_matrix_count": 18,
+  "int8_mac_share": 0.25,
+  "sectors_used_model": 42,
+  "lut_only_ticks_per_token_sum": 1901142,
+  "mix_ticks_per_token_sum": 1602700,
+  "mix_over_lut_only_ticks_ratio": 0.843
+}

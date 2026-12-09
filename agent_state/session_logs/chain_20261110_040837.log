@@ -1,0 +1,31 @@
+Warning: this sign-in ends between 2026-11-16 and 2026-11-19 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+Pass 5 is done, and the next pass has been launched in the background (`claude -p` pid 46882, log in `agent_state/session_logs/chain_20261110_042533.log`, chain depth 5).
+
+## What this pass finished
+
+The stories260K runtime (P3-T05.4) is done, with all five children verified in the headless emulator on the stand-in ROM (`CEmu-standin-rom`):
+
+- **P3-T05.4.1:** rmsnorm and int8 matmul, bit-exact on 4 cases.
+- **P3-T05.4.2:** rope, softmax, silu, and KV store, bit-exact on 16 cases.
+- **P3-T05.4.3:** host packer for the 83 IR tensors into 5 archived `LLW` AppVars, plus a generated layout header. Five host tests pass.
+- **P3-T05.4.4:** full forward pass (`LLAMAI`), bit-exact on 8 positions (0 of 8 × 512 logits mismatched).
+- **P3-T05.4.5:** the calculator decodes 32 greedy tokens from BOS. All 32 match the golden path, and all 32 per-position logit hashes match the host.
+
+Each emulator check has a negative control, and each was detected. Result: 3584 logit mismatches for the forward pass and 31 logit-hash mismatches for greedy. The first control I tried, a single-LSB weight flip, passed silently. Q16 rounding absorbed it, so I replaced it with a whole-tensor corruption.
+
+Main is at `2ee5b53`. The fast suite passes (65), and all 9 emulator tests pass.
+
+## Decisions I made (logged in DECISIONS.md)
+
+- **seq_len 64 on the calculator, not 128.** The static window is about 61 KB, and a 128-position KV cache is 80 KB. The reference keeps 128.
+- **Tables read in place from the archive** to keep static RAM inside the window.
+- **Shared AppVar helper.** Four copies were extracted into `tools/calculator_appvar_io.py` (DRY third-occurrence rule).
+- **Flat IR is validated by the packer,** not by `validate_eclipse_ir.py`, which expects a `layers` structure. Revisit when P4 compiles more than one model.
+
+## Stuck or not done
+
+- **Gate G3 is not passed.** Still needed: P3-T05.5 (text display), P3-T05.6 (timing and E020), P3-T01 to P3-T04 (experiments), P3-T06 (Bonsai, last, then delete downloads), and P3-T07.
+- **Device work is still only in the HUMAN_QUEUE** (H007, H008, H009). H010 for LLAMAI gets queued after P3-T05.6.
+- **Not yet measured:** static RAM usage for LLAMAI. The link succeeded, which means it fits, but the number is unmeasured.
+- **Unmet from earlier passes:** the float MLP accuracy target (97.48% against 98%) and the gate network accuracy (95.35% against 97%). Both are logged in DECISIONS.md.
+- **Tracked IR `.bin` files** (the MLP and gate-network blobs and golden vectors) are not forbidden by section 2. The manual's section 8.2 says checkpoints stay out of git, so I've flagged them for the P6 deletion pass.

@@ -1,0 +1,84 @@
+==== eclemu report ====
+CPU clock: 48.0 MHz | emulated time: 384.16 s | profiled cycles: 17668799995 (368.10 s)
+
+Stack high-water mark: SP=D1A1CA -> 1716 of 4096 bytes used (2380 bytes to spare)
+Deepest call chain:
+  #0 001CB0 ?
+  #1 D1D1EA _stage3_read_weight_row_impl
+  #2 D21187 _linear_dense
+  #3 D1F098 _execute_step_internal
+  #4 D1E97E _stage3_model_step
+  #5 D1B7AC _run_generation_turn
+  #6 D1B6CC _main
+  #7 D1A8D7 __start
+
+Watched symbols (time between successive entries):
+  _stage3_model_step           calls=2      avg=368.113 s  min=368.113 s  max=368.113 s
+  _execute_step_internal       calls=2      avg=368.113 s  min=368.113 s  max=368.113 s
+  _linear_dense                calls=29     avg=13.142 s  min=0.239 s  max=64.666 s
+
+Self time (cycles spent in the function body itself):
+       %          cycles       calls  function
+   70.8%     12510870804     1440384  __llmulu
+   10.1%      1778296542        7161  _stage3_read_weight_row_impl
+    7.0%      1236775713          29  _linear_dense
+    5.1%       909742906     1809303  __lmuls
+    1.9%       338034725     1447497  __lladd
+    1.7%       292918671     3595415  __lcmps
+    0.9%       158871998           2  _execute_step_internal
+    0.7%       123982271      892032  __bshru
+    0.2%        41083555       14326  __ldivu_lremu_common
+    0.2%        28672197        3211  __lldvrmu.hijack
+    0.1%        13147951       14349  _memcpy
+    0.1%        11892978       14326  _read_packed_bytes
+    0.1%        11505145       10604  __llshrs
+    0.1%         9257171       10598  _requant
+    0.0%         8756835       35480  __imuls
+    0.0%         4416042       10855  __llshl
+    0.0%         3689801      362046  _strcmp  [ROM]
+    0.0%         3241038        3137  _div_round
+    0.0%         2859385       35690  __frameset
+    0.0%         2305977       14350  __iand
+    0.0%         1569726       26870  __ladd
+    0.0%         1554045        6654  __llsub
+    0.0%         1460685        7161  __sshru
+    0.0%         1410905           0  __TICE__  [ROM]
+    0.0%         1176128       14326  __ldivu
+    0.0%          826847        3137  __llcmps
+    0.0%          823460           0  __lshrs
+    0.0%          814470       13827  __llcmpzero
+    0.0%          671490        6654  __lneg
+    0.0%          651605        7161  __lshru
+    0.9%       163915457              (other OS/boot ROM code; top ranges below)
+                66573907              ROM 002900-0029FF
+                53391160              ROM 001C00-001CFF
+                10354717              ROM 03D000-03D0FF
+                 5766184              ROM 006800-0068FF
+                 5677556              ROM 003C00-003CFF
+
+Inclusive time (function + everything it calls, 8601458 stack samples):
+   88.8%     15687415808  _linear_dense
+   70.6%     12474009600  __llmulu
+   27.7%      4887764992  _execute_step_internal
+   25.2%      4443836416  _main
+   25.2%      4443834368  __start
+   25.2%      4443805696  _run_generation_turn
+   25.1%      4442976256  _stage3_model_step
+   18.4%      3248996352  _stage3_read_weight_row_impl
+    5.1%       908957696  __lmuls
+    1.9%       339548160  __lladd
+    1.6%       277954560  __lcmps
+    0.7%       128897024  __bshru
+    0.4%        67733504  _find_archived_appvar_payload
+    0.2%        38940672  _read_packed_bytes
+    0.2%        36001792  __ldivu
+    0.2%        35371008  __ldivu_lremu_common
+    0.2%        28723200  _requant
+    0.2%        28606464  __lldvrmu.hijack
+    0.1%        11479040  __llshrs
+    0.1%        11153408  _memcpy
+    0.1%         9443328  __i48ctlz
+    0.0%         6606848  _div_round
+    0.0%         6356992  __imuls
+    0.0%         6287360  _strcmp
+    0.0%         5216256  _npf_vpprintf

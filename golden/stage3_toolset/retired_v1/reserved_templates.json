@@ -1,0 +1,117 @@
+[
+  {
+    "template_id": "A02H",
+    "category": "arithmetic_word",
+    "subcategory": "subtract"
+  },
+  {
+    "template_id": "A03H",
+    "category": "arithmetic_word",
+    "subcategory": "multiply"
+  },
+  {
+    "template_id": "A04H",
+    "category": "arithmetic_word",
+    "subcategory": "divide"
+  },
+  {
+    "template_id": "A05H",
+    "category": "arithmetic_word",
+    "subcategory": "two_step"
+  },
+  {
+    "template_id": "A09H",
+    "category": "arithmetic_word",
+    "subcategory": "percent"
+  },
+  {
+    "template_id": "A12H",
+    "category": "arithmetic_word",
+    "subcategory": "rate"
+  },
+  {
+    "template_id": "L03H",
+    "category": "linear_word",
+    "subcategory": "age"
+  },
+  {
+    "template_id": "L06H",
+    "category": "linear_word",
+    "subcategory": "half"
+  },
+  {
+    "template_id": "L09H",
+    "category": "linear_word",
+    "subcategory": "consecutive"
+  },
+  {
+    "template_id": "L12H",
+    "category": "linear_word",
+    "subcategory": "price"
+  },
+  {
+    "template_id": "Q06H",
+    "category": "quadratic_word",
+    "subcategory": "positive_root"
+  },
+  {
+    "template_id": "Q07H",
+    "category": "quadratic_word",
+    "subcategory": "rectangle_area"
+  },
+  {
+    "template_id": "S04H",
+    "category": "system_word",
+    "subcategory": "prices"
+  },
+  {
+    "template_id": "S06H",
+    "category": "system_word",
+    "subcategory": "three_unknowns"
+  },
+  {
+    "template_id": "TC10H",
+    "category": "typed_calc",
+    "subcategory": "unicode_times"
+  },
+  {
+    "template_id": "TC11H",
+    "category": "typed_calc",
+    "subcategory": "polite"
+  },
+  {
+    "template_id": "TC12H",
+    "category": "typed_calc",
+    "subcategory": "calculate_square"
+  },
+  {
+    "template_id": "TE05H",
+    "category": "typed_expand",
+    "subcategory": "polite"
+  },
+  {
+    "template_id": "TE06H",
+    "category": "typed_expand",
+    "subcategory": "with_lead"
+  },
+  {
+    "template_id": "TF05H",
+    "category": "typed_factor",
+    "subcategory": "polite"
+  },
+  {
+    "template_id": "TF06H",
+    "category": "typed_factor",
+    "subcategory": "integer"
+  },
+  {
+    "template_id": "TS07H",
+    "category": "typed_solve",
+    "subcategory": "polite_solve"
+  },
+  {
+    "template_id": "TS08H",
+    "category": "typed_solve",
+    "subcategory": "what_is_x_if"
+  }
+]

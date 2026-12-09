@@ -1,0 +1,3 @@
+# E042-ROUND1 (plan section 4 E042)
+Goal: verified dreaming round 1: for failing probe-free selection rows (buckets from O2), neighborhood variants (F83), dream with a random expert for half the samples, MASS-lite gradient-alignment selection (F87 trial, keep top 30%), ReST-EM rule (keep only evaluator-verified rows improving held-out selection loss), replay >= 70% (O38). Stop after round 1 if no bucket gains (F86).
+Build dream rows only from the 133 selection rows' failure buckets; the probe split is not used for selection. Hypothesis first. Acceptance: experiments/E042_round1/ results and verdict with the round ledger (F84); make -C tests fast passes. needs_gpu=1.

@@ -1,0 +1,77 @@
+==== eclemu report ====
+CPU clock: 48.0 MHz | emulated time: 339.56 s | profiled cycles: 15566880000 (324.31 s)
+
+Stack high-water mark: SP=D1A15C -> 1826 of 4096 bytes used (2270 bytes to spare)
+Deepest call chain:
+  #0 001CB0 ?
+
+Watched symbols (time between successive entries):
+  _run_generation_turn         calls=1
+  _stage3_model_feed           calls=4      avg=13.978 s  min=13.952 s  max=14.000 s
+  _stage3_model_step           calls=16     avg=16.595 s  min=16.502 s  max=16.694 s
+
+Self time (cycles spent in the function body itself):
+       %          cycles       calls  function
+   17.3%      2700464670      216544  _s3_dot_u8u8
+   14.9%      2322392474      835456  _s3_decode_group
+   14.8%      2299356607          20  _execute_step_internal
+   12.8%      1985298087      108272  _stage3_dot_row_impl
+    8.7%      1346888064       30720  _stage3_read_weight_cols_impl
+    5.1%       800511056      278024  __ldivu_lremu_common
+    3.2%       495780386     1629565  __imuls
+    2.5%       389163541      773864  __lmuls
+    2.3%       364752681      278024  _read_packed_bytes
+    2.2%       341323380      138992  __lshrs
+    1.7%       258767189         568  _linear_dense
+    1.6%       252287845      278302  _memcpy
+    1.4%       214995347          44  __ishrs
+    0.9%       136653909      983040  __bshru
+    0.7%       111164347         488  _fill_rect
+    0.6%        96347173      983040  __ishru_1
+    0.6%        94179483      278050  __iand
+    0.5%        81017800     1141013  __sand
+    0.5%        74813921     1268172  __ladd
+    0.5%        73303751      138992  _requant32
+    0.4%        66746568      247304  __lshl
+    0.4%        64759085        6934  __lldvrmu.hijack
+    0.4%        61757242       51244  __idvrmu.hijack_a_iters_ude_dividend
+    0.4%        60084061      138992  _find_record_cached
+    0.3%        48270668      530394  __lshru
+    0.3%        47803385      366920  __sshl
+    0.3%        46345217      565572  __frameset
+    0.3%        44516247           1  _run_generation_turn
+    0.3%        42720404     1124100  __ishru
+    0.3%        39292802      483759  __lcmps
+    1.8%       287330391              (other OS/boot ROM code; top ranges below)
+                97337138              ROM 002900-0029FF
+                54679305              ROM 055000-0550FF
+                48870818              ROM 001C00-001CFF
+                24354864              ROM 055100-0551FF
+                11075684              ROM 03D000-03D0FF
+
+Inclusive time (function + everything it calls, 7481723 stack samples):
+   58.2%      9060253696  _execute_step_internal
+   57.8%      8994717696  __start
+   57.8%      8992675840  _main
+   57.7%      8976326656  _run_generation_turn
+   56.7%      8823988224  _stage3_dot_row_impl
+   55.7%      8668981248  _model_advance
+   45.5%      7081627648  _stage3_model_step
+   26.3%      4096006144  _linear_dense
+   17.2%      2674622464  _s3_dot_u8u8
+   15.2%      2365028352  _stage3_read_weight_cols_impl
+   14.1%      2192553984  _s3_decode_group
+   10.2%      1587357696  _stage3_model_feed
+    8.3%      1295452160  _read_packed_bytes
+    7.1%      1108006912  _vsnprintf
+    4.7%       735692800  __ldivu
+    4.7%       726661120  __ldivu_lremu_common
+    4.6%       713512960  _npf_utoa_rev
+    3.4%       525375488  __lmuls
+    2.8%       437723136  __imuls
+    1.9%       288737280  __lshrs
+    1.4%       215117824  _memcpy
+    1.4%       214198272  _draw_chat_viewport
+    1.3%       208023552  _requant32
+    1.2%       181671936  _find_record_cached
+    1.0%       157390848  __ishrs

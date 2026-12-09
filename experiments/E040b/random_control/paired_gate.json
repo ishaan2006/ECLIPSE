@@ -1,0 +1,31 @@
+{
+  "label": "[host]",
+  "randomization": "per-update shuffle of active token weights; same multiset",
+  "best_step": 250,
+  "best_correct_rows": 115,
+  "all_step_counts": {
+    "0": 111,
+    "50": 100,
+    "100": 102,
+    "150": 109,
+    "200": 110,
+    "250": 115,
+    "300": 112
+  },
+  "vs_E039": {
+    "b": 8,
+    "c": 4,
+    "net_gain": 4,
+    "one_sided_p": 0.19384765625,
+    "status": "fail"
+  },
+  "vs_aligned_treatment": {
+    "treatment_best_step": 0,
+    "treatment_correct_rows": 111,
+    "control_b": 8,
+    "control_c": 4,
+    "control_net_gain": 4,
+    "one_sided_p": 0.19384765625,
+    "status": "fail"
+  }
+}

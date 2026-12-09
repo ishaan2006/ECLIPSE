@@ -1,0 +1,94 @@
+{
+  "candidate": {
+    "label": "[host]",
+    "metrics": {
+      "45_token_loss": {
+        "comparison": "<=",
+        "label": "[host]",
+        "status": "pass",
+        "threshold": 3.858,
+        "value": 3.781969942326752
+      },
+      "story_loss": {
+        "comparison": "<=",
+        "label": "[host]",
+        "status": "pass",
+        "threshold": 4.239,
+        "value": 4.133251339197159
+      },
+      "syntax_rate": {
+        "comparison": ">=",
+        "label": "[host]",
+        "status": "pass",
+        "threshold": 0.98,
+        "value": 0.9933333333333333
+      }
+    },
+    "status": "pass"
+  },
+  "checkpoint": "/Users/ishaandixit/TIG1/build/S3-T19b/student_best.pt",
+  "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "decode_modes": {
+    "candidate": "constrained_shipped_runtime_injection",
+    "incumbent": "shipped_runtime_injection"
+  },
+  "device": "mps",
+  "incumbent": {
+    "label": "[host]",
+    "metrics": {
+      "45_token_loss": {
+        "comparison": "<=",
+        "label": "[host]",
+        "status": "pass",
+        "threshold": 3.858,
+        "value": 3.781969942326752
+      },
+      "story_loss": {
+        "comparison": "<=",
+        "label": "[host]",
+        "status": "pass",
+        "threshold": 4.239,
+        "value": 4.133251339197159
+      },
+      "syntax_rate": {
+        "comparison": ">=",
+        "label": "[host]",
+        "status": "pass",
+        "threshold": 0.98,
+        "value": 0.9866666666666667
+      }
+    },
+    "status": "pass"
+  },
+  "inputs_sha256": {
+    "/Users/ishaandixit/TIG1/datasets/stage3_chat/arithmetic/arith_unit_eval.jsonl": "1896348abe15f8eac8df27e181c084878080d5d7b7710a2a6b8a74d889806333",
+    "/Users/ishaandixit/TIG1/datasets/stage3_chat/eval/calc_45tok.jsonl": "98746bdd04dc6eb04dcbcebfc339151f39cecdc35a93e654cf32ddcff9dd8a06",
+    "/Users/ishaandixit/TIG1/datasets/stage3_chat/eval/general_45tok.jsonl": "8fa6d0730f0f0ab1a3e5f881a7f153a4dffadd3e20db8996451c14d2fa4ee974",
+    "/Users/ishaandixit/TIG1/datasets/stage3_chat/eval/name_recall_45tok.jsonl": "c51c6ac5111b67fee2c5ff6673364c1aa3185d1892331e66151999dab1ea68ae",
+    "/Users/ishaandixit/TIG1/datasets/stage3_tok_v1/tok_v1.model": "8e0a3190ee0d3cb9fa070faf888083c3dda865b291d2d30031fe6d85b60c7485",
+    "/Users/ishaandixit/TIG1/datasets/stage3_tok_v1/valid_tokens_uint16.bin": "5cc83ab2d56dc23fc31383a67513e9c31072ed080781d7bc09d022aeea25f14b",
+    "/Users/ishaandixit/TIG1/train/configs/stage3_final.json": "d18bb2fcde2dd17208d7e8bafcef8b2b63c6deddfaaaa6c2154277cbe8b01fc6"
+  },
+  "label": "[host]",
+  "limits": {
+    "45_token_loss": {
+      "comparison": "<=",
+      "threshold": 3.858
+    },
+    "story_loss": {
+      "comparison": "<=",
+      "threshold": 4.239
+    },
+    "syntax_rate": {
+      "comparison": ">=",
+      "threshold": 0.98
+    }
+  },
+  "monitor": "E039 drift guard",
+  "sample_counts": {
+    "45_token_eval": 45,
+    "arithmetic_syntax_eval": 150,
+    "story_validation_tokens": 8140409
+  },
+  "status": "pass"
+}

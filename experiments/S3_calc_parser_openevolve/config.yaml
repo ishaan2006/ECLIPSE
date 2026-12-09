@@ -1,0 +1,43 @@
+max_iterations: 20
+checkpoint_interval: 5
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.2
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  provider: codex_app_server
+  models:
+  - name: gpt-5.3-codex
+    weight: 1.0
+    timeout: 180
+    retries: 2
+    reasoning_effort: medium
+
+prompt:
+  include_artifacts: true
+  system_message: |
+    You are an expert embedded C optimization engineer working on the TI-84 Plus CE (eZ80 CPU, ADL mode, 24-bit int).
+    Your goal is to optimize the integer expression evaluator in `calc/stage3_calc_test/src/main.c`.
+    
+    Objectives:
+    1. Minimize the compiled binary size (`.8xp` file size in bytes) and code complexity.
+    2. Maintain 100% bit-exact correctness across all 311 mathematical test vectors.
+    3. Improve parsing efficiency by simplifying recursive loops, combining token checks, and eliminating redundant range checks.
+    
+    All changes must stay inside `// EVOLVE-BLOCK-START` and `// EVOLVE-BLOCK-END`.
+
+database:
+  population_size: 15
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+
+evaluator:
+  timeout: 30
+  cascade_evaluation: false
+  parallel_evaluations: 1

@@ -1,0 +1,110 @@
+2026-11-18 04:49:59,641 - INFO - Logging to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/logs/openevolve_20261118_044959.log
+2026-11-18 04:49:59,671 - INFO - Set random seed to 42 for reproducibility
+2026-11-18 04:49:59,671 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 04:49:59,671 - INFO - Initialized LLM ensemble with models: sonnet (weight: 1.00)
+2026-11-18 04:49:59,671 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 04:49:59,672 - INFO - Initialized prompt sampler
+2026-11-18 04:49:59,673 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-18 04:49:59,673 - INFO - Initialized program database with 0 programs
+2026-11-18 04:49:59,676 - INFO - Successfully loaded evaluation function from experiments/S3_k1_dense_kernel/evaluator.py
+2026-11-18 04:49:59,676 - INFO - Initialized evaluator with experiments/S3_k1_dense_kernel/evaluator.py
+2026-11-18 04:49:59,676 - INFO - Initialized OpenEvolve with experiments/S3_k1_dense_kernel/best_opus_iter8.c
+2026-11-18 04:49:59,676 - INFO - Adding initial program to database
+2026-11-18 04:50:02,144 - INFO - Evaluated program 2bf06f16-2d03-4785-abe1-11978442e35a in 2.47s: output_fnv1a32=bc7a540b, samples_ticks=[9690, 9689, 9689, 9690, 9689, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690], combined_score=3.7488, bit_exact=True, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5921.0000
+2026-11-18 04:50:02,144 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 5, 'diversity': 0}
+2026-11-18 04:50:02,150 - INFO - Initialized process parallel controller with 1 workers
+2026-11-18 04:50:02,150 - INFO - Set max None tasks per child
+2026-11-18 04:50:02,150 - INFO - Started process pool with 1 processes
+2026-11-18 04:50:02,151 - INFO - Using island-based evolution with 2 islands
+2026-11-18 04:50:02,151 - INFO - Island Status:
+2026-11-18 04:50:02,151 - INFO -  * Island 0: 1 programs, best=3.7488, avg=3.7488, diversity=0.00, gen=0 (best: 2bf06f16-2d03-4785-abe1-11978442e35a)
+2026-11-18 04:50:02,151 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 04:50:02,151 - INFO - Starting process-based evolution from iteration 1 for 10 iterations (total: 11)
+2026-11-18 04:50:02,153 - INFO - Early stopping disabled
+2026-11-18 04:50:31,275 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 0, 'diversity': 5}
+2026-11-18 04:50:31,276 - INFO - Iteration 1: Program e064172f-1886-4389-8c5e-cb3fdd0bfca5 (parent: 2bf06f16-2d03-4785-abe1-11978442e35a) completed in 28.86s
+2026-11-18 04:50:31,276 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690], combined_score=3.7488, bit_exact=1.0000, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5919.0000
+2026-11-18 04:50:51,642 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 0, 'diversity': 0}
+2026-11-18 04:50:51,654 - INFO - Iteration 2: Program d7960b5c-00c4-49b9-a68f-55fece421c9f (parent: 2bf06f16-2d03-4785-abe1-11978442e35a) completed in 20.29s
+2026-11-18 04:50:51,654 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9689, 9690, 9689, 9689, 9689, 9689, 9690, 9689, 9690, 9689, 9689, 9689, 9689, 9690, 9689, 9690, 9689, 9689, 9689, 9689, 9690, 9689, 9690, 9689, 9689, 9689, 9689, 9690, 9689, 9690, 9689], combined_score=3.7488, bit_exact=1.0000, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5913.0000
+2026-11-18 04:50:51,654 - INFO - Checkpoint interval reached at iteration 2
+2026-11-18 04:50:51,659 - INFO - Island Status:
+2026-11-18 04:50:51,659 - INFO -  * Island 0: 2 programs, best=3.7488, avg=3.7488, diversity=13.80, gen=1 (best: 2bf06f16-2d03-4785-abe1-11978442e35a)
+2026-11-18 04:50:51,659 - INFO -    Island 1: 1 programs, best=3.7488, avg=3.7488, diversity=0.00, gen=1 (best: d7960b5c-00c4-49b9-a68f-55fece421c9f)
+2026-11-18 04:50:51,670 - INFO - Saved database with 3 programs to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_2
+2026-11-18 04:50:51,672 - INFO - Saved best program at checkpoint 2 with metrics: output_fnv1a32=bc7a540b, samples_ticks=[9690, 9689, 9689, 9690, 9689, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690], combined_score=3.7488, bit_exact=True, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5921.0000
+2026-11-18 04:50:51,672 - INFO - Saved checkpoint at iteration 2 to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_2
+2026-11-18 04:51:12,096 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 0, 'diversity': 9}
+2026-11-18 04:51:12,097 - INFO - Iteration 3: Program 3330aaba-4b85-4d14-9060-7c5daa74f35e (parent: 2bf06f16-2d03-4785-abe1-11978442e35a) completed in 20.50s
+2026-11-18 04:51:12,097 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690], combined_score=3.7488, bit_exact=1.0000, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5919.0000
+2026-11-18 04:51:30,419 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 0, 'diversity': 9}
+2026-11-18 04:51:30,419 - INFO - Iteration 4: Program f2b07471-b49a-4ba9-9e99-b48068690869 (parent: d7960b5c-00c4-49b9-a68f-55fece421c9f) completed in 18.32s
+2026-11-18 04:51:30,419 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9689, 9690, 9689, 9690, 9689, 9690, 9689, 9689, 9689, 9689, 9689, 9689, 9689, 9689, 9690, 9689, 9690, 9689, 9689, 9689, 9689, 9689, 9689, 9689, 9689, 9689, 9689, 9690, 9689, 9690, 9689], combined_score=3.7488, bit_exact=1.0000, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5911.0000
+2026-11-18 04:51:30,419 - INFO - Checkpoint interval reached at iteration 4
+2026-11-18 04:51:30,419 - INFO - Island Status:
+2026-11-18 04:51:30,419 - INFO -  * Island 0: 3 programs, best=3.7488, avg=3.7488, diversity=9.20, gen=2 (best: 2bf06f16-2d03-4785-abe1-11978442e35a)
+2026-11-18 04:51:30,419 - INFO -    Island 1: 2 programs, best=3.7488, avg=3.7488, diversity=13.80, gen=2 (best: d7960b5c-00c4-49b9-a68f-55fece421c9f)
+2026-11-18 04:51:30,424 - INFO - Saved database with 5 programs to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_4
+2026-11-18 04:51:30,425 - INFO - Saved best program at checkpoint 4 with metrics: output_fnv1a32=bc7a540b, samples_ticks=[9690, 9689, 9689, 9690, 9689, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690], combined_score=3.7488, bit_exact=True, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5921.0000
+2026-11-18 04:51:30,425 - INFO - Saved checkpoint at iteration 4 to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_4
+2026-11-18 04:52:08,578 - WARNING - Iteration 5 error [full_rewrite]: All edits were outside the EVOLVE-BLOCK regions
+2026-11-18 04:52:32,332 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 8, 'diversity': 5}
+2026-11-18 04:52:32,333 - INFO - New best program cd18c9b9-35b5-46b6-abee-74e04e4b3877 replaces 2bf06f16-2d03-4785-abe1-11978442e35a (combined_score: 3.7488 → 3.7496, +0.0008)
+2026-11-18 04:52:32,333 - INFO - Iteration 6: Program cd18c9b9-35b5-46b6-abee-74e04e4b3877 (parent: f2b07471-b49a-4ba9-9e99-b48068690869) completed in 23.75s
+2026-11-18 04:52:32,333 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=1.0000, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:52:32,333 - INFO - 🌟 New best solution found at iteration 6: cd18c9b9-35b5-46b6-abee-74e04e4b3877
+2026-11-18 04:52:32,333 - INFO - Checkpoint interval reached at iteration 6
+2026-11-18 04:52:32,333 - INFO - Island Status:
+2026-11-18 04:52:32,333 - INFO -  * Island 0: 3 programs, best=3.7488, avg=3.7488, diversity=9.20, gen=2 (best: 2bf06f16-2d03-4785-abe1-11978442e35a)
+2026-11-18 04:52:32,333 - INFO -    Island 1: 3 programs, best=3.7496, avg=3.7491, diversity=10.67, gen=3 (best: cd18c9b9-35b5-46b6-abee-74e04e4b3877)
+2026-11-18 04:52:32,336 - INFO - Saved database with 6 programs to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_6
+2026-11-18 04:52:32,336 - INFO - Saved best program at checkpoint 6 with metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=True, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:52:32,336 - INFO - Saved checkpoint at iteration 6 to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_6
+2026-11-18 04:53:13,548 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 4, 'diversity': 6}
+2026-11-18 04:53:13,549 - INFO - Iteration 7: Program a89b8543-1469-4ca5-8bab-41724829fac0 (parent: 2bf06f16-2d03-4785-abe1-11978442e35a) completed in 41.21s
+2026-11-18 04:53:13,549 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690, 9689, 9689, 9690], combined_score=3.7488, bit_exact=1.0000, median_ticks=9689.0000, min_ticks=9689.0000, max_ticks=9690.0000, ms_per_pass=295.6800, binary_bytes=5919.0000
+2026-11-18 04:53:30,831 - INFO - Iteration 8: Program f2eb1f42-ab16-44fb-964b-27698e8254d2 (parent: d7960b5c-00c4-49b9-a68f-55fece421c9f) completed in 17.28s
+2026-11-18 04:53:30,832 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=1.0000, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:53:30,832 - INFO - Checkpoint interval reached at iteration 8
+2026-11-18 04:53:30,832 - INFO - Island Status:
+2026-11-18 04:53:30,832 - INFO -  * Island 0: 4 programs, best=3.7488, avg=3.7488, diversity=6.90, gen=3 (best: 2bf06f16-2d03-4785-abe1-11978442e35a)
+2026-11-18 04:53:30,832 - INFO -    Island 1: 4 programs, best=3.7496, avg=3.7492, diversity=8.37, gen=4 (best: cd18c9b9-35b5-46b6-abee-74e04e4b3877)
+2026-11-18 04:53:30,839 - INFO - Saved database with 8 programs to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_8
+2026-11-18 04:53:30,840 - INFO - Saved best program at checkpoint 8 with metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=True, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:53:30,840 - INFO - Saved checkpoint at iteration 8 to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_8
+2026-11-18 04:54:09,843 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 9, 'diversity': 3}
+2026-11-18 04:54:09,844 - INFO - Iteration 9: Program 151a1983-4a25-4600-bc27-4f568aca469a (parent: a89b8543-1469-4ca5-8bab-41724829fac0) completed in 39.01s
+2026-11-18 04:54:09,845 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687], combined_score=3.7496, bit_exact=1.0000, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5918.0000
+2026-11-18 04:54:27,374 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 6, 'diversity': 5}
+2026-11-18 04:54:27,375 - INFO - Iteration 10: Program de9dde36-a20f-47fb-92db-f56ee88fb310 (parent: f2b07471-b49a-4ba9-9e99-b48068690869) completed in 17.52s
+2026-11-18 04:54:27,375 - INFO - Metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=1.0000, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:54:27,375 - INFO - Checkpoint interval reached at iteration 10
+2026-11-18 04:54:27,375 - INFO - Island Status:
+2026-11-18 04:54:27,375 - INFO -  * Island 0: 5 programs, best=3.7496, avg=3.7490, diversity=9.63, gen=4 (best: 151a1983-4a25-4600-bc27-4f568aca469a)
+2026-11-18 04:54:27,375 - INFO -    Island 1: 5 programs, best=3.7496, avg=3.7493, diversity=7.37, gen=5 (best: cd18c9b9-35b5-46b6-abee-74e04e4b3877)
+2026-11-18 04:54:27,381 - INFO - Saved database with 10 programs to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_10
+2026-11-18 04:54:27,382 - INFO - Saved best program at checkpoint 10 with metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=True, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:54:27,382 - INFO - Saved checkpoint at iteration 10 to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_10
+2026-11-18 04:54:27,382 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-11-18 04:54:27,385 - INFO - Saved database with 10 programs to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_10
+2026-11-18 04:54:27,385 - INFO - Saved best program at checkpoint 10 with metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=True, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:54:27,385 - INFO - Saved checkpoint at iteration 10 to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_10
+2026-11-18 04:54:27,390 - INFO - Stopped process pool
+2026-11-18 04:54:27,391 - INFO - Using tracked best program: cd18c9b9-35b5-46b6-abee-74e04e4b3877
+2026-11-18 04:54:27,391 - INFO - Evolution complete. Best program has metrics: output_fnv1a32=bc7a540b, samples_ticks=[9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687], combined_score=3.7496, bit_exact=True, median_ticks=9687.0000, min_ticks=9686.0000, max_ticks=9687.0000, ms_per_pass=295.6200, binary_bytes=5910.0000
+2026-11-18 04:54:27,391 - INFO - Saved best program to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/best/best_program.c with program info to experiments/S3_k1_dense_kernel/openevolve_output_sonnet/best/best_program_info.json
+
+Evolution complete!
+Best program metrics:
+  output_fnv1a32: bc7a540b
+  samples_ticks: [9687, 9686, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9686, 9687, 9687, 9687, 9687, 9687, 9686, 9687, 9687]
+  combined_score: 3.7496
+  bit_exact: 1.0000
+  median_ticks: 9687.0000
+  min_ticks: 9686.0000
+  max_ticks: 9687.0000
+  ms_per_pass: 295.6200
+  binary_bytes: 5910.0000
+
+Latest checkpoint saved at: experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_10
+To resume, use: --checkpoint experiments/S3_k1_dense_kernel/openevolve_output_sonnet/checkpoints/checkpoint_10

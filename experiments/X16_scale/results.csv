@@ -1,0 +1,4 @@
+arm_name,correct_rows,total_rows,syntax_valid_rows
+control_hook_off,76,133,129
+scale_0.5,31,133,125
+scale_2,17,133,126

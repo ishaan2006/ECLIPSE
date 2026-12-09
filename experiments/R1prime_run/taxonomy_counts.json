@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "difference_records": 2627,
+    "rows": 2657,
+    "rows_all_spans_ERR": 58,
+    "rows_fully_explained_by_929_placement": 2657,
+    "rows_match_after_removing_only_training_929": 2657,
+    "rows_with_diff": 2599,
+    "rows_with_difference_and_multi_span": 19,
+    "runtime_token_929_total": 18095,
+    "spans": 2701,
+    "status:only_training": 2627,
+    "training_token_929_total": 20722,
+    "training_token_is_929:True": 2627
+  },
+  "result_shape": {
+    "ERR:standalone_starts_929=False": 74,
+    "negative:standalone_starts_929=True": 307,
+    "nonnegative:standalone_starts_929=True": 2320
+  },
+  "standalone_lengths": {
+    "standalone_len=2 stripped_len=1": 190,
+    "standalone_len=3 stripped_len=2": 777,
+    "standalone_len=3 stripped_len=3": 74,
+    "standalone_len=4 stripped_len=3": 575,
+    "standalone_len=5 stripped_len=4": 562,
+    "standalone_len=6 stripped_len=5": 323,
+    "standalone_len=7 stripped_len=6": 172,
+    "standalone_len=8 stripped_len=7": 28
+  }
+}

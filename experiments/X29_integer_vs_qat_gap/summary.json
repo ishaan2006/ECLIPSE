@@ -1,0 +1,75 @@
+{
+ "gap": {
+  "absolute_gap_rows": 3,
+  "blocked_reasons": [],
+  "e044_gate": "run",
+  "e044_gate_rule": "signed QAT-minus-integer correct rows >= 3",
+  "integer_correct": 107,
+  "mcnemar_exact_two_sided_p": 0.375,
+  "measurement_labels": {
+   "integer": "[host-int]",
+   "qat": "[host]"
+  },
+  "paired_counts": {
+   "both_correct": 106,
+   "both_wrong": 22,
+   "integer_only_correct": 1,
+   "qat_only_correct": 4
+  },
+  "paired_difference_ci95_wald_approximate": [
+   -0.010172442737635852,
+   0.05528522469252307
+  ],
+  "paired_difference_rate": 0.022556390977443608,
+  "qat_correct": 110,
+  "rows": 133,
+  "signed_gap_rows": 3,
+  "status": "complete"
+ },
+ "token_comparison": {
+  "rows_differing": 27,
+  "differing_rows": [
+   1,
+   4,
+   11,
+   15,
+   16,
+   26,
+   31,
+   33,
+   35,
+   51,
+   55,
+   58,
+   63,
+   67,
+   72,
+   78,
+   95,
+   102,
+   119,
+   120,
+   123,
+   124,
+   125,
+   126,
+   128,
+   129,
+   130
+  ],
+  "tokens_differing_total": 431
+ },
+ "discordant_row_indices": [
+  1,
+  11,
+  16,
+  67,
+  120
+ ],
+ "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+ "decode_mode": "numbers_whole_keep929",
+ "labels": {
+  "qat": "[host]",
+  "integer": "[host-int]"
+ }
+}

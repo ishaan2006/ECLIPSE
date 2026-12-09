@@ -1,0 +1,13 @@
+{
+  "seed_commit": "ec999eb36c45ba66fb6f62b2e361b7277ec9ea13",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "codex_cli_version": "0.172.0",
+  "openevolve_version": "0.4.1",
+  "cedev_version": "15.0",
+  "cflags": "-Oz",
+  "iterations_per_target": 5,
+  "verification_source": "CEmu-standin-rom",
+  "rom_os": "5.3",
+  "timed_passes_per_candidate": 31
+}

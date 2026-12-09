@@ -1,0 +1,18 @@
+{
+  "label": "[host]",
+  "random_control": true,
+  "control_hypothesis": "experiments/E040b/control_hypothesis.md",
+  "device": "mps",
+  "iterations": 300,
+  "n": 3,
+  "floor": 0.2,
+  "peak_lr": 0.000375,
+  "minimum_lr": 3.75e-05,
+  "best_selection": [
+    115,
+    250
+  ],
+  "45_token_loss": 3.8070195520456425,
+  "story_loss": 4.126827398935954,
+  "elapsed_sec": 987.3497800827026
+}

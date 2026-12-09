@@ -1,0 +1,8 @@
+{
+  "experiment_id": "D017",
+  "arm_id": "arm_minimal_prose",
+  "seed": 42,
+  "attempt": 1,
+  "encoding_arm": "arm_minimal_prose",
+  "num_examples": 133
+}

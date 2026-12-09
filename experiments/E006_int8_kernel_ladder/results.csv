@@ -1,0 +1,14 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E006,mlp_int8_c_rung1_plain_c,cycles_per_inference_median_over_31_runs_one_image,cycles,14157630,CEmu-standin-rom,31,14157630,14157630,14157630,,f48a32e,2026-11-10T11:02:31Z
+E006,mlp_int8_c_rung1_plain_c,correct_classifications_of_1000_test_images,count,977,CEmu-standin-rom,1,977,977,977,,f48a32e,2026-11-10T11:02:31Z
+E006,mlp_int8_c_rung1_plain_c,bit_mismatches_on_1000_images_vs_host_reference,count,0,CEmu-standin-rom,1,0,0,0,,f48a32e,2026-11-10T11:02:31Z
+E006,mlp_int8_mlt_asm,mlp_inference_kernel_cycles_median_over_31_samples,cycles,2961364,CEmu-standin-rom,31,2961364,2961364,2961364,,,
+E006,mlp_int8_plain_c,mlp_inference_kernel_cycles_median_over_31_samples,cycles,13485088,CEmu-standin-rom,31,13485088,13485088,13485088,,,
+E006,mlp_int8_zero_point_c,mlp_inference_kernel_cycles_median_over_31_samples,cycles,13158190,CEmu-standin-rom,31,13158190,13158190,13158190,,,
+E006,mlp_int8_mlt_asm,mlp_inference_kernel_cycles_median_over_31_samples,cycles,2961364,CEmu-standin-rom,31,2961364,2961364,2961364,,,
+E006,mlp_int8_mlt_evolved_openevolve_qwen25coder7b,candidates_evaluated_including_seed,count,31,CEmu-standin-rom,1,31,31,31,,299af86,2026-11-10T13:02:05Z
+E006,mlp_int8_mlt_evolved_openevolve_qwen25coder7b,candidates_build_failed,count,21,CEmu-standin-rom,1,21,21,21,,299af86,2026-11-10T13:02:05Z
+E006,mlp_int8_mlt_evolved_openevolve_qwen25coder7b,candidates_bit_mismatch,count,9,CEmu-standin-rom,1,9,9,9,,299af86,2026-11-10T13:02:05Z
+E006,mlp_int8_mlt_evolved_openevolve_qwen25coder7b,candidates_bit_exact_accepted,count,1,CEmu-standin-rom,1,1,1,1,,299af86,2026-11-10T13:02:05Z
+E006,mlp_int8_mlt_evolved_openevolve_qwen25coder7b,best_accepted_median_cycles_per_inference,cycles,2961364,CEmu-standin-rom,1,2961364,2961364,2961364,,299af86,2026-11-10T13:02:05Z
+E006,mlp_int8_mlt_evolved_openevolve_qwen25coder7b,best_accepted_combined_score_seed_over_candidate,ratio,1.0,CEmu-standin-rom,1,1.0,1.0,1.0,,299af86,2026-11-10T13:02:05Z

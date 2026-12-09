@@ -1,0 +1,287 @@
+{
+  "decode": "shipped_unconstrained_greedy",
+  "label": "[host]",
+  "per_layer": [
+    {
+      "act_by_length": {
+        "1": 0.125,
+        "2": 0.125,
+        "3": 0.125,
+        "4": 0.125,
+        "5": 0.125
+      },
+      "layer": 0,
+      "sat_1": 0.9223936721991701,
+      "sat_5": 0.9258720930232558,
+      "sat_abs_diff": 0.0034784208240856707,
+      "sat_by_length": {
+        "1": 0.9223936721991701,
+        "2": 0.9349976722532588,
+        "3": 0.9314206484641638,
+        "4": 0.9291789940828402,
+        "5": 0.9258720930232558
+      },
+      "sat_exceeds_2x_floor": false,
+      "sat_split_half_floor_max": 0.003067769824300459,
+      "tv_1_vs_5": 0.1993450255717456,
+      "tv_adjacent_lengths": [
+        0.05828446031046921,
+        0.06545337833114068,
+        0.036957004665064505,
+        0.09216320352277417
+      ],
+      "tv_exceeds_2x_floor": true,
+      "tv_split_half_floor_max": 0.028654084584653558
+    },
+    {
+      "act_by_length": {
+        "1": 0.125,
+        "2": 0.125,
+        "3": 0.125,
+        "4": 0.125,
+        "5": 0.125
+      },
+      "layer": 1,
+      "sat_1": 1.0,
+      "sat_5": 1.0,
+      "sat_abs_diff": 0.0,
+      "sat_by_length": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "sat_exceeds_2x_floor": false,
+      "sat_split_half_floor_max": 0.0,
+      "tv_1_vs_5": 0.09634637653189232,
+      "tv_adjacent_lengths": [
+        0.054363028041138364,
+        0.02505704171195048,
+        0.027838924005896947,
+        0.023608435392871895
+      ],
+      "tv_exceeds_2x_floor": true,
+      "tv_split_half_floor_max": 0.03349193337108183
+    },
+    {
+      "act_by_length": {
+        "1": 0.125,
+        "2": 0.125,
+        "3": 0.125,
+        "4": 0.125,
+        "5": 0.125
+      },
+      "layer": 2,
+      "sat_1": 1.0,
+      "sat_5": 1.0,
+      "sat_abs_diff": 0.0,
+      "sat_by_length": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "sat_exceeds_2x_floor": false,
+      "sat_split_half_floor_max": 0.0,
+      "tv_1_vs_5": 0.06019613046415127,
+      "tv_adjacent_lengths": [
+        0.022462273117132982,
+        0.05346349648216296,
+        0.015519922450875474,
+        0.027212054492913196
+      ],
+      "tv_exceeds_2x_floor": false,
+      "tv_split_half_floor_max": 0.04001928640308587
+    },
+    {
+      "act_by_length": {
+        "1": 0.125,
+        "2": 0.125,
+        "3": 0.125,
+        "4": 0.125,
+        "5": 0.125
+      },
+      "layer": 3,
+      "sat_1": 1.0,
+      "sat_5": 1.0,
+      "sat_abs_diff": 0.0,
+      "sat_by_length": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "sat_exceeds_2x_floor": false,
+      "sat_split_half_floor_max": 0.0,
+      "tv_1_vs_5": 0.1924937276850333,
+      "tv_adjacent_lengths": [
+        0.06669525641917214,
+        0.051328007321677166,
+        0.05783367328392266,
+        0.0244684876840512
+      ],
+      "tv_exceeds_2x_floor": true,
+      "tv_split_half_floor_max": 0.03299352527896408
+    },
+    {
+      "act_by_length": {
+        "1": 0.125,
+        "2": 0.125,
+        "3": 0.125,
+        "4": 0.125,
+        "5": 0.125
+      },
+      "layer": 4,
+      "sat_1": 1.0,
+      "sat_5": 1.0,
+      "sat_abs_diff": 0.0,
+      "sat_by_length": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "sat_exceeds_2x_floor": false,
+      "sat_split_half_floor_max": 0.0,
+      "tv_1_vs_5": 0.1032157676348548,
+      "tv_adjacent_lengths": [
+        0.05037591661064622,
+        0.03108217184332121,
+        0.041566532705939366,
+        0.011361290766478613
+      ],
+      "tv_exceeds_2x_floor": true,
+      "tv_split_half_floor_max": 0.022065969727957283
+    },
+    {
+      "act_by_length": {
+        "1": 0.125,
+        "2": 0.125,
+        "3": 0.125,
+        "4": 0.125,
+        "5": 0.125
+      },
+      "layer": 5,
+      "sat_1": 1.0,
+      "sat_5": 1.0,
+      "sat_abs_diff": 0.0,
+      "sat_by_length": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "sat_exceeds_2x_floor": false,
+      "sat_split_half_floor_max": 0.0,
+      "tv_1_vs_5": 0.13457734246839717,
+      "tv_adjacent_lengths": [
+        0.05547184682074223,
+        0.03115526150208786,
+        0.033932790758729285,
+        0.02423627356543278
+      ],
+      "tv_exceeds_2x_floor": true,
+      "tv_split_half_floor_max": 0.011675161868025885
+    }
+  ],
+  "prompts_per_length": 20,
+  "routing_hypothesis_survives": true,
+  "sample_replies": {
+    "1": [
+      {
+        "prompt": "2 + 4",
+        "reply": "<calc>24*4</calc>96 . <end>"
+      },
+      {
+        "prompt": "9 + 8",
+        "reply": "<calc>99+88</calc>187 . <end>"
+      },
+      {
+        "prompt": "9 + 3",
+        "reply": "<calc>99+39</calc>138 . <end>"
+      },
+      {
+        "prompt": "8 + 1",
+        "reply": "<calc>81*113</calc>9153 . <end>"
+      }
+    ],
+    "2": [
+      {
+        "prompt": "56 + 77",
+        "reply": "<calc>566*77</calc>43582 . <end>"
+      },
+      {
+        "prompt": "32 + 91",
+        "reply": "<calc>32*91</calc>2912 . <end>"
+      },
+      {
+        "prompt": "52 + 97",
+        "reply": "<calc>52*977</calc>50804 . <end>"
+      },
+      {
+        "prompt": "27 + 66",
+        "reply": "<calc>27+6666</calc>6693 . <end>"
+      }
+    ],
+    "3": [
+      {
+        "prompt": "624 + 750",
+        "reply": "<calc>6244+75</calc>6319 . <end>"
+      },
+      {
+        "prompt": "865 + 965",
+        "reply": "<calc>865+96</calc>961 . <end>"
+      },
+      {
+        "prompt": "571 + 348",
+        "reply": "<calc>571+3888</calc>4459 . <end>"
+      },
+      {
+        "prompt": "884 + 548",
+        "reply": "<calc>884+5888</calc>6772 . <end>"
+      }
+    ],
+    "4": [
+      {
+        "prompt": "3821 + 1193",
+        "reply": "<calc>3828+13</calc>3841 . <end>"
+      },
+      {
+        "prompt": "2794 + 7639",
+        "reply": "<calc>2749+793</calc>3542 . <end>"
+      },
+      {
+        "prompt": "3882 + 8190",
+        "reply": "<calc>388+8129</calc>8517 . <end>"
+      },
+      {
+        "prompt": "8089 + 2914",
+        "reply": "<calc>809+294</calc>1103 . <end>"
+      }
+    ],
+    "5": [
+      {
+        "prompt": "36030 + 57748",
+        "reply": "<calc>3060/57</calc>53 . <end>"
+      },
+      {
+        "prompt": "48741 + 58984",
+        "reply": "<calc>4841+588</calc>5429 . <end>"
+      },
+      {
+        "prompt": "15931 + 49706",
+        "reply": "<calc>153+49</calc>202 . <end>"
+      },
+      {
+        "prompt": "97248 + 82977",
+        "reply": "<calc>9724+8797</calc>18521 . <end>"
+      }
+    ]
+  },
+  "saturation_hypothesis_survives": false
+}

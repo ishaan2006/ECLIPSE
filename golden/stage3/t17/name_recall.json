@@ -1,0 +1,127 @@
+{
+  "fixture_only_prompt": "<ste><user>my name is Maya<end><bot>your name is Maya<end><user>what is my name?<bot>",
+  "prompt_token_ids": [
+    929,
+    8,
+    3,
+    945,
+    948,
+    50,
+    270,
+    171,
+    169,
+    81,
+    932,
+    5,
+    4,
+    948,
+    332,
+    50,
+    270,
+    171,
+    169,
+    81,
+    932,
+    5,
+    3,
+    943,
+    74,
+    171,
+    436,
+    50,
+    270,
+    965,
+    4
+  ],
+  "generated_token_ids": [
+    929,
+    972,
+    332,
+    50,
+    270,
+    171,
+    169,
+    81,
+    932,
+    944,
+    929,
+    5
+  ],
+  "model_step_logit_hashes": [
+    {
+      "step": 0,
+      "context_tokens": 31,
+      "logit_sha256_i64le": "9684d254f5d1f2dd9ce00a2dcffb1e0459331cbc28bccb62b41094abd13b43c5",
+      "selected_token_id": 929
+    },
+    {
+      "step": 1,
+      "context_tokens": 32,
+      "logit_sha256_i64le": "5fde43580c7aba53f5c5699a8abf59fbb39e7f7d4cb49e298f60638435635f32",
+      "selected_token_id": 972
+    },
+    {
+      "step": 2,
+      "context_tokens": 33,
+      "logit_sha256_i64le": "471d6601f3a89cce13b85162c62ea2d83c796bfe790a8a7cc68fb8fefef7f11a",
+      "selected_token_id": 332
+    },
+    {
+      "step": 3,
+      "context_tokens": 34,
+      "logit_sha256_i64le": "95e7e83a47892c1d7913427196154f97f9c8217b6dbf0baef79705a98adc0ea7",
+      "selected_token_id": 50
+    },
+    {
+      "step": 4,
+      "context_tokens": 35,
+      "logit_sha256_i64le": "db3f7c5a6b2e135eb074228d6d41e7e20614fa39dc0dcbdf2bf63321577a24fc",
+      "selected_token_id": 270
+    },
+    {
+      "step": 5,
+      "context_tokens": 36,
+      "logit_sha256_i64le": "c386d8a453422393b63a2f36df4f268c0c970b7e3fc8bc354a5f1849c6d52379",
+      "selected_token_id": 171
+    },
+    {
+      "step": 6,
+      "context_tokens": 37,
+      "logit_sha256_i64le": "77bcd38f45610b031f951b3c581862293cba9073d9d83f68b4388412a245a180",
+      "selected_token_id": 169
+    },
+    {
+      "step": 7,
+      "context_tokens": 38,
+      "logit_sha256_i64le": "f73d1ce7e2873776ddde112f3c6bc9563ab789f7e85037aa235e7f8da4a52999",
+      "selected_token_id": 81
+    },
+    {
+      "step": 8,
+      "context_tokens": 39,
+      "logit_sha256_i64le": "fab530210c8137a2d0bf6c1a607f890cdf97d5123ca835f6dafa36d37cef68b0",
+      "selected_token_id": 932
+    },
+    {
+      "step": 9,
+      "context_tokens": 40,
+      "logit_sha256_i64le": "5bd1e2d608b6704ee9d4e652de6f5a04c34de66c519801329cbbbcc4a5ddad21",
+      "selected_token_id": 944
+    },
+    {
+      "step": 10,
+      "context_tokens": 41,
+      "logit_sha256_i64le": "eeedb74006285f8d515277a5c1bcd6f549cc78203d38488dae86d34e3c451d5c",
+      "selected_token_id": 929
+    },
+    {
+      "step": 11,
+      "context_tokens": 42,
+      "logit_sha256_i64le": "aab3e9859e7a33f039a37883149c22911c449a9612bfdcebd441fc5b3fa8c735",
+      "selected_token_id": 5
+    }
+  ],
+  "injections": [],
+  "ended": true,
+  "decoded_generated_text": "Your name is Maya. <end>"
+}

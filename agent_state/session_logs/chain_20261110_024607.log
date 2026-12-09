@@ -1,0 +1,21 @@
+Warning: this sign-in ends between 2026-11-16 and 2026-11-19 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+This pass finished three tasks and launched the next one (chain depth 3, pid 31737, log `agent_state/session_logs/chain_20261110_025025.log`).
+
+**Done and merged to `main`**
+- **P1-T05a, device builds.** A shared switch, `make ECLIPSE_DEVICE=1` (`calc/eclipse_common/eclipse_build_variant.mk`), builds HWPROF, BENCHMIC and BENCHMEM with the result-AppVar flag and LibLoad linked. Output goes to `bin_device/`, which is now gitignored.
+  - Without LibLoad the program shows "Need LibLoad". With only `libload.8xv` it shows "Library Missing: FILEIOC". All 10 LibLoad libraries are needed.
+  - Once all 10 are archived, the device builds run to COMPLETE in CEmu (stand-in ROM, labelled `[CEmu-standin-rom]`).
+  - BENCHMIC (32/32) and BENCHMEM (32/32) cycle counts are identical to the emulator builds and to E003. HWPROF's free RAM and archive are lower with LibLoad installed, which is expected. Evidence is in `docs/device_build_regression.md`.
+  - I downloaded the LibLoad set from CE-Programming/libraries v15.0 into `eclipse_private/libload_download/` (gitignored). It is not committed.
+- **P2-T03, INT8 MLP integer reference.** `reference/int8_mlp_reference.py` plus 15 tests: hand-computed values, the 259-input bound, dtype and shape checks, argmax tie-breaking.
+- **P2-T01, MNIST 16x16.** The public IDX files were downloaded to `datasets/mnist_raw/` (gitignored), with SHA-256 hashes recorded. `train/prepare_mnist_16x16.py` writes `datasets/mnist16/`. Shapes, dtypes and class counts match the published MNIST counts exactly; 8 tests.
+- Phase P2 tasks P2-T02 to P2-T08 are now in TASKS.json. STATE.md and LOG.md are updated.
+
+**Checks:** `make -C tests fast` passes (30 tests, ruff clean). `make -C tests emulator` passes (3 tests). No forbidden files are tracked.
+
+**Not verified**
+- The `ECLRES` AppVar save on a device build is not checked. The headless runner reads RAM only, so the human's `ECLRES` export is the check.
+
+**Waiting on you (physical calculator, not available now)**
+1. **H007 (ready):** send the 10 LibLoad files and `ECMEM.8xv` to the archive, then the three programs to RAM, run them, and return three `ECLRES` files. This unblocks P1-T05 and gate G1.
+2. **H006 (urgent, before 2026-11-16):** renew the Claude Code sign-in, or the chained passes stop.

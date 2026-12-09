@@ -1,0 +1,5 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E020,stories260k_forward_pass_pos31_run0,forward_pass_time_per_token,milliseconds,15718.536,CEmu-standin-rom,31,15718.536,15718.536,15718.567,,986e2aa,2026-11-10T11:34:11Z
+E020,stories260k_forward_pass_pos31_run1,forward_pass_time_per_token,milliseconds,15718.536,CEmu-standin-rom,31,15718.536,15718.536,15718.567,,986e2aa,2026-11-10T11:34:11Z
+E020,stories260k_forward_pass_pos31_run2,forward_pass_time_per_token,milliseconds,15718.536,CEmu-standin-rom,31,15718.536,15718.536,15718.567,,986e2aa,2026-11-10T11:34:11Z
+E020,stories260k_forward_pass_pos31_all_runs,tokens_per_second_from_median,tokens_per_second,0.0636,CEmu-standin-rom,93,0.0636,,,,986e2aa,2026-11-10T11:34:11Z

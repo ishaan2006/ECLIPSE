@@ -1,0 +1,4 @@
+metric,value
+total_failures,2
+router_selection_failures,1
+local_representation_failures,0

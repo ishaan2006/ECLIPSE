@@ -1,0 +1,68 @@
+{
+  "lane_a": {
+    "dispatchId": "ctx_cbb20a4148a8",
+    "taskId": "task_d4970aab585d",
+    "runId": "run_943dfcebad6c",
+    "state": "ready",
+    "agent": "antigravity",
+    "mode": "terminal",
+    "terminal": "term_f19d2cf9-ac32-4343-9115-78346dd3036a",
+    "workspace": "5a61e388-37fb-44a0-83ff-a14da485bad7::/Users/ishaandixit/orca/workspaces/TIG1/wrk",
+    "next": "Orca wakes you when workers report; end your turn when you're done."
+  },
+  "lane_i": {
+    "dispatchId": "ctx_bc0d7842a9d1",
+    "taskId": "task_2f92bbff5ebc",
+    "runId": "run_943dfcebad6c",
+    "state": "ready",
+    "agent": "antigravity",
+    "mode": "terminal",
+    "terminal": "term_99347964-17b0-48e2-8fdb-7eb587894499",
+    "workspace": "5a61e388-37fb-44a0-83ff-a14da485bad7::/Users/ishaandixit/orca/workspaces/TIG1/wrk",
+    "next": "Orca wakes you when workers report; end your turn when you're done."
+  },
+  "lane_d": {
+    "dispatchId": "ctx_c7373a51d98b",
+    "taskId": "task_0ad96d445252",
+    "runId": "run_943dfcebad6c",
+    "state": "ready",
+    "agent": "antigravity",
+    "mode": "terminal",
+    "terminal": "term_f973795d-dbb9-480b-8cb7-a1de844c5174",
+    "workspace": "5a61e388-37fb-44a0-83ff-a14da485bad7::/Users/ishaandixit/orca/workspaces/TIG1/wrk",
+    "next": "Orca wakes you when workers report; end your turn when you're done."
+  },
+  "lane_b": {
+    "dispatchId": "ctx_31cfd2fdc750",
+    "taskId": "task_48aec9c113ba",
+    "runId": "run_943dfcebad6c",
+    "state": "ready",
+    "agent": "antigravity",
+    "mode": "terminal",
+    "terminal": "term_d27f20c6-2c3a-4f18-95f3-46d8bd698a5a",
+    "workspace": "5a61e388-37fb-44a0-83ff-a14da485bad7::/Users/ishaandixit/orca/workspaces/TIG1/wrk",
+    "next": "Orca wakes you when workers report; end your turn when you're done."
+  },
+  "lane_c": {
+    "dispatchId": "ctx_ffa6db16eaf4",
+    "taskId": "task_5c3397d0c1cb",
+    "runId": "run_943dfcebad6c",
+    "state": "ready",
+    "agent": "antigravity",
+    "mode": "terminal",
+    "terminal": "term_2990521e-9eee-4dde-91f6-ee4e1da8b414",
+    "workspace": "5a61e388-37fb-44a0-83ff-a14da485bad7::/Users/ishaandixit/orca/workspaces/TIG1/wrk",
+    "next": "Orca wakes you when workers report; end your turn when you're done."
+  },
+  "reviewer": {
+    "dispatchId": "ctx_27941adcbe4e",
+    "taskId": "task_ffac8f615976",
+    "runId": "run_943dfcebad6c",
+    "state": "ready",
+    "agent": "antigravity",
+    "mode": "terminal",
+    "terminal": "term_5deedbb1-e417-4a8e-b5a5-990b7f33880d",
+    "workspace": "5a61e388-37fb-44a0-83ff-a14da485bad7::/Users/ishaandixit/orca/workspaces/TIG1/wrk",
+    "next": "Orca wakes you when workers report; end your turn when you're done."
+  }
+}

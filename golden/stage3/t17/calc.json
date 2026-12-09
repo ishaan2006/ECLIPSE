@@ -1,0 +1,117 @@
+{
+  "fixture_only_prompt": "<ste><user>what is 6 * 7?<bot>",
+  "prompt_token_ids": [
+    929,
+    8,
+    3,
+    943,
+    74,
+    171,
+    929,
+    992,
+    929,
+    995,
+    929,
+    989,
+    965,
+    4
+  ],
+  "generated_token_ids": [
+    929,
+    972,
+    332,
+    50,
+    608,
+    23,
+    171,
+    929,
+    988,
+    989,
+    944,
+    929,
+    5
+  ],
+  "model_step_logit_hashes": [
+    {
+      "step": 0,
+      "context_tokens": 14,
+      "logit_sha256_i64le": "6df8523c87c5d1c9635661e4cd2b8c830658af1a145dcd881105cc38503a9f09",
+      "selected_token_id": 929
+    },
+    {
+      "step": 1,
+      "context_tokens": 15,
+      "logit_sha256_i64le": "8e7a6f2ae4d1246d79e6c9bb3b869f5a1e0d65742b4524bd88a2638f8b9e21a8",
+      "selected_token_id": 972
+    },
+    {
+      "step": 2,
+      "context_tokens": 16,
+      "logit_sha256_i64le": "7141c12cff56ebab8dd8c71b8c195f959babf3d4c169ebbc20e13644c91254d5",
+      "selected_token_id": 332
+    },
+    {
+      "step": 3,
+      "context_tokens": 17,
+      "logit_sha256_i64le": "398ccdf5b4c2b2e411dd9725b4bca4709a62a4520ac0b22ec65af5608fdd0353",
+      "selected_token_id": 50
+    },
+    {
+      "step": 4,
+      "context_tokens": 18,
+      "logit_sha256_i64le": "ae09110cc34efdcb9d2128cecd87a6af13129818fd58844161132c20925d8ccd",
+      "selected_token_id": 608
+    },
+    {
+      "step": 5,
+      "context_tokens": 19,
+      "logit_sha256_i64le": "16a487c17993f29a4767a6cccef5e836614237935edd2a9a8a783074f57f6504",
+      "selected_token_id": 23
+    },
+    {
+      "step": 6,
+      "context_tokens": 20,
+      "logit_sha256_i64le": "be5fea090d57d6177c0fc15b4389646ffc090a3ef404fa395464f6545a7f0cf6",
+      "selected_token_id": 171
+    },
+    {
+      "step": 7,
+      "context_tokens": 21,
+      "logit_sha256_i64le": "9e2213f0aac219652728009d14229694abc61c1bbcef9ab4ec0940c50db968f7",
+      "selected_token_id": 929
+    },
+    {
+      "step": 8,
+      "context_tokens": 22,
+      "logit_sha256_i64le": "56c860c1d92a06bbb06bfaa41aec325872f1c84c7eab41c60c27a0b0a645f8af",
+      "selected_token_id": 988
+    },
+    {
+      "step": 9,
+      "context_tokens": 23,
+      "logit_sha256_i64le": "75a9db1717cf28f307aa611f8018da1ef21e32ff09bff9a155165885eb96458f",
+      "selected_token_id": 989
+    },
+    {
+      "step": 10,
+      "context_tokens": 24,
+      "logit_sha256_i64le": "5b7224b2c4a7a1aff28f8b9cbd4774f5af8fb89d8ad3652cf4d7caa76ade45d3",
+      "selected_token_id": 944
+    },
+    {
+      "step": 11,
+      "context_tokens": 25,
+      "logit_sha256_i64le": "44438dff99aa90e56cd33d868ab8d8f93901f5773542249adbc077e1ea37846a",
+      "selected_token_id": 929
+    },
+    {
+      "step": 12,
+      "context_tokens": 26,
+      "logit_sha256_i64le": "3fc384898e2ab2a7a3ba25f81c0d3aa51184564e3f5ad3e961ecb46dc3d54516",
+      "selected_token_id": 5
+    }
+  ],
+  "injections": [],
+  "ended": true,
+  "decoded_generated_text": "Your number is 47. <end>"
+}

@@ -1,0 +1,7 @@
+target,iteration,source,median_cycles,minimum,maximum,iqr,mismatches,status
+_s3_dot_u8u8,0,CEmu-standin-rom,331551,331551,331551,0,0,bit-exact
+_s3_dot_u8u8,1,CEmu-standin-rom,328559,328559,328559,0,0,bit-exact
+_s3_dot_u8u8,2,CEmu-standin-rom,329107,329107,329107,0,0,bit-exact
+_s3_dot_u8u8,3,CEmu-standin-rom,328559,328559,328559,0,0,bit-exact
+_s3_dot_u8u8,4,CEmu-standin-rom,330303,330303,330303,0,0,bit-exact
+_s3_dot_u8u8,5,CEmu-standin-rom,327287,327287,327287,0,0,bit-exact

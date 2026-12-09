@@ -1,0 +1,85 @@
+{
+  "label": "[host]",
+  "plus_positions": 18,
+  "plus_piece_ids": [
+    997
+  ],
+  "baseline_mean_p_plus": 0.7095218731297387,
+  "baseline_mean_p_gold_other": 0.8689019889840731,
+  "arms": {
+    "k5": {
+      "top_mean_p_plus": 0.6169604725307889,
+      "top_relative_drop": 0.13045602130721712,
+      "top_mean_p_gold_other": 0.8672455902149989,
+      "top_other_relative_change": -0.0019063125531694203,
+      "random_mean_p_plus": 0.7019357802967231,
+      "random_relative_drop": 0.010691837870413945,
+      "random_other_relative_change": -0.000819496056450264,
+      "top_neurons_layer_expert_neuron": [
+        [
+          5,
+          1,
+          101
+        ],
+        [
+          0,
+          0,
+          85
+        ],
+        [
+          3,
+          2,
+          159
+        ],
+        [
+          0,
+          3,
+          214
+        ],
+        [
+          4,
+          2,
+          157
+        ]
+      ]
+    },
+    "k20": {
+      "top_mean_p_plus": 0.5733066842787795,
+      "top_relative_drop": 0.1919816625949905,
+      "top_mean_p_gold_other": 0.8674384898662383,
+      "top_other_relative_change": -0.0016843086290387888,
+      "random_mean_p_plus": 0.6984288353059027,
+      "random_relative_drop": 0.01563452550786626,
+      "random_other_relative_change": -0.0029531287214372703,
+      "top_neurons_layer_expert_neuron": [
+        [
+          5,
+          1,
+          101
+        ],
+        [
+          0,
+          0,
+          85
+        ],
+        [
+          3,
+          2,
+          159
+        ],
+        [
+          0,
+          3,
+          214
+        ],
+        [
+          4,
+          2,
+          157
+        ]
+      ]
+    }
+  },
+  "P_top20_drop_at_least_30pct": false,
+  "falsified": false
+}

@@ -1,0 +1,123 @@
+{
+  "build_info": {
+    "dropped": {
+      "duplicate_in_test_set": 48,
+      "over_token_budget:S02": 1,
+      "over_token_budget:S06H": 18,
+      "overlaps_existing_data": 1
+    },
+    "existing_rows_hashed": 14406,
+    "existing_unique_prompt_hashes": 5335
+  },
+  "counts_by_behavior": {
+    "ask": 30,
+    "chat": 102,
+    "check": 24,
+    "followup": 34,
+    "mixed": 24,
+    "refuse": 82,
+    "tool": 238,
+    "typed": 120
+  },
+  "counts_by_category": {
+    "arithmetic_word": 81,
+    "chat": 82,
+    "check_work": 24,
+    "distractor_word": 27,
+    "fact_question": 20,
+    "followup": 34,
+    "linear_word": 68,
+    "missing_input": 30,
+    "mixed_turn": 24,
+    "oos_math": 42,
+    "oos_other": 40,
+    "quadratic_word": 36,
+    "system_word": 26,
+    "typed_calc": 39,
+    "typed_expand": 24,
+    "typed_factor": 23,
+    "typed_solve": 34
+  },
+  "counts_by_prompt_case": {
+    "cased": 110,
+    "lower": 544
+  },
+  "counts_by_tier": {
+    "held_out_phrasing": 106,
+    "in_distribution": 548
+  },
+  "deferred": [
+    "C1 show steps",
+    "C1 practice",
+    "C2 calculator state",
+    "C3 function analysis",
+    "C5 teach formulas",
+    "C6 mini language",
+    "unit conversion (covered by the existing selection rows)"
+  ],
+  "file_sha256": {
+    "locked_call_hashes.txt": "84518805000a63026e15c2c1ac5ced4d3c898a9b6057dbba3ba2ef5a8764a3af",
+    "locked_prompt_hashes.txt": "e01e68f4f28f06374df4e2691acd545479ae9a1522874e165ec3102ef73864f5",
+    "reserved_templates.json": "7bde02ff8c32cca48a743cb1622e85af1b73b2bc3d53d7b005632f7fb15b266f",
+    "test_v2.jsonl": "a83f6927f3a502fc1e878223241ca27e68b654ae9b57e161014d3ff45b27ae89"
+  },
+  "generator_md5": {
+    "tools/build_stage3_tool_testset.py": "f8b4b565cc015c907ef84109f3310142",
+    "tools/stage3_testset_oracle.py": "c7d39523a13528620aef90b70b7512a3",
+    "tools/stage3_testset_templates.py": "5f8ca5fdb641d76ff73d7d12bc52d6c3",
+    "tools/stage3_testset_templates2.py": "abe0c30bd5b8a6e1ac403e4fc3713baf",
+    "tools/stage3_testset_templates3.py": "0aaf458ac7457305de3abb2ee68c5d1a"
+  },
+  "held_out_template_ids": [
+    "A02H",
+    "A03H",
+    "A04H",
+    "A05H",
+    "A09H",
+    "A12H",
+    "L03H",
+    "L06H",
+    "L09H",
+    "L12H",
+    "Q06H",
+    "Q07H",
+    "S04H",
+    "S06H",
+    "TC10H",
+    "TC11H",
+    "TC12H",
+    "TE05H",
+    "TE06H",
+    "TF05H",
+    "TF06H",
+    "TS07H",
+    "TS08H"
+  ],
+  "policy_for_training_generator": [
+    "Never use the wording of a held_out_template_id (reserved_templates.json lists them).",
+    "Reject any generated row whose first user turn hash, or whole-conversation hash for multi-turn rows (tools.build_stage3_tool_testset.conversation_hash), is in locked_prompt_hashes.txt.",
+    "Reject any generated row whose tool call (spaces removed, length >= 7) hash is in locked_call_hashes.txt.",
+    "Do not edit test_v1.jsonl. A changed set is a new version (test_v2) with a new manifest."
+  ],
+  "provisional": [
+    "Reply texts for refuse, ask, chat and check rows are placeholders. Scoring uses behavior, reason, slot and checks.",
+    "Refusal format is open (owner: placeholder for now): scope doc 2d (oos token plus reason token) vs 10.1 (no new tokens).",
+    "Owner decision 2026-11-17: factual questions are answered (fact_question category, gold answers). Time-sensitive facts (current office holders) are refused as LIVE.",
+    "check_work rows need the line checker, which is not built. They test the checker, not model generation."
+  ],
+  "reference_md5_at_build": {
+    "reference/stage3_tool_math.py": "0e43c98ca961993852bed897b8af04a9",
+    "reference/stage3_tools.py": "65f4cf9f5d5e8a2a1bc6156322376160"
+  },
+  "rows": 654,
+  "seed": 20261117,
+  "style_token": "ste",
+  "token_limits": {
+    "context_cap": 128,
+    "margin": 8,
+    "max_context_total": 120,
+    "max_generated_reply": 45,
+    "reply_cap": 45
+  },
+  "version": "test_v2"
+}

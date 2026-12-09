@@ -1,0 +1,15 @@
+{
+  "id": "14ac0066-2ab4-45c8-a971-43af588eb500",
+  "generation": 3,
+  "iteration": 8,
+  "timestamp": 1795003335.960806,
+  "parent_id": "1a198e09-5e42-4a04-844d-a6cc08b44764",
+  "metrics": {
+    "combined_score": 1.4217,
+    "bit_exact": true,
+    "binary_bytes": 7034,
+    "reason": "passed 311 vectors, binary=7034B"
+  },
+  "language": "c",
+  "saved_at": 1795003452.3513868
+}

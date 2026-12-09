@@ -1,0 +1,91 @@
+{
+  "baseline_class_counts": {
+    "A": 39,
+    "B": 10,
+    "D": 1,
+    "correct": 74,
+    "other": 5,
+    "syntax_or_no_calc": 3,
+    "unscored": 1
+  },
+  "baseline_correct_rows": 76,
+  "candidate_class_counts": {
+    "A": 47,
+    "B": 7,
+    "D": 3,
+    "correct": 51,
+    "other": 5,
+    "syntax_or_no_calc": 19,
+    "unscored": 1
+  },
+  "candidate_correct_rows": 55,
+  "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "device": "mps",
+  "fallback": {
+    "alarm": false,
+    "decision_steps": 1073,
+    "fallback_decisions": 0,
+    "fallback_rate": 0.0,
+    "rows_with_fallback": 0
+  },
+  "hypothesis": "experiments/E039_constrained_calc_decoding_plan_v3/hypothesis.md",
+  "label": "[host]",
+  "selection_rows": 133,
+  "stamp": "experiments/E039_constrained_calc_decoding_plan_v3/stamp.json",
+  "transitions": {
+    "class_A_fixed": 21,
+    "moved_into_B_or_D": 3,
+    "per_category": {
+      "arithmetic": {
+        "baseline_correct": 24,
+        "candidate_correct": 43,
+        "rows": 48
+      },
+      "arithmetic and math help": {
+        "baseline_correct": 0,
+        "candidate_correct": 0,
+        "rows": 1
+      },
+      "calc errors": {
+        "baseline_correct": 2,
+        "candidate_correct": 4,
+        "rows": 4
+      },
+      "calculator_help": {
+        "baseline_correct": 0,
+        "candidate_correct": 0,
+        "rows": 1
+      },
+      "precedence": {
+        "baseline_correct": 3,
+        "candidate_correct": 4,
+        "rows": 8
+      },
+      "recall and arithmetic": {
+        "baseline_correct": 0,
+        "candidate_correct": 0,
+        "rows": 1
+      },
+      "reverse conversion": {
+        "baseline_correct": 7,
+        "candidate_correct": 0,
+        "rows": 22
+      },
+      "unit conversion": {
+        "baseline_correct": 37,
+        "candidate_correct": 0,
+        "rows": 43
+      },
+      "unit-conversion": {
+        "baseline_correct": 0,
+        "candidate_correct": 0,
+        "rows": 1
+      },
+      "word problem": {
+        "baseline_correct": 3,
+        "candidate_correct": 4,
+        "rows": 4
+      }
+    }
+  }
+}

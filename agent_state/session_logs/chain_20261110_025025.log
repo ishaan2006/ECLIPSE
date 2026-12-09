@@ -1,0 +1,20 @@
+Warning: this sign-in ends between 2026-11-16 and 2026-11-19 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+This pass finished P2-T02, P2-T05, P2-T04 and P2-T06 on the host and in the CEmu stand-in ROM, all merged to `main` with `--no-ff`. Fast tests (60) pass and ruff is clean. The next pass has been launched.
+
+**Done this pass**
+- **P2-T02 (INT8 MLP 256-64-64-10, QAT):** the frozen IR and golden vectors are in `models/mnist_int8_mlp`. Float accuracy is 97.48%, which misses the 98% criterion. The integer reference scores 97.96%, and the fake-quantized model 98.01%.
+- **P2-T05 (logic gate network, host):** 8000 gates × 4 layers reaches 95.35% discretized accuracy, below the 97% criterion. Each doubling of gates gave about one point at four times the cost, so I stopped there.
+- **P2-T04 (`MLPINF` in CEmu):** bit-exact on all 1000 test images (0 logit mismatches), 977 correct, and a median of 14,157,630 cycles per inference, all labelled `[CEmu-standin-rom]`.
+- **P2-T06 (gate network on the calculator):** byte variant `LGNINF` and bit-sliced variant `LGNBIT` are both bit-exact on the 100 golden images. Cycles are 55,614,589 per image (byte) and 6,840,680 per image (bit-sliced, from an 8-image group).
+
+**Decisions and findings to check**
+- Both unmet criteria (float 98%, gate network 97%) are logged in `DECISIONS.md`. The MLP alone meets gate G2's 97% threshold.
+- On the stand-in ROM, the `os_ChkFindSym` data pointer for an archived AppVar sits 12 + name-length bytes before the payload. The programs apply that offset and stop with a fatal error if the first bytes are wrong. The device convention is unverified and H008 and H009 check it.
+- I fixed three bugs before committing: a `uint8` overflow in the gate-network class counts, stale requantization constants, and the archive offset. Tests now check the constants against the IR.
+
+**Waiting on you (HUMAN_QUEUE)**
+- **H008:** device run of `MLPINF` with 7 AppVars. This gates P2-T07.
+- **H009:** device runs of `LGNINF` and `LGNBIT` with 6 AppVars. This also gates P2-T07.
+- **H007** (device benchmarks, gates P1-T05 and G1) and **H006** (Claude sign-in renewal, due before 2026-11-16) are still open.
+
+The P3 tasks from section 9 are not yet in `TASKS.json`. The next pass will add them and start P3-T05.4 (stories260K calculator runtime), then P3-T06 (Bonsai forensics) last.

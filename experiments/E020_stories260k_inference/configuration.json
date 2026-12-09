@@ -1,0 +1,16 @@
+{
+  "experiment_id": "E020",
+  "program": "calc/infer_llama_stories260k (LLAMAI), built by make in that folder, bin/LLAMAI.8xp",
+  "measurement_clock": "Timer 2 on TIMER_32K (32768 Hz), timer_GetSafe",
+  "timer_ticks_per_second": 32768,
+  "forward_pass_position": 31,
+  "repetitions_per_run": 31,
+  "independent_runs": 3,
+  "rom_label": "CEmu-standin-rom",
+  "rom_path_outside_git": "eclipse_private/calculator.rom (OS about 5.3, not a Python edition)",
+  "emulator": "cemu-headless built from CEmu commit 430510c with the dump-ram patch",
+  "toolchain": "CE C/C++ toolchain v15.0 (clang 19.1.0), CEdev/bin",
+  "model_files": "build/P3-T05.4.3 (LLW00-04, LLTOK) from models via compiler/pack_eclipse_ir_into_appvars.py",
+  "cpu_clock_setting": "not recorded; the 48 MHz CPU timer wraps every 0.35 s, so cycles are not reported",
+  "hardware_revision": "emulated, not measured on a Python-edition calculator"
+}

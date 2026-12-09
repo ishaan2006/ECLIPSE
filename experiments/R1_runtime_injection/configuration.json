@@ -1,0 +1,12 @@
+{
+  "task_id": "R1",
+  "student_checkpoint": "build/S3-T19b/student_best.pt",
+  "student_checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "selection_rows": 133,
+  "selection_split_fraction": 0.05,
+  "selection_split_seed": 20261112,
+  "runtime_change": "drop leading token ID 929 from standalone calc-result tokenization",
+  "measurement_label": "[host]",
+  "hypothesis_commit": "b1317af",
+  "e038_e041_result_files_modified": false
+}

@@ -1,0 +1,19 @@
+{
+  "experiment_id": "E045",
+  "hypothesis_commit": "5c1137b",
+  "student_checkpoint": {"path": "build/S3-T19b/student_best.pt", "sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602"},
+  "selection_rows": 133,
+  "selection_split_seed": 20261112,
+  "training_rows": 2524,
+  "epochs": 20,
+  "steps": 1580,
+  "learning_rate": 0.003,
+  "batch_rows": 32,
+  "seed": 0,
+  "trainable_parameters": "pointer head only (query/key 256->64, gate 256->1, log scale)",
+  "base_weights_changed": false,
+  "arithmetic_eval_150_rows_loaded": false,
+  "old_eval_loaded": false,
+  "measurement_label": "[host]",
+  "device": "mps"
+}

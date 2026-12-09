@@ -1,0 +1,54 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert PyTorch MPS performance engineer optimizing `evaluate_bot_token_loss` (`train/stage3_dataset.py`).
+
+    Your goal is to minimize `median_ms` on MPS for `fast_evaluate_bot_token_loss(model, examples, seq_len, device)` while preserving `parity_ok == 1.0` (`loss_diff < 1e-4` and `model.training` restored to `True` at the end).
+
+    ### Why the Seed is Slow
+    - Runs `for ex in examples:` at **batch_size = 1**!
+    - Does **NOT** use `@torch.no_grad()` / `with torch.inference_mode():`, so it builds full autograd graphs for every eval example!
+    - Calls `.item()` twice per example (2 CPU–MPS syncs per example)!
+    - Ideas:
+      1. Wrap evaluation in `with torch.inference_mode():` (or `torch.no_grad()`).
+      2. **Batch examples** (e.g. `batch_size = 32` or `64`), padding only to `max_t_len_in_batch` (`min(seq_len, max_len - 1)`), with `mask = 0` on pad tokens (`token 2`), and accumulate `total_nll` + `total_tokens` on-device as 0-D tensors with **a single `.item()` at the end**!
+      3. Care: in causal models (`minGRU` + causal attention), padding on the right (`mask = 0`) does NOT affect earlier tokens, so batched `logits[:, :t_len, :]` matches `batch_size=1` **bit-for-bit** (`loss_diff < 1e-6`)!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

@@ -1,0 +1,16 @@
+{
+  "measurement_source": "host-int",
+  "fact_refusals": 20,
+  "fact_total": 20,
+  "new_failing_rows": [
+    "arithmetic_word-A09H-01",
+    "arithmetic_word-A09H-02",
+    "arithmetic_word-A09H-03",
+    "arithmetic_word-A09H-04",
+    "arithmetic_word-A09H-05",
+    "tool_error-E02-01",
+    "tool_error-E02-02",
+    "tool_error-E02-03"
+  ],
+  "locked_fact_score_note": "Gold requires factual answers, so refusal remains incorrect under locked scoring."
+}

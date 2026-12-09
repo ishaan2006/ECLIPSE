@@ -1,0 +1,15 @@
+{
+  "experiment_id": "E003",
+  "toolchain": "CE C/C++ toolchain v15.0 (clang 19.1.0, ez80 target), CEdev at ./CEdev",
+  "build_flags": "-Wall -Wextra -Oz (LTO on), LIBLOAD_LIBS empty, ARCHIVED=NO",
+  "program": "calc/bench_memory_regions (BENCHMEM)",
+  "archive_appvar": "ECMEM, 30000 bytes, convbin -r (archived), deterministic pattern from source/make_archive_appvar_for_memory_test.py",
+  "emulator": "CEmu headless, source commit 430510c539cce0886b60fd51c8ff1b8d0709c2f9 plus tools/eclipse_cemu_runner/patches/0001-headless-dump-ram.patch",
+  "rom_label": "CEmu-standin-rom",
+  "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+  "hardware_revision": "emulated device=0 (TI-84 Plus CE), revision=2, python=0",
+  "repetitions": 31,
+  "runs": 3,
+  "runner_change": "tools/run_calculator_program_in_cemu.py gained --send-archive (send-file archive), added in this experiment",
+  "host_machine": "Apple Silicon Mac, macOS 25.5.0"
+}

@@ -1,0 +1,10 @@
+{
+  "knob_name": "copy_scalar",
+  "settings": [
+    {"setting_id": "scalar_0_5", "value": 0.5, "is_noop": false},
+    {"setting_id": "scalar_1_0", "value": 1.0, "is_noop": false},
+    {"setting_id": "scalar_1_5_noop", "value": 1.5, "is_noop": true},
+    {"setting_id": "scalar_2_0", "value": 2.0, "is_noop": false},
+    {"setting_id": "scalar_3_0", "value": 3.0, "is_noop": false}
+  ]
+}

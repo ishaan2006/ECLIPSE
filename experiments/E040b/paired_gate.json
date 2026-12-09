@@ -1,0 +1,72 @@
+{
+  "label": "[host]",
+  "incumbent": "E039 constrained shipped",
+  "candidate_step": 0,
+  "candidate_selected_rows": 111,
+  "gate": {
+    "status": "fail",
+    "b": 0,
+    "c": 0,
+    "net_gain": 0,
+    "one_sided_p": 1.0,
+    "rows": 133
+  },
+  "all_checkpoints": {
+    "0": {
+      "status": "fail",
+      "b": 0,
+      "c": 0,
+      "net_gain": 0,
+      "one_sided_p": 1.0,
+      "rows": 133
+    },
+    "50": {
+      "status": "fail",
+      "b": 7,
+      "c": 15,
+      "net_gain": -8,
+      "one_sided_p": 0.9737606048583984,
+      "rows": 133
+    },
+    "100": {
+      "status": "fail",
+      "b": 5,
+      "c": 12,
+      "net_gain": -7,
+      "one_sided_p": 0.9754791259765625,
+      "rows": 133
+    },
+    "150": {
+      "status": "fail",
+      "b": 6,
+      "c": 12,
+      "net_gain": -6,
+      "one_sided_p": 0.951873779296875,
+      "rows": 133
+    },
+    "200": {
+      "status": "fail",
+      "b": 7,
+      "c": 10,
+      "net_gain": -3,
+      "one_sided_p": 0.8338470458984375,
+      "rows": 133
+    },
+    "250": {
+      "status": "fail",
+      "b": 6,
+      "c": 7,
+      "net_gain": -1,
+      "one_sided_p": 0.70947265625,
+      "rows": 133
+    },
+    "300": {
+      "status": "fail",
+      "b": 5,
+      "c": 10,
+      "net_gain": -5,
+      "one_sided_p": 0.940765380859375,
+      "rows": 133
+    }
+  }
+}

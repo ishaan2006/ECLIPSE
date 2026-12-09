@@ -1,0 +1,50 @@
+{
+  "architecture_name": "hybrid_recurrent_attention_moe",
+  "description": "Stage 3 hybrid recurrent-attention model with mixture of experts (selected by E031 + E032)",
+  "selected_variant": "addon_copy_operator",
+  "kernel_family": "mlt_int8",
+  "config": {
+    "vocab_size": 1024,
+    "width": 256,
+    "num_layers": 6,
+    "layer_types": [
+      "mingru",
+      "mingru",
+      "mingru",
+      "attn",
+      "mingru",
+      "mingru"
+    ],
+    "kv_dim": 64,
+    "expert_hidden": 256,
+    "expert_count": 4,
+    "top_k_mask": 32,
+    "shared_anchor_units": 0,
+    "per_layer_embeddings": false,
+    "per_layer_emb_dim": 32,
+    "use_copy_operator": true,
+    "class_factored_head": true,
+    "qat": true,
+    "max_seq_len": 128
+  },
+  "metrics_host": {
+    "arm_name": "addon_copy_operator",
+    "parameters": 4405760,
+    "iterations": 250,
+    "batch_size": 16,
+    "elapsed_seconds": 53.58,
+    "estimated_ticks_32k_per_token": 107040.2,
+    "bot_token_loss": 1.59203,
+    "story_validation_loss": 4.099897,
+    "end_of_reply_rate": 0.977778,
+    "repetition_4gram_rate": 0.022222,
+    "name_recall_rate": 0.916667,
+    "calc_syntax_valid_rate": 0.0,
+    "calc_answer_accuracy": 0.0,
+    "ste_mean_words_per_reply": 6.648649,
+    "ste_mean_words_per_sentence": 5.378378,
+    "normal_mean_words_per_reply": 8.625,
+    "normal_mean_words_per_sentence": 5.4375,
+    "kept": true
+  }
+}

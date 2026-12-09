@@ -1,0 +1,29 @@
+{
+  "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "device": "mps",
+  "git_revision": "62623039cc9f3d1fb913b0b2e2f24ec0d4abcdd0",
+  "hypothesis": "experiments/O1_selection_baseline/hypothesis.md",
+  "label": "[host]",
+  "modes": {
+    "raw_no_injection": {
+      "correct_rows": 76,
+      "reproduction": {
+        "expected": 76,
+        "observed": 76,
+        "status": "reproduced"
+      },
+      "rows": 133
+    },
+    "shipped_runtime_injection": {
+      "correct_rows": 76,
+      "reproduction": {
+        "expected": 76,
+        "observed": 76,
+        "status": "reproduced"
+      },
+      "rows": 133
+    }
+  },
+  "selection_rows": 133,
+  "stamp": "experiments/O1_selection_baseline/stamp.json"
+}

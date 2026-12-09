@@ -1,0 +1,52 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert PyTorch MPS performance engineer optimizing Stage 3 student distillation (`train/distill_stage3_student.py`).
+
+    Your goal is to minimize `median_ms` for `fast_distill_loss(student_logits, teacher_logits, targets, mask)` (forward + backward on `[B=16, T=128, V=1024]`, PyTorch MPS), while maintaining `parity_ok == 1.0` (`loss_diff < 1e-4`, `grad_diff < 1e-4`, and `mask == 0` returning `0.0` with zero grad).
+
+    ### Why the Seed is Slow
+    - Computes `F.softmax(teacher_logits)`, `F.log_softmax(teacher_logits)`, `F.log_softmax(student_logits)`, and `F.cross_entropy` over ALL `16 * 128 = 2048` positions, even though `mask` is `0` on ~70% of positions (prompt tokens and injected `<calc>` digits)!
+    - Ideas to speed it up:
+      1. Filter to **active tokens only** (`active = mask.reshape(-1) > 0` or `torch.nonzero(flat_mask, as_tuple=True)[0]`) BEFORE computing `log_softmax`, `softmax`, and `cross_entropy`! (Handle `denom` carefully if `mask` has weights != 1.0, or `mask` in `{0, 1}` — note `mask.sum().clamp_min(1.0)` must still be used for exact scaling, and empty `active` must return `0.0 * student_logits.sum()` so `grad` is all zeros without error!).
+      2. Compute **`student_log_probs = F.log_softmax(s_active, dim=-1)` ONCE** and reuse it for BOTH KL (`-(teacher_probs * student_log_probs).sum() + (teacher_probs * teacher_log_probs).sum()`) AND CE (`-student_log_probs.gather(-1, t_active.unsqueeze(-1)).squeeze(-1)`)! That eliminates the redundant `F.cross_entropy` log-softmax pass completely!
+      3. Even better: **`0.5 * KL + 0.5 * CE` shares the exact same `student_log_probs`**, AND `teacher_probs` + `teacher_log_probs` are detached (`no_grad`)! You can even combine `(0.5 * teacher_probs + 0.5 * one_hot_target)` or `torch.nn.functional.nll_loss` with `student_log_probs`!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

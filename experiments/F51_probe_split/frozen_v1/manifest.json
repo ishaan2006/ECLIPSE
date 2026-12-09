@@ -1,0 +1,11 @@
+{
+  "file_sha256": "ba80e19ffddd51e5442e5dc39c48e0df4723e512ecdcb7aa6c176d7e3c1624b7",
+  "frozen": true,
+  "frozen_at_utc": "2026-11-12T22:25:46+00:00",
+  "owner_overlap_count": 0,
+  "owner_overlap_report": "probes_checked=200 eval_rows_compared=150 overlapping_probes=0 probe_indices=",
+  "row_count": 200,
+  "source_candidate": "experiments/F51_probe_split/candidate_v1/candidate_probes.jsonl",
+  "source_candidate_sha256": "ba80e19ffddd51e5442e5dc39c48e0df4723e512ecdcb7aa6c176d7e3c1624b7",
+  "split": "probe"
+}

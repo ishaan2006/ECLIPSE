@@ -1,0 +1,12 @@
+{
+  "commit": "0fb38185ac863c034a62d46ecff1b59b439a2bab",
+  "committed_blob_sha": "66c47265933a1f4b753ad9c244a623048041fb71",
+  "content_sha256": "a139f58ad8a7de00492b065b0ba1322f3939240087dc7551604ca10fb0ddaf9e",
+  "head_commit": "0fb38185ac863c034a62d46ecff1b59b439a2bab",
+  "hypothesis_blob_sha": "66c47265933a1f4b753ad9c244a623048041fb71",
+  "missing_sections": [],
+  "relative_path": "experiments/E045_copy_scalar_sweep/hypothesis.md",
+  "stamped_at_utc": "2026-11-12T23:26:48+00:00",
+  "status": "committed-matching",
+  "working_blob_sha": "66c47265933a1f4b753ad9c244a623048041fb71"
+}

@@ -1,0 +1,36 @@
+diff --git a/core/cpu.c b/core/cpu.c
+index 026cbe46..6a69bbc4 100644
+--- a/core/cpu.c
++++ b/core/cpu.c
+@@ -889,6 +889,8 @@ void cpu_restore_next(void) {
+     }
+ }
+ 
++void (*cpu_inst_hook)(uint32_t pc) = NULL;
++
+ void cpu_execute(void) {
+     /* variable declarations */
+     int8_t s;
+@@ -950,6 +952,10 @@ void cpu_execute(void) {
+             goto cpu_execute_bli_continue;
+         }
+         do {
++            /* ECLEMU: per-instruction hook (instruction boundary only) */
++            if (cpu_inst_hook && !cpu.PREFIX && !cpu.SUFFIX) {
++                cpu_inst_hook(cpu.registers.PC);
++            }
+             /* fetch opcode */
+             context.opcode = cpu_fetch_byte();
+             r->R += 2;
+diff --git a/core/cpu.h b/core/cpu.h
+index d09be12c..48248190 100644
+--- a/core/cpu.h
++++ b/core/cpu.h
+@@ -113,6 +113,7 @@ void cpu_reset(void);
+ void cpu_flush(uint32_t, bool);
+ void cpu_nmi(void);
+ void cpu_execute(void);
++extern void (*cpu_inst_hook)(uint32_t pc); /* ECLEMU profiling hook */
+ void cpu_restore_next(void);
+ void cpu_set_signal(uint8_t signal);
+ uint8_t cpu_check_signals(void);

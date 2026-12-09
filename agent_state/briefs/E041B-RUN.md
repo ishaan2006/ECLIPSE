@@ -1,0 +1,3 @@
+# E041B-RUN (plan section 4 E041b, mine)
+Goal: auxiliary loss, weight 0.1: cross-entropy of layer-3 attention over prompt positions against the known source position of each expression digit (from the deterministic parse of training rows). Control: same loss on shuffled source positions (must be a true shuffle, F69). Run both; keep only if the real arm beats the shuffled control AND the keep rule.
+Tools: F68 pointer-supervision preview, F69 shuffled-target generator (branch s3-e040-e041b-tools), F63 copy-source aligner. Hypothesis first. Acceptance: experiments/E041b/ results and verdict; make -C tests fast passes. needs_gpu=1.

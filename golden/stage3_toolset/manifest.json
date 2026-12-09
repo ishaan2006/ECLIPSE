@@ -1,0 +1,140 @@
+{
+  "build_info": {
+    "dropped": {
+      "duplicate_in_test_set": 52,
+      "over_token_budget:S06H": 6,
+      "overlaps_existing_data": 5
+    },
+    "existing_rows_hashed": 14406,
+    "existing_unique_prompt_hashes": 5335
+  },
+  "counts_by_behavior": {
+    "ask": 30,
+    "chat": 102,
+    "check": 24,
+    "followup": 42,
+    "mixed": 24,
+    "refuse": 63,
+    "tool": 256,
+    "tool_refuse": 41,
+    "typed": 176
+  },
+  "counts_by_category": {
+    "arithmetic_word": 81,
+    "chat": 82,
+    "check_work": 24,
+    "convert_word": 11,
+    "distractor_word": 27,
+    "evaluate_word": 7,
+    "fact_question": 20,
+    "followup": 42,
+    "linear_word": 68,
+    "missing_input": 30,
+    "mixed_turn": 24,
+    "oos_math": 43,
+    "oos_other": 40,
+    "quadratic_word": 36,
+    "system_word": 26,
+    "tool_error": 21,
+    "typed_calc": 39,
+    "typed_convert": 16,
+    "typed_evaluate": 19,
+    "typed_expand": 24,
+    "typed_factor": 23,
+    "typed_integral": 21,
+    "typed_solve": 34
+  },
+  "counts_by_prompt_case": {
+    "cased": 116,
+    "lower": 642
+  },
+  "counts_by_tier": {
+    "held_out_phrasing": 130,
+    "in_distribution": 628
+  },
+  "deferred": [
+    "C1 show steps",
+    "C1 practice",
+    "C2 calculator state",
+    "C3 function analysis",
+    "C5 teach formulas",
+    "C6 mini language",
+    "unit conversion (covered by the existing selection rows)"
+  ],
+  "file_sha256": {
+    "locked_call_hashes.txt": "f7a24d2435c8b969da19e5c3149d14f5d80480a92e238529718290e8313d6897",
+    "locked_prompt_hashes.txt": "53c4033c8052957f3ff0e8e2fb334f3a7b839c1adccd5b44d73baeb82af58136",
+    "reserved_templates.json": "05c4bb1e2839e58acbc15b068e562cbea8d098c52d24df43f524c939cc896147",
+    "test_v4.jsonl": "2e7ece53ccc4d2da0563d155b8a37c48f3a4d3504d8f185348bff854b939bc47"
+  },
+  "generator_md5": {
+    "tools/build_stage3_tool_testset.py": "0426d8a9b1695e33d8c12d1bacad8c1b",
+    "tools/stage3_testset_oracle.py": "88566437ecbf025e02c57199232a4f81",
+    "tools/stage3_testset_templates.py": "73a7249e5a19f4add3ead5a046e50692",
+    "tools/stage3_testset_templates2.py": "3e1f516b566feb23c67525a689b89144",
+    "tools/stage3_testset_templates3.py": "c754c0d2fdfae1c3128b1a5bba8f472c",
+    "tools/stage3_testset_templates4.py": "b4aaa31922f472180e25d55e52a8a184",
+    "tools/stage3_testset_templates5.py": "38ec6d2416661646b1770030cf34d719"
+  },
+  "held_out_template_ids": [
+    "A02H",
+    "A03H",
+    "A04H",
+    "A05H",
+    "A09H",
+    "A12H",
+    "L03H",
+    "L06H",
+    "L09H",
+    "L12H",
+    "Q06H",
+    "Q07H",
+    "S04H",
+    "S06H",
+    "TC10H",
+    "TC11H",
+    "TC12H",
+    "TE05H",
+    "TE06H",
+    "TF05H",
+    "TF06H",
+    "TI05H",
+    "TI06H",
+    "TS07H",
+    "TS08H",
+    "TV04H",
+    "TV05H",
+    "TW03H",
+    "TX05H",
+    "TX06H",
+    "TY02H"
+  ],
+  "policy_for_training_generator": [
+    "Never use the wording of a held_out_template_id (reserved_templates.json lists them).",
+    "Reject any generated row whose first user turn hash, or whole-conversation hash for multi-turn rows (tools.build_stage3_tool_testset.conversation_hash), is in locked_prompt_hashes.txt.",
+    "Reject any generated row whose tool call (spaces removed, length >= 7) hash is in locked_call_hashes.txt.",
+    "Do not edit test_v4.jsonl. A changed set is a new version (test_v5) with a new manifest."
+  ],
+  "provisional": [
+    "Reply texts for refuse, ask, chat and check rows are placeholders. Scoring uses behavior, reason, slot and checks.",
+    "Refusal format is open (owner: placeholder for now): scope doc 2d (oos token plus reason token) vs 10.1 (no new tokens).",
+    "Owner decision 2026-11-17: factual questions are answered (fact_question category, gold answers). Time-sensitive facts (current office holders) are refused as LIVE.",
+    "check_work rows need the line checker, which is not built. They test the checker, not model generation."
+  ],
+  "reference_md5_at_build": {
+    "reference/stage3_tool_constraint.py": "013ec6718e155355a927e5f4ab224030",
+    "reference/stage3_tool_math.py": "ffc26797eb9b8e6bf41563a3af78e1fa",
+    "reference/stage3_tools.py": "7a95c830933c0863252e3c25fb11ead2"
+  },
+  "rows": 758,
+  "seed": 20261117,
+  "style_token": "ste",
+  "token_limits": {
+    "context_cap": 128,
+    "margin": 8,
+    "max_context_total": 120,
+    "max_generated_reply": 43,
+    "reply_cap": 45
+  },
+  "version": "test_v4"
+}

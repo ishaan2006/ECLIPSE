@@ -1,0 +1,87 @@
+{"event": "start", "device": "mps", "rotation": "none", "rotated_layers": 0, "ternary_layers": 42, "parameters": 4197632, "iterations": 4000, "batch_size": 32}
+{"event": "train", "iteration": 0, "loss": 4.531501770019531, "cross_entropy": 5.195957183837891, "seconds": 0.7}
+{"event": "train", "iteration": 50, "loss": 2.0237083435058594, "cross_entropy": 2.704737424850464, "seconds": 21.8}
+{"event": "train", "iteration": 100, "loss": 1.3578038215637207, "cross_entropy": 2.0087053775787354, "seconds": 43.1}
+{"event": "train", "iteration": 150, "loss": 1.1489191055297852, "cross_entropy": 1.8111109733581543, "seconds": 64.4}
+{"event": "train", "iteration": 200, "loss": 1.0840836763381958, "cross_entropy": 1.7488007545471191, "seconds": 85.6}
+{"event": "train", "iteration": 250, "loss": 1.0604300498962402, "cross_entropy": 1.7260783910751343, "seconds": 106.9}
+{"event": "train", "iteration": 300, "loss": 1.0213971138000488, "cross_entropy": 1.6793806552886963, "seconds": 128.1}
+{"event": "train", "iteration": 350, "loss": 0.9993880987167358, "cross_entropy": 1.6508653163909912, "seconds": 149.3}
+{"event": "train", "iteration": 400, "loss": 1.0243045091629028, "cross_entropy": 1.7121126651763916, "seconds": 170.4}
+{"event": "train", "iteration": 450, "loss": 0.9740322828292847, "cross_entropy": 1.6358892917633057, "seconds": 191.6}
+{"event": "train", "iteration": 500, "loss": 0.9417942762374878, "cross_entropy": 1.5722110271453857, "seconds": 212.8}
+{"event": "train", "iteration": 550, "loss": 0.9803192615509033, "cross_entropy": 1.651242971420288, "seconds": 233.9}
+{"event": "train", "iteration": 600, "loss": 1.009564757347107, "cross_entropy": 1.6944959163665771, "seconds": 255.1}
+{"event": "train", "iteration": 650, "loss": 0.949013352394104, "cross_entropy": 1.5965120792388916, "seconds": 276.2}
+{"event": "train", "iteration": 700, "loss": 0.9752460718154907, "cross_entropy": 1.6384092569351196, "seconds": 297.4}
+{"event": "train", "iteration": 750, "loss": 0.9221848845481873, "cross_entropy": 1.5454087257385254, "seconds": 318.5}
+{"event": "train", "iteration": 800, "loss": 0.9306070804595947, "cross_entropy": 1.5783705711364746, "seconds": 339.6}
+{"event": "train", "iteration": 850, "loss": 0.9147536754608154, "cross_entropy": 1.5402593612670898, "seconds": 360.8}
+{"event": "train", "iteration": 900, "loss": 0.9715172052383423, "cross_entropy": 1.6378995180130005, "seconds": 381.9}
+{"event": "train", "iteration": 950, "loss": 0.9330898523330688, "cross_entropy": 1.5820496082305908, "seconds": 403.1}
+{"event": "validation", "iteration": 999, "validation_loss": 1.612714594602585, "seconds": 425.3}
+{"event": "train", "iteration": 1000, "loss": 0.9182156324386597, "cross_entropy": 1.5488498210906982, "seconds": 425.8}
+{"event": "train", "iteration": 1050, "loss": 0.9567861557006836, "cross_entropy": 1.6188273429870605, "seconds": 447.0}
+{"event": "train", "iteration": 1100, "loss": 0.9472402334213257, "cross_entropy": 1.6106457710266113, "seconds": 468.2}
+{"event": "train", "iteration": 1150, "loss": 0.9431059956550598, "cross_entropy": 1.5994346141815186, "seconds": 489.4}
+{"event": "train", "iteration": 1200, "loss": 0.9495683908462524, "cross_entropy": 1.6219196319580078, "seconds": 510.5}
+{"event": "train", "iteration": 1250, "loss": 0.9527875185012817, "cross_entropy": 1.6212172508239746, "seconds": 531.7}
+{"event": "train", "iteration": 1300, "loss": 0.9717844128608704, "cross_entropy": 1.649105191230774, "seconds": 552.9}
+{"event": "train", "iteration": 1350, "loss": 0.9594327211380005, "cross_entropy": 1.636967420578003, "seconds": 574.0}
+{"event": "train", "iteration": 1400, "loss": 0.879118025302887, "cross_entropy": 1.50095534324646, "seconds": 595.2}
+{"event": "train", "iteration": 1450, "loss": 0.9462970495223999, "cross_entropy": 1.6165196895599365, "seconds": 616.3}
+{"event": "train", "iteration": 1500, "loss": 0.9486347436904907, "cross_entropy": 1.6228641271591187, "seconds": 637.4}
+{"event": "train", "iteration": 1550, "loss": 0.9293873310089111, "cross_entropy": 1.5787386894226074, "seconds": 658.6}
+{"event": "train", "iteration": 1600, "loss": 0.8627701997756958, "cross_entropy": 1.475833773612976, "seconds": 679.7}
+{"event": "train", "iteration": 1650, "loss": 0.9250878095626831, "cross_entropy": 1.5880565643310547, "seconds": 700.8}
+{"event": "train", "iteration": 1700, "loss": 0.9701341390609741, "cross_entropy": 1.6657795906066895, "seconds": 722.0}
+{"event": "train", "iteration": 1750, "loss": 0.9172320365905762, "cross_entropy": 1.5653588771820068, "seconds": 743.1}
+{"event": "train", "iteration": 1800, "loss": 0.9298933744430542, "cross_entropy": 1.5925077199935913, "seconds": 764.1}
+{"event": "train", "iteration": 1850, "loss": 0.9233546257019043, "cross_entropy": 1.5799020528793335, "seconds": 785.1}
+{"event": "train", "iteration": 1900, "loss": 0.9308721423149109, "cross_entropy": 1.6017614603042603, "seconds": 806.1}
+{"event": "train", "iteration": 1950, "loss": 0.8694112300872803, "cross_entropy": 1.4820396900177002, "seconds": 827.2}
+{"event": "validation", "iteration": 1999, "validation_loss": 1.5758003890514374, "seconds": 849.2}
+{"event": "train", "iteration": 2000, "loss": 0.8840690851211548, "cross_entropy": 1.517876148223877, "seconds": 849.7}
+{"event": "train", "iteration": 2050, "loss": 0.9146456718444824, "cross_entropy": 1.5721203088760376, "seconds": 870.8}
+{"event": "train", "iteration": 2100, "loss": 0.9134749174118042, "cross_entropy": 1.5725679397583008, "seconds": 892.0}
+{"event": "train", "iteration": 2150, "loss": 0.9469869136810303, "cross_entropy": 1.6350421905517578, "seconds": 913.1}
+{"event": "train", "iteration": 2200, "loss": 0.911508321762085, "cross_entropy": 1.575695514678955, "seconds": 934.2}
+{"event": "train", "iteration": 2250, "loss": 0.8789778351783752, "cross_entropy": 1.5161832571029663, "seconds": 955.3}
+{"event": "train", "iteration": 2300, "loss": 0.9068888425827026, "cross_entropy": 1.5641117095947266, "seconds": 976.5}
+{"event": "train", "iteration": 2350, "loss": 0.91921466588974, "cross_entropy": 1.5866779088974, "seconds": 997.6}
+{"event": "train", "iteration": 2400, "loss": 0.8903642296791077, "cross_entropy": 1.5385531187057495, "seconds": 1018.7}
+{"event": "train", "iteration": 2450, "loss": 0.9023600816726685, "cross_entropy": 1.5608009099960327, "seconds": 1039.8}
+{"event": "train", "iteration": 2500, "loss": 0.9515097141265869, "cross_entropy": 1.6502271890640259, "seconds": 1060.9}
+{"event": "train", "iteration": 2550, "loss": 0.884142279624939, "cross_entropy": 1.5307621955871582, "seconds": 1082.0}
+{"event": "train", "iteration": 2600, "loss": 0.9188703894615173, "cross_entropy": 1.5953924655914307, "seconds": 1103.1}
+{"event": "train", "iteration": 2650, "loss": 0.923466682434082, "cross_entropy": 1.6112018823623657, "seconds": 1124.2}
+{"event": "train", "iteration": 2700, "loss": 0.8848474621772766, "cross_entropy": 1.5359694957733154, "seconds": 1145.3}
+{"event": "train", "iteration": 2750, "loss": 0.8742232322692871, "cross_entropy": 1.510993480682373, "seconds": 1166.4}
+{"event": "train", "iteration": 2800, "loss": 0.9206116795539856, "cross_entropy": 1.5972484350204468, "seconds": 1187.5}
+{"event": "train", "iteration": 2850, "loss": 0.8517089486122131, "cross_entropy": 1.483154535293579, "seconds": 1208.6}
+{"event": "train", "iteration": 2900, "loss": 0.9129300713539124, "cross_entropy": 1.5855811834335327, "seconds": 1229.7}
+{"event": "train", "iteration": 2950, "loss": 0.8987653851509094, "cross_entropy": 1.5601989030838013, "seconds": 1250.8}
+{"event": "validation", "iteration": 2999, "validation_loss": 1.547263354063034, "seconds": 1272.9}
+{"event": "train", "iteration": 3000, "loss": 0.9566983580589294, "cross_entropy": 1.6735758781433105, "seconds": 1273.3}
+{"event": "train", "iteration": 3050, "loss": 0.8722705841064453, "cross_entropy": 1.5201380252838135, "seconds": 1294.5}
+{"event": "train", "iteration": 3100, "loss": 0.8800801038742065, "cross_entropy": 1.5386523008346558, "seconds": 1315.7}
+{"event": "train", "iteration": 3150, "loss": 0.8515231013298035, "cross_entropy": 1.4805986881256104, "seconds": 1336.9}
+{"event": "train", "iteration": 3200, "loss": 0.8834362030029297, "cross_entropy": 1.5452563762664795, "seconds": 1358.0}
+{"event": "train", "iteration": 3250, "loss": 0.8419214487075806, "cross_entropy": 1.4741981029510498, "seconds": 1379.1}
+{"event": "train", "iteration": 3300, "loss": 0.9144164323806763, "cross_entropy": 1.6001574993133545, "seconds": 1400.2}
+{"event": "train", "iteration": 3350, "loss": 0.9327632188796997, "cross_entropy": 1.6376607418060303, "seconds": 1421.3}
+{"event": "train", "iteration": 3400, "loss": 0.8427793979644775, "cross_entropy": 1.4757211208343506, "seconds": 1442.4}
+{"event": "train", "iteration": 3450, "loss": 0.8487648963928223, "cross_entropy": 1.4874677658081055, "seconds": 1463.5}
+{"event": "train", "iteration": 3500, "loss": 0.9238259792327881, "cross_entropy": 1.6215986013412476, "seconds": 1484.7}
+{"event": "train", "iteration": 3550, "loss": 0.8722934722900391, "cross_entropy": 1.528712272644043, "seconds": 1505.8}
+{"event": "train", "iteration": 3600, "loss": 0.8514353632926941, "cross_entropy": 1.5018969774246216, "seconds": 1526.9}
+{"event": "train", "iteration": 3650, "loss": 0.8505095839500427, "cross_entropy": 1.4837770462036133, "seconds": 1548.0}
+{"event": "train", "iteration": 3700, "loss": 0.8973041772842407, "cross_entropy": 1.57652747631073, "seconds": 1569.1}
+{"event": "train", "iteration": 3750, "loss": 0.8880364894866943, "cross_entropy": 1.5579495429992676, "seconds": 1590.2}
+{"event": "train", "iteration": 3800, "loss": 0.8226245641708374, "cross_entropy": 1.4451947212219238, "seconds": 1611.3}
+{"event": "train", "iteration": 3850, "loss": 0.8464018106460571, "cross_entropy": 1.4834749698638916, "seconds": 1632.4}
+{"event": "train", "iteration": 3900, "loss": 0.8269307017326355, "cross_entropy": 1.448652744293213, "seconds": 1653.5}
+{"event": "train", "iteration": 3950, "loss": 0.8293938040733337, "cross_entropy": 1.463610053062439, "seconds": 1674.6}
+{"event": "validation", "iteration": 3999, "validation_loss": 1.5303520023822785, "seconds": 1696.8}
+{"event": "validation_final_hard", "validation_loss": 1.5303520023822785, "seconds": 1698.2}
+{"event": "done", "seconds": 1698.2, "seconds_per_iteration": 0.4246, "final_validation_loss": 1.5303520023822785, "sign_agreement_pooled": 0.9786316796226117, "zero_fraction_pooled": 0.2926991780598958}

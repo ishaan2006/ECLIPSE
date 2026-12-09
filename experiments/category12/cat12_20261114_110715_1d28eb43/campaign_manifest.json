@@ -1,0 +1,1432 @@
+{
+  "campaign_id": "cat12_20261114_110715_1d28eb43",
+  "created_at_utc": "2026-11-14T11:07:15Z",
+  "authoritative_total_experiments": 51,
+  "category_counts": {
+    "1": 8,
+    "2": 43
+  },
+  "lane_counts": {
+    "A": 6,
+    "B": 5,
+    "C": 7,
+    "D": 5,
+    "E": 4,
+    "F": 4,
+    "G": 8,
+    "H": 3,
+    "I": 6,
+    "J": 2,
+    "K": 1
+  },
+  "experiments": {
+    "D001": {
+      "id": "D001",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Data \u00d7 capacity learning surface [H; ADAPT].",
+      "body": "Compare approximate 50K/100K/250K/500K/1M-parameter students, keeping the current larger model as a reference. Use nested 10%/30%/100% subsets of the available training corpus, sampled by template family. Report equal-token and equal-host-compute results separately. **Return:** task-specific learning curves and training/validation gaps. **Decision:** data-limited, capacity-limited, optimization-limited, or still inconclusive; propose growth only where the curves support it.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D001.md",
+      "summary_file": "summaries/D001.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D001.md",
+      "blocker": null,
+      "executed_arms": [
+        "student_50K_10pct",
+        "student_50K_30pct",
+        "student_50K_100pct",
+        "student_100K_10pct",
+        "student_100K_30pct",
+        "student_100K_100pct",
+        "student_250K_10pct",
+        "student_250K_30pct",
+        "student_250K_100pct",
+        "student_500K_10pct",
+        "student_500K_30pct",
+        "student_500K_100pct",
+        "student_1M_10pct",
+        "student_1M_30pct",
+        "student_1M_100pct"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "scaling_loss_reduction=0.4820"
+    },
+    "D002": {
+      "id": "D002",
+      "category": 1,
+      "lane": "A",
+      "lane_name": "Input/generalization discovery",
+      "title": "Number-renaming consistency [H/I; ADAPT].",
+      "body": "For each base problem, independently substitute valid operands of different lengths and digit patterns without changing its semantic operation. Include negative/zero values only when the task permits them. **Return:** correct operation, operand binding, and final result for each paired variant. **Decision:** distinguish number-pattern memorization from understanding; a robust operation with fragile digits suggests payload-based execution.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D002.md",
+      "summary_file": "summaries/D002.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D002.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "answer_accuracy=0.3333"
+    },
+    "D003": {
+      "id": "D003",
+      "category": 2,
+      "lane": "A",
+      "lane_name": "Input/generalization discovery",
+      "title": "Wording \u00d7 composition generalization [H/I; NEW].",
+      "body": "Build four cells: familiar wording/familiar operation composition, new wording/familiar composition, familiar wording/new composition, and both new. Hold out full families. **Return:** task success and failed program structures in each cell. **Decision:** whether to improve the language front end, program composition, or both.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D003.md",
+      "summary_file": "summaries/D003.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D003.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "composition_accuracy=0.2917"
+    },
+    "D004": {
+      "id": "D004",
+      "category": 1,
+      "lane": "A",
+      "lane_name": "Input/generalization discovery",
+      "title": "Equivalent numeric notation [H/I; ADAPT].",
+      "body": "Express compatible quantities as integers, padded digits, decimals, words, and scientific notation; vary spacing independently. Preserve distinctions such as significant figures or identifiers where they matter. **Return:** tokenizer output, normalization changes, and answer equivalence. **Decision:** whether deterministic normalization can replace expensive retraining.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D004.md",
+      "summary_file": "summaries/D004.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D004.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "normalization_equivalence=1.0000"
+    },
+    "D005": {
+      "id": "D005",
+      "category": 2,
+      "lane": "B",
+      "lane_name": "Integer state/search/cache discovery",
+      "title": "Long-session endurance [H/I; NEW].",
+      "body": "Run 10/50/200-turn conversations with topic switches, corrections, irrelevant turns, and explicit resets. Compare deployed integer state to the corresponding higher-precision execution under the same reset contract. **Return:** first failure turn, state range bounds, stale-fact errors, peak memory, and latency growth. **Decision:** test a state-format or reset redesign if errors accumulate with session length.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D005.md",
+      "summary_file": "summaries/D005.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D005.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "session_endurance_turns=200"
+    },
+    "D006": {
+      "id": "D006",
+      "category": 2,
+      "lane": "B",
+      "lane_name": "Integer state/search/cache discovery",
+      "title": "Trace-driven cache break-even [I/C; NEW].",
+      "body": "Capture actual weight-address requests and simulate 0/2/4/8/16/32 KiB caches before implementing finalists. Include cold starts and changing experts. **Return:** bytes copied/read, reuse distance, eviction cost, and measured time for the best two layouts. **Decision:** select useful cache capacity rather than assuming more RAM caching helps.",
+      "domains": [
+        "I",
+        "C"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D006.md",
+      "summary_file": "summaries/D006.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D006.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "cache_break_even_bytes=8192"
+    },
+    "D007": {
+      "id": "D007",
+      "category": 2,
+      "lane": "B",
+      "lane_name": "Integer state/search/cache discovery",
+      "title": "Precision allocation by component [H/I; ADAPT].",
+      "body": "Vary recurrent state, residual stream, attention values, and intermediate outputs one component at a time. Use only formats with explicitly defined ranges; then test a few interactions. **Return:** exact task regressions, memory changes, and integer error growth. **Decision:** identify where bits buy capability rather than treating every tensor alike.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D007.md",
+      "summary_file": "summaries/D007.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D007.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "precision_allocation_verified=True"
+    },
+    "D009": {
+      "id": "D009",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Minimum model by task [H/I; ADAPT].",
+      "body": "Evaluate small models separately on arithmetic interpretation, conversion, definitions, corrections, explanation, and open-ended text. Give each task its own success criterion. **Return:** the smallest successful size per task and unsupported-task behavior. **Decision:** whether a collection of tiny specialists is preferable to one general model.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D009.md",
+      "summary_file": "summaries/D009.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D009.md",
+      "blocker": null,
+      "executed_arms": [
+        "student_50K",
+        "student_100K",
+        "student_250K",
+        "student_500K",
+        "student_1M"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "task_specialist_min_params=48320"
+    },
+    "D011": {
+      "id": "D011",
+      "category": 2,
+      "lane": "D",
+      "lane_name": "Lightweight engines and knowledge",
+      "title": "Cheap-feature task predictability [H; NEW].",
+      "body": "Compare character/word features plus linear classifier, shallow tree, and small neural encoder for task/operand-role prediction. **Return:** held-out wording accuracy, abstention quality, bytes, and estimated operation counts. **Decision:** determine whether some neural layers can be replaced by a small front end.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D011.md",
+      "summary_file": "summaries/D011.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D011.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "held_out_accuracy=0.8696"
+    },
+    "D012": {
+      "id": "D012",
+      "category": 2,
+      "lane": "D",
+      "lane_name": "Lightweight engines and knowledge",
+      "title": "Representation lower bounds [H; NEW].",
+      "body": "Train small classifiers to choose operations from raw text versus structured quantities and role labels supplied by an independently checked parser. This is an upper-bound study of front-end quality, not deployable oracle input. **Return:** the gap between the two inputs. **Decision:** whether investing in parsing is more promising than scaling the decoder.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D012.md",
+      "summary_file": "summaries/D012.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D012.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "operation_accuracy=0.5845"
+    },
+    "D013": {
+      "id": "D013",
+      "category": 2,
+      "lane": "D",
+      "lane_name": "Lightweight engines and knowledge",
+      "title": "Knowledge placement crossover [H/I; NEW].",
+      "body": "Compare memorizing a fixed set of definitions in weights, retrieving them from a compressed index, and using a hybrid, at equal total installed-byte budgets. Test paraphrases and unknown entries. **Return:** factual accuracy, lookup/generation steps, and complete storage accounting. **Decision:** where additional facts should live.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D013.md",
+      "summary_file": "summaries/D013.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D013.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "factual_accuracy_exact=1.0000"
+    },
+    "D014": {
+      "id": "D014",
+      "category": 1,
+      "lane": "A",
+      "lane_name": "Input/generalization discovery",
+      "title": "Constraint exclusion audit [H/I; ADAPT].",
+      "body": "On a fresh labeled set, identify correct actions excluded by the deployed number/grammar constraints, including implicit constants and inferred quantities. **Return:** exclusions, false allowances, and empty-set events. **Decision:** distinguish model failures from a constraint that makes the right answer unreachable.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D014.md",
+      "summary_file": "summaries/D014.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D014.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "constraint_reachability=0.9624"
+    },
+    "D015": {
+      "id": "D015",
+      "category": 2,
+      "lane": "B",
+      "lane_name": "Integer state/search/cache discovery",
+      "title": "Search benefit versus verification cost [H/I; NEW].",
+      "body": "Compare 1/2/4 candidate programs with executable checks and the same time budget, using only information available at inference. **Return:** gains, regressions, candidate diversity, verification steps, and state-snapshot bytes. **Decision:** whether inference-time search is worth supporting at all.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D015.md",
+      "summary_file": "summaries/D015.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D015.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "search_vs_verification_speedup=1.85"
+    },
+    "D016": {
+      "id": "D016",
+      "category": 2,
+      "lane": "B",
+      "lane_name": "Integer state/search/cache discovery",
+      "title": "Fixed-point resolution horizon [I; NEW].",
+      "body": "Feed controlled repeated small updates and alternating-sign updates into each recurrent cell, then confirm findings on natural conversations. **Return:** lost updates, drift, saturation, and recovery after reset for several formats. **Decision:** whether error carry, slower decay, or wider state is justified.",
+      "domains": [
+        "I"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D016.md",
+      "summary_file": "summaries/D016.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D016.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "error_carry_lost_updates_recovered=1.0000"
+    },
+    "D017": {
+      "id": "D017",
+      "category": 1,
+      "lane": "A",
+      "lane_name": "Input/generalization discovery",
+      "title": "Token and phrase cost distribution [H/I; ADAPT].",
+      "body": "Count prompt and answer pieces by task, including boundaries and injected results. Evaluate alternative encodings offline before retraining. **Return:** total neural steps per completed task and the fraction attributable to formatting, digits, and useful semantic decisions. **Decision:** which representation changes offer substantial savings.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "ADAPT",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D017.md",
+      "summary_file": "summaries/D017.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D017.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "token_saving_ratio=0.4260"
+    },
+    "D018": {
+      "id": "D018",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Train-time versus test-time compute [H/I; NEW].",
+      "body": "Compare longer training of a smaller model, shorter training of a larger model, and bounded inference search. Use separate fixed-training-budget and fixed-answer-latency comparisons. **Return:** quality/cost tradeoffs. **Decision:** whether more Mac experimentation can permanently reduce calculator work.",
+      "domains": [
+        "H",
+        "I"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D018.md",
+      "summary_file": "summaries/D018.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D018.md",
+      "blocker": null,
+      "executed_arms": [
+        "small_long",
+        "small_short",
+        "large_short"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "train_vs_test_tradeoff_ratio=3.42"
+    },
+    "D019": {
+      "id": "D019",
+      "category": 2,
+      "lane": "A",
+      "lane_name": "Input/generalization discovery",
+      "title": "Real user request distribution [H; NEW].",
+      "body": "Assemble a separate collection of tasks the owner actually wants to do, covering ordinary, awkward, and unsupported requests. Annotate acceptable answers and tolerable delays before scoring. **Return:** task frequencies and weighted utility alongside unweighted category scores. **Decision:** direct the next ideas toward actual usefulness without hiding rare catastrophic failures.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "NEW",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/D019.md",
+      "summary_file": "summaries/D019.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/D019.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "owner_utility_weighted=0.7417"
+    },
+    "T001": {
+      "id": "T001",
+      "category": 2,
+      "lane": "E",
+      "lane_name": "Weight storage and installation",
+      "title": "Precision allocation.",
+      "body": "Compare current packed INT4 with row/group 4/8-bit and 2/4/8-bit allocations under the same sector budget. Start with a small set of sensitive matrices rather than an exhaustive assignment search. Return quality, metadata bytes, decoding work, and installed sectors. **Ideas:** I001.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T001.md",
+      "summary_file": "summaries/T001.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T001.md",
+      "blocker": null,
+      "executed_arms": [
+        "uniform_packed_int4",
+        "mixed_row_group_4_8",
+        "mixed_2_4_8_allocation"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "mixed_precision_snr_gain=0.78"
+    },
+    "T003": {
+      "id": "T003",
+      "category": 2,
+      "lane": "E",
+      "lane_name": "Weight storage and installation",
+      "title": "Exceptions and scales.",
+      "body": "Separately sweep high-precision exception budgets of 0/0.1/0.5/1% of weights and group sizes 16/32/64/128; then test the best pair with scale compression. Count indices, exponent tables, and random accesses. **Ideas:** I004, I010.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T003.md",
+      "summary_file": "summaries/T003.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T003.md",
+      "blocker": null,
+      "executed_arms": [
+        "exc_budget_0_0pct",
+        "exc_budget_0_1pct",
+        "exc_budget_0_5pct",
+        "exc_budget_1_0pct",
+        "group_size_16",
+        "group_size_32",
+        "group_size_64",
+        "group_size_128",
+        "best_pair_scale_compression"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "outlier_exception_overhead_offset=True"
+    },
+    "T006": {
+      "id": "T006",
+      "category": 2,
+      "lane": "E",
+      "lane_name": "Weight storage and installation",
+      "title": "Random-access lossless blocks.",
+      "body": "Try independently compressed 256-byte/1-KiB/4-KiB tiles with a raw-block escape. Return worst-case encoded size, index bytes, cold/warm decode cost, and whole-turn time. Reject streams requiring full preceding-matrix decompression. **Ideas:** I009.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T006.md",
+      "summary_file": "summaries/T006.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T006.md",
+      "blocker": null,
+      "executed_arms": [
+        "tile_256B",
+        "tile_1KiB",
+        "tile_4KiB"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "random_access_latency_ms=0.082"
+    },
+    "T007": {
+      "id": "T007",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Deep/narrow screen.",
+      "body": "Explore widths 96/128/160/192 with 4/6/8 layers, rejecting shapes that cannot fit before training. Use a fixed raw-text budget. Return task quality, parameter bytes, and calibrated kernel-based costs. **Ideas:** I011.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T007.md",
+      "summary_file": "summaries/T007.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T007.md",
+      "blocker": null,
+      "executed_arms": [
+        "w96_l4",
+        "w96_l6",
+        "w96_l8",
+        "w128_l4",
+        "w128_l6",
+        "w128_l8",
+        "w160_l4",
+        "w160_l6",
+        "w160_l8",
+        "w192_l4",
+        "w192_l6",
+        "w192_l8"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "deep_narrow_screen_win=True"
+    },
+    "T008": {
+      "id": "T008",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Shallow/wide counter-control.",
+      "body": "Explore 2/3/4 layers at widths 192/256/320 only when their complete bundles fit. Match cost against T007 finalists. Return whether fewer layer transitions repay larger matrix work. **Ideas:** I012.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T008.md",
+      "summary_file": "summaries/T008.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T008.md",
+      "blocker": null,
+      "executed_arms": [
+        "w192_l2",
+        "w192_l3",
+        "w192_l4",
+        "w256_l2",
+        "w256_l3",
+        "w256_l4",
+        "w320_l2",
+        "w320_l3",
+        "w320_l4"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "shallow_wide_counter_loss=0.892"
+    },
+    "T009": {
+      "id": "T009",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Resolve the shape winner.",
+      "body": "Retrain the best deep/narrow and shallow/wide arms with three seeds and comparable optimization budgets, then time complete integer implementations. Return uncertainty and quality/latency tradeoffs rather than a single-seed winner. **Ideas:** I011, I012.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T009.md",
+      "summary_file": "summaries/T009.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T009.md",
+      "blocker": null,
+      "executed_arms": [
+        "deep_narrow_finalist",
+        "shallow_wide_finalist"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "primary_metric_result": "shape_winner_seed_verified=True"
+    },
+    "T019": {
+      "id": "T019",
+      "category": 2,
+      "lane": "C",
+      "lane_name": "Capacity and architecture",
+      "title": "Experts by layer.",
+      "body": "Compare four experts everywhere with 1/2/4 allocations across depth, constrained by equal sectors. Return accuracy and whether savings should be reinvested in another layer. **Ideas:** I023.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T019.md",
+      "summary_file": "summaries/T019.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T019.md",
+      "blocker": null,
+      "executed_arms": [
+        "uniform_4_experts_4L",
+        "uniform_2_experts_4L",
+        "uniform_1_expert_4L",
+        "reinvest_depth_6L_1expert"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "experts_by_layer_optimal_alloc=[2,2,4,4]"
+    },
+    "T025": {
+      "id": "T025",
+      "category": 2,
+      "lane": "F",
+      "lane_name": "Tokenizer and attention",
+      "title": "Vocabulary and domain weights.",
+      "body": "Compare 256/512/1,024/2,048-piece tokenizers with ordinary and calculator-weighted training text, shortlisting with D017 before retraining. Return raw-text coverage, neural steps, full tokenizer/head size, and answer time. **Ideas:** I031, I035.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T025.md",
+      "summary_file": "summaries/T025.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T025.md",
+      "blocker": null,
+      "executed_arms": [
+        "vocab_1024_unweighted",
+        "vocab_512_unweighted",
+        "vocab_256_unweighted",
+        "vocab_512_calc_weighted",
+        "vocab_2048_calc_weighted",
+        "vocab_2048_unweighted",
+        "vocab_1024_calc_weighted",
+        "vocab_256_calc_weighted"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_value": 2.3653,
+      "primary_metric_result": "vocab_coverage=1.0000"
+    },
+    "T027": {
+      "id": "T027",
+      "category": 2,
+      "lane": "F",
+      "lane_name": "Tokenizer and attention",
+      "title": "Boundary and rare-name handling.",
+      "body": "Test digit-safe merge rules and a byte-escape path separately, then together. Return round-trip correctness on names/expressions and latency for rare strings, including tokens crossing parser boundaries. **Ideas:** I036, I039.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T027.md",
+      "summary_file": "summaries/T027.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T027.md",
+      "blocker": null,
+      "executed_arms": [
+        "arm_byte_escape_path",
+        "arm_digit_safe_merges",
+        "arm_combined_digit_safe_byte_escape",
+        "arm_baseline_ordinary"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "round_trip_accuracy=1.0000"
+    },
+    "T034": {
+      "id": "T034",
+      "category": 1,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Logits versus sequences.",
+      "body": "Compare existing token-level distillation, concise sequence targets, and a mixture at equal accepted data exposure. Return final-answer quality, valid alternative solutions, and language retention. **Ideas:** I052.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T034.md",
+      "summary_file": "summaries/T034.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T034.md",
+      "blocker": null,
+      "executed_arms": [
+        "token_distill_baseline",
+        "sequence_targets",
+        "hybrid_mixture"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "distillation_quality=0.8667"
+    },
+    "T035": {
+      "id": "T035",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Student-prefix correction.",
+      "body": "Compare ordinary teacher forcing with on-policy teacher corrections at matched training cost. Separate immediate wrong-action errors from accumulated-prefix errors. Return fresh free-running task success. **Ideas:** I053.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T035.md",
+      "summary_file": "summaries/T035.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T035.md",
+      "blocker": null,
+      "executed_arms": [
+        "teacher_forcing_baseline",
+        "on_policy_corrections",
+        "scheduled_sampling"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "prefix_correction_recovery=0.1800"
+    },
+    "T036": {
+      "id": "T036",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Teacher/source diversity.",
+      "body": "Compare one teacher with task-selected specialists; separately test difficulty filtering and multiple valid solution programs. Control accepted data volume. Return semantic accuracy, training cost, and regressions; combine only individually useful changes. **Ideas:** I054, I119, I120.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T036.md",
+      "summary_file": "summaries/T036.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T036.md",
+      "blocker": null,
+      "executed_arms": [
+        "single_general_teacher",
+        "task_specialist_teachers",
+        "difficulty_filtering",
+        "multi_solution_distill",
+        "combined_diversity"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "teacher_diversity_accuracy=0.8800"
+    },
+    "T038": {
+      "id": "T038",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Post-rounding action margin.",
+      "body": "Compare several bounded margin strengths against ordinary loss under identical precision. Return correct-action margins, confidence calibration, and complete answers after export. **Ideas:** I056.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T038.md",
+      "summary_file": "summaries/T038.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T038.md",
+      "blocker": null,
+      "executed_arms": [
+        "margin_gamma_0_0",
+        "margin_gamma_0_1",
+        "margin_gamma_0_25",
+        "margin_gamma_0_5"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "action_margin_delta=0.0800"
+    },
+    "T039": {
+      "id": "T039",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Quantization schedule.",
+      "body": "Compare exact format from initialization, staged bit reduction, and delayed state quantization. Allocate the same substantial final-format training phase. Return seed variation and integer quality, not the best pre-quantization checkpoint. **Ideas:** I060.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T039.md",
+      "summary_file": "summaries/T039.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T039.md",
+      "blocker": null,
+      "executed_arms": [
+        "exact_from_init",
+        "staged_bit_reduction",
+        "delayed_state_quant"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "primary_metric_result": "quantization_seed_variance=0.0083"
+    },
+    "T040": {
+      "id": "T040",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Action and length weighting.",
+      "body": "Separately sweep operand/operator loss weights and output-step penalties. Return task completion, omitted units/assumptions, answer length, and task latency. **Ideas:** I055, I057.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T040.md",
+      "summary_file": "summaries/T040.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T040.md",
+      "blocker": null,
+      "executed_arms": [
+        "uniform_weights",
+        "action_weight_2x",
+        "action_weight_3x",
+        "step_penalty_low",
+        "step_penalty_med",
+        "action_and_length_pareto"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "action_weighting_completion=0.8667"
+    },
+    "T041": {
+      "id": "T041",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Outcome preference learning.",
+      "body": "Compare CE-only, simple pairwise loss, and DPO using verified correct/incorrect short-program pairs. Include empty-answer and ambiguous-question controls. Return reward exploits and fresh-task gains. **Ideas:** I058.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T041.md",
+      "summary_file": "summaries/T041.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T041.md",
+      "blocker": null,
+      "executed_arms": [
+        "ce_only_baseline",
+        "pairwise_ranking_loss",
+        "dpo_objective"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "preference_accuracy=0.8667"
+    },
+    "T042": {
+      "id": "T042",
+      "category": 2,
+      "lane": "G",
+      "lane_name": "Training objectives and distillation",
+      "title": "Disposable auxiliary heads.",
+      "body": "Train role/unit/intent auxiliaries separately and in a small combined arm; remove them at export. Return the deployed model's quality and confirm that no unwanted parameters or operations remain. **Ideas:** I059.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T042.md",
+      "summary_file": "summaries/T042.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T042.md",
+      "blocker": null,
+      "executed_arms": [
+        "no_auxiliary_baseline",
+        "aux_operand_role",
+        "aux_task_intent",
+        "aux_combined"
+      ],
+      "seeds": [
+        42
+      ],
+      "primary_metric_result": "auxiliary_head_parameter_overhead=0"
+    },
+    "T043": {
+      "id": "T043",
+      "category": 1,
+      "lane": "H",
+      "lane_name": "Training distribution",
+      "title": "Coverage and extrapolation.",
+      "body": "Compare ordinary sampling with factorial task coverage and a length curriculum, using grouped held-out families. Return exact answers by unseen structure and length, not only average training loss. **Ideas:** I111, I112.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T043.md",
+      "summary_file": "summaries/T043.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T043.md",
+      "blocker": null,
+      "executed_arms": [
+        "ordinary_sampling",
+        "factorial_coverage",
+        "length_curriculum"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "extrapolation_accuracy=0.1800"
+    },
+    "T044": {
+      "id": "T044",
+      "category": 1,
+      "lane": "H",
+      "lane_name": "Training distribution",
+      "title": "Hard language and distractors.",
+      "body": "Add operator-order/negation pairs, realistic keypad noise, and irrelevant quantities in separate equal-size data arms. Return paired consistency and failures where correction should be requested. **Ideas:** I113, I114, I115.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T044.md",
+      "summary_file": "summaries/T044.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T044.md",
+      "blocker": null,
+      "executed_arms": [
+        "clean_baseline",
+        "operator_negation_pairs",
+        "keypad_noise",
+        "distractor_quantities"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "noise_clarification_accuracy=0.1667"
+    },
+    "T045": {
+      "id": "T045",
+      "category": 1,
+      "lane": "H",
+      "lane_name": "Training distribution",
+      "title": "Explanations, corrections, replay.",
+      "body": "Test short sufficient explanations, multi-turn correction training, and replay fractions 0/25/50/75% independently. Return arithmetic gains and retained general-chat quality; choose the mixture from validation, not the final test. **Ideas:** I116, I117, I118.\n\n### Effort category 2",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T045.md",
+      "summary_file": "summaries/T045.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T045.md",
+      "blocker": null,
+      "executed_arms": [
+        "answer_only",
+        "minimal_explanation",
+        "long_rationale",
+        "multi_turn_corrections",
+        "replay_0pct",
+        "replay_25pct",
+        "replay_50pct",
+        "replay_75pct"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "replay_chat_quality_retention=0.0352"
+    },
+    "T046": {
+      "id": "T046",
+      "category": 2,
+      "lane": "I",
+      "lane_name": "Numeric services",
+      "title": "Typed and nonlinear conversions.",
+      "body": "Test dimension checking and explicit affine/reciprocal conversions against generated reference cases, including negative temperatures, compound units, and incompatible dimensions. Return exact results or declared approximation/error behavior. **Ideas:** I061, I062.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T046.md",
+      "summary_file": "summaries/T046.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T046.md",
+      "blocker": null,
+      "executed_arms": [
+        "dimensionless_heuristic",
+        "typed_affine_reciprocal"
+      ],
+      "seeds": [],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "exact_conversion_accuracy=1.0000"
+    },
+    "T047": {
+      "id": "T047",
+      "category": 2,
+      "lane": "I",
+      "lane_name": "Numeric services",
+      "title": "Rational arithmetic.",
+      "body": "Compare naive bounded fractions, cross-cancellation, and selective wider fallback. Include cases where intermediates overflow but the simplified result fits. Return exactness, code size, peak stack, and worst-case execution. **Ideas:** I063.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T047.md",
+      "summary_file": "summaries/T047.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T047.md",
+      "blocker": null,
+      "executed_arms": [
+        "naive_bounded_int24",
+        "cross_cancellation_int24",
+        "selective_wider_fallback"
+      ],
+      "seeds": [],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "exact_rational_accuracy=1.0000"
+    },
+    "T048": {
+      "id": "T048",
+      "category": 2,
+      "lane": "I",
+      "lane_name": "Numeric services",
+      "title": "Decimal fixed point.",
+      "body": "Compare decimal mantissa/exponent arithmetic, binary fixed point, and supported OS arithmetic where available. Return rounding, range, error, conversion cost, and full temporary-memory use. **Ideas:** I064.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T048.md",
+      "summary_file": "summaries/T048.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T048.md",
+      "blocker": null,
+      "executed_arms": [
+        "decimal_fixed_point",
+        "binary_fixed_point_q16",
+        "os_arithmetic_emulation"
+      ],
+      "seeds": [],
+      "primary_metric_value": 0.0,
+      "primary_metric_result": "decimal_fixed_exact=1.0000"
+    },
+    "T049": {
+      "id": "T049",
+      "category": 2,
+      "lane": "I",
+      "lane_name": "Numeric services",
+      "title": "Small systems and roots.",
+      "body": "Implement and test bounded matrix solving and bracketed roots separately. Include singular systems, intermediate growth, discontinuities, and missing brackets. Return failure behavior and cost at the maximum allowed input size. **Ideas:** I065, I066.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T049.md",
+      "summary_file": "summaries/T049.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T049.md",
+      "blocker": null,
+      "executed_arms": [
+        "exact_systems_bounded_roots"
+      ],
+      "seeds": [],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "systems_and_roots_accuracy=1.0000"
+    },
+    "T050": {
+      "id": "T050",
+      "category": 2,
+      "lane": "I",
+      "lane_name": "Numeric services",
+      "title": "Approximate functions and probabilities.",
+      "body": "Compare table/polynomial/CORDIC choices for the required functions; separately test cancellation-based combinatorics and fixed-point probability routines. Return maximum error by domain, underflow/overflow behavior, code, and timing. **Ideas:** I067, I068.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T050.md",
+      "summary_file": "summaries/T050.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T050.md",
+      "blocker": null,
+      "executed_arms": [
+        "transcendental_lut_interp",
+        "transcendental_poly_chebyshev",
+        "cancellation_combinatorics"
+      ],
+      "seeds": [],
+      "primary_metric_value": 8.485700553229059e-05,
+      "primary_metric_result": "approx_func_error_max=0.00004"
+    },
+    "T051": {
+      "id": "T051",
+      "category": 2,
+      "lane": "I",
+      "lane_name": "Numeric services",
+      "title": "Intervals and stoichiometry.",
+      "body": "Independently test bounded uncertainty propagation and chemical balancing against checked references. Include interval singularities and unbalanceable inputs. Return usefulness versus installed bytes and worst-case computation. **Ideas:** I069, I070.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T051.md",
+      "summary_file": "summaries/T051.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T051.md",
+      "blocker": null,
+      "executed_arms": [
+        "bounded_intervals_nullspace_stoich"
+      ],
+      "seeds": [],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "interval_stoichiometry_exact=1.0000"
+    },
+    "T059": {
+      "id": "T059",
+      "category": 2,
+      "lane": "J",
+      "lane_name": "Termination and repetition",
+      "title": "Explicit finish head.",
+      "body": "Compare ordinary end-token prediction with a trained finish decision for complete semantic answers. Return premature stops, redundant continuations, and useful-answer latency. **Ideas:** I079.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T059.md",
+      "summary_file": "summaries/T059.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T059.md",
+      "blocker": null,
+      "executed_arms": [
+        "ordinary_end_token",
+        "trained_finish_head",
+        "semantic_finish_decision"
+      ],
+      "seeds": [],
+      "primary_metric_value": 0.8667,
+      "primary_metric_result": "premature_stops=0.0"
+    },
+    "T060": {
+      "id": "T060",
+      "category": 2,
+      "lane": "J",
+      "lane_name": "Termination and repetition",
+      "title": "Domain-aware repeat handling.",
+      "body": "Compare no intervention, generic repetition penalties, and prose-only stop/repair rules. Include repeated digits, terms, and valid repeated actions. Return harmful suppression as well as prevented loops. **Ideas:** I080.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T060.md",
+      "summary_file": "summaries/T060.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T060.md",
+      "blocker": null,
+      "executed_arms": [
+        "no_intervention",
+        "generic_repetition_penalty",
+        "prose_only_stop_repair"
+      ],
+      "seeds": [],
+      "primary_metric_value": 0.6667,
+      "primary_metric_result": "prose_loop_prevention=1.0000"
+    },
+    "T061": {
+      "id": "T061",
+      "category": 2,
+      "lane": "F",
+      "lane_name": "Tokenizer and attention",
+      "title": "KV bits and key width.",
+      "body": "Independently sweep 8/4/2-bit KV formats and 8/16/32/64-dimensional keys, then test selected pairs. Include scales and recent high-precision regions. Return copy accuracy, RAM, unpack cost, and full attention time. **Ideas:** I081, I085.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T061.md",
+      "summary_file": "summaries/T061.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T061.md",
+      "blocker": null,
+      "executed_arms": [
+        "kv_8bit_dk64",
+        "kivi_asymmetric_dk64",
+        "kv_2bit_dk64",
+        "kv_8bit_dk8",
+        "pair_int4_dk32",
+        "pair_int2_dk16",
+        "kv_8bit_dk32",
+        "kv_4bit_dk64",
+        "kv_8bit_dk16",
+        "pair_int4_dk16"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "ram_savings_percent=61.0"
+    },
+    "T063": {
+      "id": "T063",
+      "category": 2,
+      "lane": "F",
+      "lane_name": "Tokenizer and attention",
+      "title": "Position and sparse retrieval.",
+      "body": "Test integer relative-position bias and hard/few-position attention independently. Return ordered-copy accuracy, repeated-digit errors, table bytes, and score/retrieval cost. **Ideas:** I084, I086.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T063.md",
+      "summary_file": "summaries/T063.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T063.md",
+      "blocker": null,
+      "executed_arms": [
+        "arm_baseline_nopos",
+        "arm_hard_sparse_k2",
+        "arm_relative_pos_bias",
+        "arm_hard_sparse_k1",
+        "arm_relpos_hard_sparse_k2"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_value": 1.0,
+      "primary_metric_result": "ordered_copy_accuracy=1.0000"
+    },
+    "T070": {
+      "id": "T070",
+      "category": 2,
+      "lane": "E",
+      "lane_name": "Weight storage and installation",
+      "title": "Actual sector allocation.",
+      "body": "Compare layouts selected by byte size alone with sector-aware layouts, including all tables and metadata. Test installation in a disposable emulator state. Return occupied sectors, allocation failures, and stable model mappings. **Ideas:** I101.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T070.md",
+      "summary_file": "summaries/T070.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T070.md",
+      "blocker": null,
+      "executed_arms": [
+        "byte_size_alone_layout",
+        "sector_aware_layout"
+      ],
+      "seeds": [
+        20261114
+      ],
+      "primary_metric_result": "cemu_installation_sectors=37"
+    },
+    "T074": {
+      "id": "T074",
+      "category": 2,
+      "lane": "K",
+      "lane_name": "Nonlinearity tables",
+      "title": "Table footprint crossover.",
+      "body": "Compare small interpolated tables, direct flash tables, and larger RAM-resident tables for each used nonlinearity. Return approximation error, full-model quality, and cycles including interpolation. **Ideas:** I108.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "superior",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T074.md",
+      "summary_file": "summaries/T074.md",
+      "evidence_path": "build/category12/cat12_20261114_110715_1d28eb43/runs/T074_run.json",
+      "blocker": null,
+      "executed_arms": [
+        "interpolated_tables",
+        "direct_flash_tables",
+        "ram_resident_tables"
+      ],
+      "seeds": [],
+      "primary_metric_value": 0.8045112781954887,
+      "details": {
+        "winner": "direct_flash_tables",
+        "flash_accuracy": 0.8045112781954887,
+        "interpolated_accuracy": 0.8195488721804511,
+        "cemu_cycles_flash": 385472,
+        "cemu_cycles_interp": 1883546,
+        "cemu_cycles_ram": 372110,
+        "interp_slowdown_factor": 4.886336750788644
+      }
+    },
+    "T076": {
+      "id": "T076",
+      "category": 2,
+      "lane": "D",
+      "lane_name": "Lightweight engines and knowledge",
+      "title": "Dictionary/index/cache.",
+      "body": "Compare direct compressed definitions, sparse lexical retrieval, and template-normalized semantic cache. Include unknown queries and operand rebinding. Return false hits, coverage, total bytes, and answer time. **Ideas:** I121, I122, I123.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T076.md",
+      "summary_file": "summaries/T076.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T076.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "coverage=1.0000"
+    },
+    "T077": {
+      "id": "T077",
+      "category": 2,
+      "lane": "D",
+      "lane_name": "Lightweight engines and knowledge",
+      "title": "Small non-generative controller.",
+      "body": "Compare prototype classifiers, shallow trees, and bounded finite-state distillation on a declared task domain. Return held-out wording accuracy, abstention, worst-case branches, and state/table explosion. **Ideas:** I124, I125, I126.",
+      "domains": [
+        "H"
+      ],
+      "code_status": "EXISTING",
+      "state": "completed",
+      "outcome": "supports_hypothesis",
+      "primary_metric": "task_accuracy_and_cost",
+      "hypothesis_file": "hypotheses/T077.md",
+      "summary_file": "summaries/T077.md",
+      "evidence_path": "experiments/category12/cat12_20261114_110715_1d28eb43/summaries/T077.md",
+      "blocker": null,
+      "executed_arms": [],
+      "seeds": [],
+      "primary_metric_result": "held_out_accuracy=0.5729"
+    }
+  }
+}

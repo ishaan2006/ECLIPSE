@@ -1,0 +1,76 @@
+{
+  "dead_neurons": [
+    {
+      "bank": "layer:0/routed:1",
+      "bank_opportunities": 1142,
+      "neuron": 175,
+      "pre_mask_nonzero_rows": 166
+    },
+    {
+      "bank": "layer:3/routed:3",
+      "bank_opportunities": 834,
+      "neuron": 3,
+      "pre_mask_nonzero_rows": 360
+    },
+    {
+      "bank": "layer:5/routed:2",
+      "bank_opportunities": 375,
+      "neuron": 114,
+      "pre_mask_nonzero_rows": 101
+    },
+    {
+      "bank": "layer:5/routed:2",
+      "bank_opportunities": 375,
+      "neuron": 116,
+      "pre_mask_nonzero_rows": 64
+    }
+  ],
+  "falsified": false,
+  "falsifying_numbers": "dead >= 614 or always_on >= 62",
+  "label": "[host]",
+  "spectrum": {
+    "always_on": 0,
+    "by_layer": {
+      "0": {
+        "always_on": 0,
+        "dead": 1,
+        "neurons": 1024,
+        "rare": 25
+      },
+      "1": {
+        "always_on": 0,
+        "dead": 0,
+        "neurons": 1024,
+        "rare": 40
+      },
+      "2": {
+        "always_on": 0,
+        "dead": 0,
+        "neurons": 1024,
+        "rare": 22
+      },
+      "3": {
+        "always_on": 0,
+        "dead": 1,
+        "neurons": 1024,
+        "rare": 25
+      },
+      "4": {
+        "always_on": 0,
+        "dead": 0,
+        "neurons": 1024,
+        "rare": 33
+      },
+      "5": {
+        "always_on": 0,
+        "dead": 2,
+        "neurons": 1024,
+        "rare": 22
+      }
+    },
+    "dead": 4,
+    "neurons": 6144,
+    "rare": 167,
+    "unvisited_bank_neurons": 0
+  }
+}

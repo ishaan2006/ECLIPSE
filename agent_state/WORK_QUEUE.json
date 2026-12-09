@@ -1,0 +1,193 @@
+{
+  "integration_branch": "stage3-orchestrate-agent-swarm",
+  "gpu_training_slots": 2,
+  "items": [
+    {
+      "id": "D1D2-RUN",
+      "title": "Run D1 linear probe and D2 copy-head diagnostics on shipped model",
+      "agent": "claude",
+      "worktree_name": "s3-d1d2-run",
+      "needs_gpu": 0,
+      "deps": [],
+      "status": "done",
+      "brief": "agent_state/briefs/D1D2-RUN.md",
+      "claimed_by": "worker:s3-d1d2-run",
+      "result_commit": "ff793a2",
+      "result_note": "O14 strong (0.718 pointer hit, kill criterion for E046 met); F66 not strong (0.011); D1 strong at layers 1-5 but token-identity baseline reads the same labels (confounded). See experiments/D2_copy_head/summary.md"
+    },
+    {
+      "id": "E040A-RUN",
+      "title": "E040a error-gated loss, one arm, 300 iterations",
+      "agent": "codex",
+      "worktree_name": "s3-e040a-run",
+      "needs_gpu": 1,
+      "deps": [],
+      "status": "claimed",
+      "brief": "agent_state/briefs/E040A-RUN.md",
+      "claimed_by": "orchestrator"
+    },
+    {
+      "id": "E040B-RUN",
+      "title": "E040b repetition and novelty token weights, one arm, 300 iterations",
+      "agent": "codex",
+      "worktree_name": "s3-e040b-run",
+      "needs_gpu": 1,
+      "deps": [],
+      "status": "blocked",
+      "brief": "agent_state/briefs/E040B-RUN.md",
+      "claimed_by": "s3-e040b-run",
+      "blocked_reason": "Waiting for the E039 shipped-mode verdict; the unified plan and SWARM state gate E040a-d until that verdict is complete."
+    },
+    {
+      "id": "E044-GATE",
+      "title": "E044 Dust gate: QAT vs integer gap on 133 rows, skip if under 3 rows",
+      "agent": "codex",
+      "worktree_name": "s3-e044-gate",
+      "needs_gpu": 0,
+      "deps": [],
+      "status": "blocked",
+      "brief": "agent_state/briefs/E044-GATE.md",
+      "blocked_reason": "No Stage 3 student integer forward pass or paired O42 records on this branch; gate.md records the evidence."
+    },
+    {
+      "id": "A1-DREAM",
+      "title": "A1 dream pass over agent_state (STATE.md, FACTS.md only; demote, never delete)",
+      "agent": "claude",
+      "worktree_name": "s3-a1-dream",
+      "needs_gpu": 0,
+      "deps": [],
+      "status": "claimed",
+      "brief": "agent_state/briefs/A1-DREAM.md",
+      "claimed_by": "orchestrator"
+    },
+    {
+      "id": "R1P-ANALYSIS",
+      "title": "R1' analysis: 2599 of 2657 training rows differ from runtime injection; hypothesis draft and one-arm plan",
+      "agent": "claude",
+      "worktree_name": "s3-r1p-analysis",
+      "needs_gpu": 0,
+      "deps": [],
+      "status": "done",
+      "brief": "agent_state/briefs/R1P-ANALYSIS.md",
+      "claimed_by": "orchestrator"
+    },
+    {
+      "id": "E045-RUN",
+      "title": "E045 copy-scalar sweep with no-op guard (inference only)",
+      "agent": "codex",
+      "worktree_name": "s3-e045-run",
+      "needs_gpu": 0,
+      "deps": [
+        "D1D2-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E045-RUN.md"
+      "status": "claimed",
+      "brief": "agent_state/briefs/E045-RUN.md",
+      "claimed_by": "worker:s3-d1d2-run (spawned successor)"
+    },
+    {
+      "id": "E040C-RUN",
+      "title": "E040c on-policy GKD with edit-distance reward, one arm",
+      "agent": "codex",
+      "worktree_name": "s3-e040c-run",
+      "needs_gpu": 1,
+      "deps": [
+        "E040A-RUN",
+        "E040B-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E040C-RUN.md"
+    },
+    {
+      "id": "E040D-RUN",
+      "title": "E040d optimizer swap (Muon then M3), one arm each",
+      "agent": "codex",
+      "worktree_name": "s3-e040d-run",
+      "needs_gpu": 1,
+      "deps": [
+        "E040A-RUN",
+        "E040B-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E040D-RUN.md"
+    },
+    {
+      "id": "E041B-RUN",
+      "title": "E041b pointer-supervision auxiliary loss with shuffled control",
+      "agent": "claude",
+      "worktree_name": "s3-e041b-run",
+      "needs_gpu": 1,
+      "deps": [
+        "D1D2-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E041B-RUN.md"
+    },
+    {
+      "id": "E042-ROUND1",
+      "title": "E042 verified dreaming round 1 (neighborhood dreaming, ReST-EM rule)",
+      "agent": "codex",
+      "worktree_name": "s3-e042-round1",
+      "needs_gpu": 1,
+      "deps": [
+        "E040A-RUN",
+        "E040B-RUN",
+        "E045-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E042-ROUND1.md"
+    },
+    {
+      "id": "E043-RUN",
+      "title": "E043 trunk-branch mixture and soup with frequency tiers",
+      "agent": "claude",
+      "worktree_name": "s3-e043-run",
+      "needs_gpu": 1,
+      "deps": [
+        "E040C-RUN",
+        "E040D-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E043-RUN.md"
+    },
+    {
+      "id": "E046-GATE",
+      "title": "E046 gate: decide from D2 and E041b; offline ceiling only unless gate passes",
+      "agent": "claude",
+      "worktree_name": "s3-e046-gate",
+      "needs_gpu": 0,
+      "deps": [
+        "D1D2-RUN",
+        "E041B-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E046-GATE.md"
+    },
+    {
+      "id": "E047-FINAL",
+      "title": "E047 wild-probe audit of the final candidate (once)",
+      "agent": "codex",
+      "worktree_name": "s3-e047-final",
+      "needs_gpu": 0,
+      "deps": [
+        "E042-ROUND1",
+        "E043-RUN"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/E047-FINAL.md"
+    },
+    {
+      "id": "R1P-RUN",
+      "title": "R1' one-arm run: train with runtime-matched context",
+      "agent": "claude",
+      "worktree_name": "s3-r1p-run",
+      "needs_gpu": 1,
+      "deps": [
+        "R1P-ANALYSIS"
+      ],
+      "status": "waiting",
+      "brief": "agent_state/briefs/R1P-RUN.md"
+    }
+  ]
+}

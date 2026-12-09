@@ -1,0 +1,15 @@
+# Profile one ECLCHAT token. Start from a state with arTIfiCE (A) and the S3 AppVars archived.
+key on
+wait 1000
+send ECLCHAT.8xp
+key clear prgm enter enter
+wait 4000
+key enter
+wait 6000
+watch stage3_model_step stage3_model_feed
+key y= enter
+run_until stage3_model_step 1 1200
+profile start
+run_until stage3_model_step 1 3600
+screenshot one_token.ppm
+report one_token_report.txt

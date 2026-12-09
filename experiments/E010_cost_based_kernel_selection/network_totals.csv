@@ -1,0 +1,19 @@
+experiment_id,network_name,kernel_variant,sum_of_layer_medians_cycles,measurement_source,git_commit,timestamp_utc
+E010,mnist_mlp_256_64_64_10,plain_c,14438463,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,mnist_mlp_256_64_64_10,zero_point_c,14072532,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,mnist_mlp_256_64_64_10,mlt_asm,2623194,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h1_256_16_10,plain_c,2909418,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h1_256_16_10,zero_point_c,2861384,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h1_256_16_10,mlt_asm,561454,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h2_256_32_10,plain_c,5812202,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h2_256_32_10,zero_point_c,5681768,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h2_256_32_10,mlt_asm,1066398,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h3_256_40_40_10,plain_c,8373951,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h3_256_40_40_10,zero_point_c,8177460,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h3_256_40_40_10,mlt_asm,1551594,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h4_256_48_24_10,plain_c,9348799,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h4_256_48_24_10,zero_point_c,9122148,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h4_256_48_24_10,mlt_asm,1705874,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h5_256_64_32_10,plain_c,12810815,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h5_256_64_32_10,zero_point_c,12486804,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z
+E010,h5_256_64_32_10,mlt_asm,2313722,CEmu-standin-rom (sum of layer medians),c065f06,2026-11-10T17:51:09Z

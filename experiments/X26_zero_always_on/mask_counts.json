@@ -1,0 +1,101 @@
+{
+  "collect_method": "FiredNeuronCollector observer on the raw 133-row eval (own code, not the tools/ffn_observatory collect CLI); fired = final code > 0 on a routed token",
+  "mask_counts": {
+    "ffn0_expert0": {
+      "routed_tokens": 25768,
+      "zeroed_neurons": 0
+    },
+    "ffn0_expert1": {
+      "routed_tokens": 12551,
+      "zeroed_neurons": 0
+    },
+    "ffn0_expert2": {
+      "routed_tokens": 10871,
+      "zeroed_neurons": 0
+    },
+    "ffn0_expert3": {
+      "routed_tokens": 11969,
+      "zeroed_neurons": 0
+    },
+    "ffn1_expert0": {
+      "routed_tokens": 25334,
+      "zeroed_neurons": 0
+    },
+    "ffn1_expert1": {
+      "routed_tokens": 10182,
+      "zeroed_neurons": 0
+    },
+    "ffn1_expert2": {
+      "routed_tokens": 11428,
+      "zeroed_neurons": 0
+    },
+    "ffn1_expert3": {
+      "routed_tokens": 14215,
+      "zeroed_neurons": 0
+    },
+    "ffn2_expert0": {
+      "routed_tokens": 4817,
+      "zeroed_neurons": 0
+    },
+    "ffn2_expert1": {
+      "routed_tokens": 6704,
+      "zeroed_neurons": 0
+    },
+    "ffn2_expert2": {
+      "routed_tokens": 30432,
+      "zeroed_neurons": 0
+    },
+    "ffn2_expert3": {
+      "routed_tokens": 19206,
+      "zeroed_neurons": 0
+    },
+    "ffn3_expert0": {
+      "routed_tokens": 22132,
+      "zeroed_neurons": 0
+    },
+    "ffn3_expert1": {
+      "routed_tokens": 7004,
+      "zeroed_neurons": 0
+    },
+    "ffn3_expert2": {
+      "routed_tokens": 22091,
+      "zeroed_neurons": 0
+    },
+    "ffn3_expert3": {
+      "routed_tokens": 9932,
+      "zeroed_neurons": 0
+    },
+    "ffn4_expert0": {
+      "routed_tokens": 19013,
+      "zeroed_neurons": 0
+    },
+    "ffn4_expert1": {
+      "routed_tokens": 9442,
+      "zeroed_neurons": 0
+    },
+    "ffn4_expert2": {
+      "routed_tokens": 15530,
+      "zeroed_neurons": 0
+    },
+    "ffn4_expert3": {
+      "routed_tokens": 17174,
+      "zeroed_neurons": 0
+    },
+    "ffn5_expert0": {
+      "routed_tokens": 13435,
+      "zeroed_neurons": 0
+    },
+    "ffn5_expert1": {
+      "routed_tokens": 24912,
+      "zeroed_neurons": 0
+    },
+    "ffn5_expert2": {
+      "routed_tokens": 4989,
+      "zeroed_neurons": 0
+    },
+    "ffn5_expert3": {
+      "routed_tokens": 17823,
+      "zeroed_neurons": 0
+    }
+  }
+}

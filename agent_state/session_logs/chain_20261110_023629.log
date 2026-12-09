@@ -1,0 +1,21 @@
+Warning: this sign-in ends between 2026-11-16 and 2026-11-19 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+This pass finished three tasks and launched the next pass in the background. No device work was done, because the physical calculator isn't available.
+
+**Completed (merged to `main`, `make -C tests fast` green):**
+- **P1-T04.2 (E003), memory access costs in CEmu.** Archive minus RAM for the same kernel is +5 cycles per access at 8-bit and +15 at 24-bit. My pre-registered prediction that strided archive reads cost at least 20 cycles more was falsified (+5). RAM and VRAM costs are identical in CEmu. The three runs had zero spread.
+- **P1-T04.3 (E001), hardware profile.** The stand-in ROM reports OS 5.3.0.0037, bootcode 5.1.5.14, 150,478 bytes free RAM and 2,751,866 bytes free archive.
+- **P1-T04 (parent)** is done.
+
+**Caveats for the numbers:**
+- All numbers are `[CEmu-standin-rom]`. They describe the stand-in ROM, not the human's TI-84 Plus CE Python on OS 5.8.5.
+- The read-minus-baseline values are not clean memory latencies. The baseline loops don't match the read loops' instructions (checked in the generated assembly). Only the archive-minus-RAM comparison of identical kernel code is a clean region effect.
+- Several build problems were fixed along the way: an eZ80 backend crash, a 61 KB BSS/heap limit that rules out a 64 KB static buffer, a hidden multiply in the 24-bit strided walk, and a baseline that clang folded into a closed form. The conclusions document them.
+
+**Blocked on the human:**
+- P1-T05 (device runs) and P1-T06 (gate G1) need the physical calculator. H007 is in `HUMAN_QUEUE.md`, marked not ready. The current builds lack the save flag and LibLoad the device needs, so I added P1-T05a as the agent task to produce those builds.
+
+**Next pass:** P1-T05a (device builds), then host-only P2-T03 (integer MLP reference) and P2-T01 (MNIST 16x16, which needs an allowed dataset source).
+
+**Other items:**
+- The Claude CLI sign-in ends between 2026-11-16 and 2026-11-19 (H006), so the chain will stop after that unless it's renewed.
+- The `arTIfiCE` emulator exercise is still not done. The DECISIONS entry scopes it as a timeboxed step, and it's the next item after P2 setup.

@@ -1,0 +1,6 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E015,student_e016_none,ternary_codes_total,codes,3932160,host-CPU,1,,,,,0daa6f5,2026-11-10T17:30:39Z
+E015,student_e016_none,two_bit_slots_total_bytes,bytes,983040,host-CPU,1,,,,,0daa6f5,2026-11-10T17:30:39Z
+E015,student_e016_none,five_trits_per_byte_total_bytes,bytes,786444,host-CPU,1,,,,,0daa6f5,2026-11-10T17:30:39Z
+E015,student_e016_none,five_trit_to_two_bit_byte_ratio,fraction,0.80001220703125,host-CPU,1,,,,,0daa6f5,2026-11-10T17:30:39Z
+E015,student_e016_none,all_round_trips_exact,boolean,1,host-CPU,1,,,,,0daa6f5,2026-11-10T17:30:39Z

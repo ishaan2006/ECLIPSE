@@ -1,0 +1,44 @@
+{
+  "format": "stage3_integer_greedy_golden_v1",
+  "label": "[host-int]",
+  "checkpoint_path": "build/S3-T19b/student_best.pt",
+  "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "tokenizer_path": "/Users/ishaandixit/TIG1/datasets/stage3_tok_v1/tok_v1.model",
+  "tokenizer_sha256": "8e0a3190ee0d3cb9fa070faf888083c3dda865b291d2d30031fe6d85b60c7485",
+  "integer_ir_blob_sha256": "992126d2281938492043cdfcece727ae648dc8f0382cc457252c22faf6590671",
+  "max_new_tokens": 32,
+  "context_cap": 128,
+  "reply_cap": 45,
+  "calc_constraint_mode": "numbers",
+  "keep_result_leading_space": true,
+  "fixtures_are_synthetic_and_not_training_data": true,
+  "runs": [
+    {
+      "name": "calc",
+      "path": "calc.json",
+      "sha256": "bff3323e71e1fcf7ea09808d0605e082614e46bf42fc5255b3aa7ce0e76c0c35",
+      "prompt_tokens": 14,
+      "generated_tokens_including_injections": 13,
+      "model_steps": 10,
+      "ended": true
+    },
+    {
+      "name": "name_recall",
+      "path": "name_recall.json",
+      "sha256": "cd12b6db24fda001b8c5f290b11e5420a4d951c57c8bc45ed392833c73ee117a",
+      "prompt_tokens": 31,
+      "generated_tokens_including_injections": 16,
+      "model_steps": 12,
+      "ended": true
+    },
+    {
+      "name": "style_switch",
+      "path": "style_switch.json",
+      "sha256": "ac121ba6f5ab3022d10d20b7959528ad25304d9a612f5cd441293fe578993ae1",
+      "prompt_tokens": 12,
+      "generated_tokens_including_injections": 29,
+      "model_steps": 24,
+      "ended": true
+    }
+  ]
+}

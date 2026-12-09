@@ -1,0 +1,12 @@
+{
+  "commit": "62623039cc9f3d1fb913b0b2e2f24ec0d4abcdd0",
+  "committed_blob_sha": "aa8d7985279ee65e3f9c09b59caa48daffc9cc81",
+  "content_sha256": "fc93a270ae983156b7a7c953e3943ee69880400d0642e8d393b8b027f287bb62",
+  "head_commit": "62623039cc9f3d1fb913b0b2e2f24ec0d4abcdd0",
+  "hypothesis_blob_sha": "aa8d7985279ee65e3f9c09b59caa48daffc9cc81",
+  "missing_sections": [],
+  "relative_path": "experiments/O1_selection_baseline/hypothesis.md",
+  "stamped_at_utc": "2026-11-12T22:13:55+00:00",
+  "status": "committed-matching",
+  "working_blob_sha": "aa8d7985279ee65e3f9c09b59caa48daffc9cc81"
+}

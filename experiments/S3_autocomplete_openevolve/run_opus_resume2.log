@@ -1,0 +1,75 @@
+2026-11-18 14:41:34,788 - INFO - Logging to experiments/S3_autocomplete_openevolve/openevolve_output/logs/openevolve_20261118_144134.log
+2026-11-18 14:41:34,827 - INFO - Set random seed to 42 for reproducibility
+2026-11-18 14:41:34,827 - INFO - Initialized ClaudeCodeLLM with model: opus
+2026-11-18 14:41:34,827 - INFO - Initialized LLM ensemble with models: opus (weight: 1.00)
+2026-11-18 14:41:34,827 - INFO - Initialized ClaudeCodeLLM with model: opus
+2026-11-18 14:41:34,830 - INFO - Initialized prompt sampler
+2026-11-18 14:41:34,830 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-18 14:41:34,831 - INFO - Initialized program database with 0 programs
+2026-11-18 14:41:34,833 - INFO - Successfully loaded evaluation function from experiments/S3_autocomplete_openevolve/evaluator.py
+2026-11-18 14:41:34,833 - INFO - Initialized evaluator with experiments/S3_autocomplete_openevolve/evaluator.py
+2026-11-18 14:41:34,833 - INFO - Initialized OpenEvolve with experiments/S3_autocomplete_openevolve/initial_program.c
+2026-11-18 14:41:34,833 - INFO - Loaded database metadata with last_iteration=15
+2026-11-18 14:41:34,833 - INFO - Loaded feature_stats for 2 dimensions
+2026-11-18 14:41:34,837 - INFO - Reconstructed islands: restored 13 programs to islands
+2026-11-18 14:41:34,837 - INFO - Loaded database with 13 programs from experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 14:41:34,838 - INFO - Island Status:
+2026-11-18 14:41:34,838 - INFO -  * Island 0: 8 programs, best=13.6796, avg=9.4332, diversity=480.32, gen=7 (best: 1f2b269e-2cc8-4902-bf94-c36054dda6e1)
+2026-11-18 14:41:34,838 - INFO -    Island 1: 5 programs, best=12.1828, avg=9.3928, diversity=260.92, gen=5 (best: fd4b651e-b654-41d6-a079-e5153a5a2ae5)
+2026-11-18 14:41:34,838 - INFO - Loading checkpoint from experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 14:41:34,838 - INFO - Loaded database metadata with last_iteration=15
+2026-11-18 14:41:34,838 - INFO - Loaded feature_stats for 2 dimensions
+2026-11-18 14:41:34,839 - INFO - Reconstructed islands: restored 13 programs to islands
+2026-11-18 14:41:34,839 - INFO - Loaded database with 13 programs from experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 14:41:34,839 - INFO - Island Status:
+2026-11-18 14:41:34,839 - INFO -  * Island 0: 8 programs, best=13.6796, avg=9.4332, diversity=480.32, gen=7 (best: 1f2b269e-2cc8-4902-bf94-c36054dda6e1)
+2026-11-18 14:41:34,839 - INFO -    Island 1: 5 programs, best=12.1828, avg=9.3928, diversity=260.92, gen=5 (best: fd4b651e-b654-41d6-a079-e5153a5a2ae5)
+2026-11-18 14:41:34,839 - INFO - Checkpoint loaded successfully (iteration 15)
+2026-11-18 14:41:34,839 - INFO - Resuming from checkpoint at iteration 16
+2026-11-18 14:41:34,839 - INFO - Skipping initial program addition (resuming from iteration 16 with 13 existing programs)
+2026-11-18 14:41:34,844 - INFO - Initialized process parallel controller with 1 workers
+2026-11-18 14:41:34,845 - INFO - Set max None tasks per child
+2026-11-18 14:41:34,845 - INFO - Started process pool with 1 processes
+2026-11-18 14:41:34,845 - INFO - Using island-based evolution with 2 islands
+2026-11-18 14:41:34,845 - INFO - Island Status:
+2026-11-18 14:41:34,845 - INFO -  * Island 0: 8 programs, best=13.6796, avg=9.4332, diversity=480.32, gen=7 (best: 1f2b269e-2cc8-4902-bf94-c36054dda6e1)
+2026-11-18 14:41:34,845 - INFO -    Island 1: 5 programs, best=12.1828, avg=9.3928, diversity=260.92, gen=5 (best: fd4b651e-b654-41d6-a079-e5153a5a2ae5)
+2026-11-18 14:41:34,845 - INFO - Starting process-based evolution from iteration 16 for 3 iterations (total: 19)
+Loading checkpoint from experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_15
+Checkpoint loaded successfully (iteration 15)
+2026-11-18 14:41:34,851 - INFO - Early stopping disabled
+2026-11-18 14:43:11,050 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 4, 'diversity': 2}
+2026-11-18 14:43:11,051 - INFO - Iteration 16: Program 9eca0f98-7269-4f91-a00f-728aa2e92c20 (parent: 2e4feddf-5870-4614-b203-32b96e1f9ba6) completed in 95.94s
+2026-11-18 14:43:11,051 - INFO - Metrics: combined_score=13.6781, bit_exact=1.0000, lookup_cycles=5064566.0000, binary_bytes=4119.0000, linear_scan_loops=1.0000, reason=100/100 golden cases, lookup_cycles=5064566 [CEmu], binary=4119B, full-dictionary loops=1
+2026-11-18 14:46:27,345 - INFO - New MAP-Elites cell occupied in island 1: {'complexity': 5, 'diversity': 1}
+2026-11-18 14:46:27,346 - INFO - Iteration 17: Program 71c5048e-b615-4566-95eb-e67f39e5bdd8 (parent: 1790801c-2957-41e2-9105-ef463ef8a8b3) completed in 196.29s
+2026-11-18 14:46:27,346 - INFO - Metrics: combined_score=11.6373, bit_exact=1.0000, lookup_cycles=5977066.0000, binary_bytes=4065.0000, linear_scan_loops=0.0000, reason=100/100 golden cases, lookup_cycles=5977066 [CEmu], binary=4065B, full-dictionary loops=0
+2026-11-18 14:47:29,824 - INFO - Island 0 MAP-Elites cell replaced: {'complexity': 5, 'diversity': 0} (fitness: 1.000 -> 16.997)
+2026-11-18 14:47:29,824 - INFO - New best program 7dc339a0-5564-425c-b035-78ebab0004e4 replaces 1f2b269e-2cc8-4902-bf94-c36054dda6e1 (combined_score: 13.6796 → 16.9973, +3.3177)
+2026-11-18 14:47:29,824 - INFO - Iteration 18: Program 7dc339a0-5564-425c-b035-78ebab0004e4 (parent: 1f2b269e-2cc8-4902-bf94-c36054dda6e1) completed in 62.48s
+2026-11-18 14:47:29,824 - INFO - Metrics: combined_score=16.9973, bit_exact=1.0000, lookup_cycles=4059692.0000, binary_bytes=4058.0000, linear_scan_loops=0.0000, reason=100/100 golden cases, lookup_cycles=4059692 [CEmu], binary=4058B, full-dictionary loops=0
+2026-11-18 14:47:29,824 - INFO - 🌟 New best solution found at iteration 18: 7dc339a0-5564-425c-b035-78ebab0004e4
+2026-11-18 14:47:29,824 - INFO - Checkpointing new best solution at iteration 18
+2026-11-18 14:47:29,825 - INFO - Island Status:
+2026-11-18 14:47:29,825 - INFO -  * Island 0: 9 programs, best=16.9973, avg=11.6824, diversity=314.88, gen=9 (best: 7dc339a0-5564-425c-b035-78ebab0004e4)
+2026-11-18 14:47:29,825 - INFO -    Island 1: 6 programs, best=12.1828, avg=9.7669, diversity=252.78, gen=6 (best: fd4b651e-b654-41d6-a079-e5153a5a2ae5)
+2026-11-18 14:47:29,836 - INFO - Saved database with 15 programs to experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_18
+2026-11-18 14:47:29,837 - INFO - Saved best program at checkpoint 18 with metrics: combined_score=16.9973, bit_exact=True, lookup_cycles=4059692.0000, binary_bytes=4058.0000, linear_scan_loops=0.0000, reason=100/100 golden cases, lookup_cycles=4059692 [CEmu], binary=4058B, full-dictionary loops=0
+2026-11-18 14:47:29,837 - INFO - Saved checkpoint at iteration 18 to experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_18
+2026-11-18 14:47:29,837 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-11-18 14:47:29,843 - INFO - Stopped process pool
+2026-11-18 14:47:29,843 - INFO - Using tracked best program: 7dc339a0-5564-425c-b035-78ebab0004e4
+2026-11-18 14:47:29,843 - INFO - Evolution complete. Best program has metrics: combined_score=16.9973, bit_exact=True, lookup_cycles=4059692.0000, binary_bytes=4058.0000, linear_scan_loops=0.0000, reason=100/100 golden cases, lookup_cycles=4059692 [CEmu], binary=4058B, full-dictionary loops=0
+2026-11-18 14:47:29,844 - INFO - Saved best program to experiments/S3_autocomplete_openevolve/openevolve_output/best/best_program.c with program info to experiments/S3_autocomplete_openevolve/openevolve_output/best/best_program_info.json
+
+Evolution complete!
+Best program metrics:
+  combined_score: 16.9973
+  bit_exact: 1.0000
+  lookup_cycles: 4059692.0000
+  binary_bytes: 4058.0000
+  linear_scan_loops: 0.0000
+  reason: 100/100 golden cases, lookup_cycles=4059692 [CEmu], binary=4058B, full-dictionary loops=0
+
+Latest checkpoint saved at: experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_18
+To resume, use: --checkpoint experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_18

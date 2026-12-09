@@ -1,0 +1,327 @@
+{
+ "F11B": {
+  "dispatch": "ctx_9c190296acd2",
+  "agent": "claude",
+  "name": "ffx-f11-browser"
+ },
+ "F11M": {
+  "dispatch": "ctx_537d67f5c186",
+  "agent": "claude",
+  "name": "ffx-f11-measure"
+ },
+ "F12": {
+  "dispatch": "ctx_54802497cc40",
+  "agent": "claude",
+  "name": "ffx-f12-quickstart"
+ },
+ "TP1": {
+  "dispatch": "ctx_cbda312a3845",
+  "agent": "claude",
+  "name": "ffx-tp1"
+ },
+ "TP2": {
+  "dispatch": "ctx_5143ce538e5f",
+  "agent": "claude",
+  "name": "ffx-tp2"
+ },
+ "TP3": {
+  "dispatch": "ctx_21b6612d7f09",
+  "agent": "claude",
+  "name": "ffx-tp3"
+ },
+ "TP4": {
+  "dispatch": "ctx_8184fe3143bb",
+  "agent": "claude",
+  "name": "ffx-tp4"
+ },
+ "TP5": {
+  "dispatch": "ctx_f6005d5ea47d",
+  "agent": "claude",
+  "name": "ffx-tp5"
+ },
+ "STATS": {
+  "dispatch": "ctx_f4e11169bbc5",
+  "agent": "claude",
+  "name": "ffx-stats"
+ },
+ "CRASH": {
+  "dispatch": "ctx_56ac5e0ee594",
+  "agent": "claude",
+  "name": "ffx-crash-logs"
+ },
+ "PAIRS": {
+  "dispatch": "ctx_17deb8f36a89",
+  "agent": "claude",
+  "name": "ffx-pairs-paraphrase"
+ },
+ "DECODE": {
+  "dispatch": "ctx_292a8cafd2bb",
+  "agent": "claude",
+  "name": "ffx-decode-modes"
+ },
+ "INTPAR": {
+  "dispatch": "ctx_c58d482fbe88",
+  "agent": "claude",
+  "name": "ffx-int-parity"
+ },
+ "FIXTRAIN": {
+  "dispatch": "ctx_3801be52f595",
+  "agent": "claude",
+  "name": "ffx-fix-lossmask"
+ },
+ "FIXGOV": {
+  "dispatch": "ctx_5b85e02446d7",
+  "agent": "claude",
+  "name": "ffx-fix-governance"
+ },
+ "PROBES": {
+  "dispatch": "ctx_6ecd8637562d",
+  "agent": "claude",
+  "name": "ffx-probes"
+ },
+ "MICORE": {
+  "dispatch": "ctx_9e798c4bf159",
+  "agent": "claude",
+  "name": "ffx-mi-core"
+ },
+ "LOSSPREV": {
+  "dispatch": "ctx_00c01c9fefac",
+  "agent": "claude",
+  "name": "ffx-loss-preview"
+ },
+ "KCYC": {
+  "dispatch": "ctx_1c62b943fba8",
+  "agent": "claude",
+  "name": "ffx-kernel-cycles"
+ },
+ "MIGR": {
+  "dispatch": "ctx_9c8d01b456b1",
+  "agent": "codex",
+  "name": "ffx-migration-ambiguity"
+ },
+ "BANDIT": {
+  "dispatch": "ctx_d5447c017e17",
+  "agent": "codex",
+  "name": "ffx-bandit"
+ },
+ "DMATRIX": {
+  "dispatch": "ctx_6d2990566b7a",
+  "agent": "codex",
+  "name": "ffx-decode-matrix"
+ },
+ "INTGAP": {
+  "dispatch": "ctx_dd90f7791c54",
+  "agent": "codex",
+  "name": "ffx-int-gap"
+ },
+ "POINTER": {
+  "dispatch": "ctx_6d05a288a7d1",
+  "agent": "codex",
+  "name": "ffx-pointer-curves"
+ },
+ "ERRCURVE": {
+  "dispatch": "ctx_178d0faf70a4",
+  "agent": "codex",
+  "name": "ffx-error-curves"
+ },
+ "LEAKMIX": {
+  "dispatch": "ctx_19b99b150e42",
+  "agent": "codex",
+  "name": "ffx-leak-mixture"
+ },
+ "ROUTER": {
+  "dispatch": "ctx_c523ec3b1735",
+  "agent": "codex",
+  "name": "ffx-router-errors"
+ },
+ "LENS": {
+  "dispatch": "ctx_0ffbfaaf5819",
+  "agent": "codex",
+  "name": "ffx-logit-lens"
+ },
+ "PATCH": {
+  "dispatch": "ctx_dd43f92c2651",
+  "agent": "codex",
+  "name": "ffx-patching"
+ },
+ "KNOCK": {
+  "dispatch": "ctx_3f613e74e47c",
+  "agent": "codex",
+  "name": "ffx-attn-knockout"
+ },
+ "RECUR": {
+  "dispatch": "ctx_952e52a713df",
+  "agent": "codex",
+  "name": "ffx-copy-mingru"
+ },
+ "DIRS": {
+  "dispatch": "ctx_df3a96f5dd74",
+  "agent": "codex",
+  "name": "ffx-directions"
+ },
+ "CSTEP": {
+  "dispatch": "ctx_38fb27005338",
+  "agent": "codex",
+  "name": "ffx-cstep-cost"
+ },
+ "SAL": {
+  "dispatch": "ctx_11d36e477300",
+  "agent": "codex",
+  "name": "ffx-saliency-kl"
+ },
+ "CALIB": {
+  "dispatch": "ctx_2e8180226a6a",
+  "agent": "codex",
+  "name": "ffx-calibration"
+ },
+ "KNOBS": {
+  "dispatch": "ctx_00a974c21ef0",
+  "agent": "codex",
+  "name": "ffx-knob-sweep"
+ },
+ "EDITS": {
+  "dispatch": "ctx_a3c320150e34",
+  "agent": "codex",
+  "name": "ffx-weight-edits"
+ },
+ "FIND": {
+  "dispatch": "ctx_ca3b755ccbb4",
+  "agent": "codex",
+  "name": "ffx-findings"
+ },
+ "TAXO": {
+  "dispatch": "ctx_c7c6fd5c23da",
+  "agent": "codex",
+  "name": "ffx-taxonomy"
+ },
+ "CONST": {
+  "dispatch": "ctx_c9dba2366690",
+  "agent": "codex",
+  "name": "ffx-constant-miner"
+ },
+ "LINT": {
+  "dispatch": "ctx_7f4c082c8aed",
+  "agent": "codex",
+  "name": "ffx-lint-kill"
+ },
+ "BOOK": {
+  "dispatch": "ctx_1dac0c5245b8",
+  "agent": "codex",
+  "name": "ffx-bookmarks"
+ },
+ "GRADALIGN": {
+  "dispatch": "ctx_e0aea2890a19",
+  "agent": "codex",
+  "name": "ffx-grad-align"
+ },
+ "SOFTDECAY": {
+  "dispatch": "ctx_d541e99042cf",
+  "agent": "codex",
+  "name": "ffx-soft-decay"
+ },
+ "SIZE": {
+  "dispatch": "ctx_b89963797b27",
+  "agent": "codex",
+  "name": "ffx-size-budget"
+ },
+ "CGOLD": {
+  "dispatch": "ctx_33446ba99cac",
+  "agent": "codex",
+  "name": "ffx-constraint-golden"
+ },
+ "DUST": {
+  "dispatch": "ctx_96d158d91996",
+  "agent": "codex",
+  "name": "ffx-dust"
+ },
+ "F05ADAPT": {
+  "dispatch": "ctx_885b9b3e689e",
+  "agent": "codex",
+  "name": "ffx-int-adapter"
+ },
+ "REPRO": {
+  "dispatch": "ctx_880f6e3e8193",
+  "agent": "codex",
+  "name": "ffx-repro"
+ },
+ "FIXDIAG": {
+  "dispatch": "ctx_5057d879eda0",
+  "agent": "codex",
+  "name": "ffx-fix-diagnostics"
+ },
+ "FIXDIAG2": {
+  "dispatch": "ctx_8cd2c0a5739a",
+  "agent": "codex",
+  "name": "ffx-fix-diagnostics2"
+ },
+ "FIXCOPY": {
+  "dispatch": "ctx_d995458b31ca",
+  "agent": "codex",
+  "name": "ffx-fix-copy"
+ },
+ "REUSE": {
+  "dispatch": "ctx_f2abfb9af189",
+  "agent": "antigravity",
+  "name": "ffx-selection-reuse"
+ },
+ "FIXMISC": {
+  "dispatch": "ctx_28cca59c0342",
+  "agent": "antigravity",
+  "name": "ffx-fix-misc"
+ },
+ "NOTEBOOK": {
+  "dispatch": "ctx_eba8758c3715",
+  "agent": "antigravity",
+  "name": "ffx-notebook"
+ },
+ "GRADCONF": {
+  "dispatch": "ctx_55bb923e7f34",
+  "agent": "antigravity",
+  "name": "ffx-grad-conflict"
+ },
+ "BODY": {
+  "dispatch": "ctx_5a80693fadf8",
+  "agent": "antigravity",
+  "name": "ffx-body-gaps"
+ },
+ "STATS2": {
+  "dispatch": "ctx_e588cd7a3a05",
+  "agent": "antigravity",
+  "name": "ffx-stats-gaps"
+ },
+ "VIEWA": {
+  "dispatch": "ctx_953678543007",
+  "agent": "antigravity",
+  "name": "ffx-view-routes"
+ },
+ "PROTECT": {
+  "dispatch": "ctx_cfe25510805a",
+  "agent": "antigravity",
+  "name": "ffx-protect-routes"
+ },
+ "CEMU": {
+  "dispatch": "ctx_d0cf219ddf96",
+  "agent": "antigravity",
+  "name": "ffx-cemu-timing"
+ },
+ "KVM": {
+  "dispatch": "ctx_c24a1c94ad0a",
+  "agent": "antigravity",
+  "name": "ffx-kernel-vs-model"
+ },
+ "REPLAY": {
+  "dispatch": "ctx_abd076c1e266",
+  "agent": "antigravity",
+  "name": "ffx-replay-parity"
+ },
+ "LATENCY": {
+  "dispatch": "ctx_d01f52cb8f9e",
+  "agent": "antigravity",
+  "name": "ffx-latency-model"
+ },
+ "FLASHDIFF": {
+  "dispatch": "ctx_b1a916d754f8",
+  "agent": "antigravity",
+  "name": "ffx-flash-diff"
+ }
+}

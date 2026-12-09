@@ -1,0 +1,9 @@
+{
+  "_note": "Timer 2 32 kHz ticks from headless CEmu, OS 5.8.2 ROM. Not physical calculator measurements. Written by tools/run_stage3_timing_bench.py; seeded by hand from commits d2c5f77 and 97f1dee.",
+  "k1_dense": {"ticks": 9689, "macs": 360448, "source": "CEmu-ti84ce-os5.8.2", "commit": "57fa106", "note": "iteration 10, median of 31 passes; gate 256x256, k_proj 64x256, o_proj 256x64, head 1024x256; seed 36322"},
+  "mingru_matmul_5l": {"ticks": 17564, "macs": 655360, "source": "CEmu-ti84ce-os5.8.2", "commit": "964af6e", "note": "5 gate/candidate pairs, 655,360 MACs, median of 31 passes, 0/2,560 mismatches per pass ([iteration 8](../experiments/S3_mingru_bench/results.csv))"},
+  "moe_expert_6l": {"ticks": 14433, "macs": 448512, "source": "CEmu-ti84ce-os5.8.2", "commit": "working-tree", "note": "6 layers x (router 4x256 + up 256x256 + sparse32 down 256x32); seed 41343"},
+  "k5_divisions": {"ticks": 2442, "source": "CEmu-ti84ce-os5.8.2", "commit": "97f1dee", "note": "calls per timed pass not documented; seed 3418"},
+  "k6_top32": {"ticks": 363, "source": "CEmu-ti84ce-os5.8.2", "commit": "97f1dee", "note": "6 vectors of 256, top 32 each (one per layer); seed 10154"},
+  "k8_flash_read": {"ticks": 184276, "source": "CEmu-ti84ce-os5.8.2", "commit": "97f1dee", "note": "reads 10 sectors and hashes every byte; weight order made no difference (seed 184398)"}
+}

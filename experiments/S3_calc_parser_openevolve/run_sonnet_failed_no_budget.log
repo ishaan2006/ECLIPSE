@@ -1,0 +1,106 @@
+2026-11-18 04:56:55,489 - INFO - Logging to experiments/S3_calc_parser_openevolve/openevolve_output/logs/openevolve_20261118_045655.log
+2026-11-18 04:56:55,525 - INFO - Set random seed to 42 for reproducibility
+2026-11-18 04:56:55,525 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 04:56:55,525 - INFO - Initialized LLM ensemble with models: sonnet (weight: 1.00)
+2026-11-18 04:56:55,525 - INFO - Initialized ClaudeCodeLLM with model: sonnet
+2026-11-18 04:56:55,528 - INFO - Initialized prompt sampler
+2026-11-18 04:56:55,528 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-18 04:56:55,528 - INFO - Initialized program database with 0 programs
+2026-11-18 04:56:55,529 - INFO - Successfully loaded evaluation function from experiments/S3_calc_parser_openevolve/evaluator.py
+2026-11-18 04:56:55,529 - INFO - Initialized evaluator with experiments/S3_calc_parser_openevolve/evaluator.py
+2026-11-18 04:56:55,529 - INFO - Initialized OpenEvolve with experiments/S3_calc_parser_openevolve/initial_program.c
+2026-11-18 04:56:55,529 - INFO - Adding initial program to database
+2026-11-18 04:56:56,360 - INFO - Evaluated program 18529f11-eb76-41ba-8a3a-b1d56d12b651 in 0.83s: combined_score=1.3850, bit_exact=True, binary_bytes=7220.0000, reason=passed 311 vectors, binary=7220B
+2026-11-18 04:56:56,361 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 5, 'diversity': 0}
+2026-11-18 04:56:56,368 - INFO - Initialized process parallel controller with 1 workers
+2026-11-18 04:56:56,368 - INFO - Set max None tasks per child
+2026-11-18 04:56:56,369 - INFO - Started process pool with 1 processes
+2026-11-18 04:56:56,369 - INFO - Using island-based evolution with 2 islands
+2026-11-18 04:56:56,369 - INFO - Island Status:
+2026-11-18 04:56:56,369 - INFO -  * Island 0: 1 programs, best=1.3850, avg=1.3850, diversity=0.00, gen=0 (best: 18529f11-eb76-41ba-8a3a-b1d56d12b651)
+2026-11-18 04:56:56,369 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 04:56:56,369 - INFO - Starting process-based evolution from iteration 1 for 15 iterations (total: 16)
+2026-11-18 04:56:56,372 - INFO - Early stopping disabled
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:57:06,950 - WARNING - Iteration 1 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:57:17,244 - WARNING - Iteration 2 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:57:27,504 - WARNING - Iteration 3 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:57:37,810 - WARNING - Iteration 4 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:57:48,091 - WARNING - Iteration 5 error [full_rewrite]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:57:58,420 - WARNING - Iteration 6 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:58:08,727 - WARNING - Iteration 7 error [full_rewrite]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:58:19,086 - WARNING - Iteration 8 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:58:29,423 - WARNING - Iteration 9 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:58:39,698 - WARNING - Iteration 10 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:58:49,977 - WARNING - Iteration 11 error [full_rewrite]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:59:00,234 - WARNING - Iteration 12 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:59:10,567 - WARNING - Iteration 13 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:59:20,824 - WARNING - Iteration 14 error [full_rewrite]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:59:31,125 - WARNING - Iteration 15 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:59:31,125 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-11-18 04:59:31,126 - ERROR - ❌ None of the 15 iterations produced a candidate program. Last error: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0
+2026-11-18 04:59:31,129 - INFO - Saved database with 1 programs to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 04:59:31,130 - INFO - Saved best program at checkpoint 15 with metrics: combined_score=1.3850, bit_exact=True, binary_bytes=7220.0000, reason=passed 311 vectors, binary=7220B
+2026-11-18 04:59:31,130 - INFO - Saved checkpoint at iteration 15 to experiments/S3_calc_parser_openevolve/openevolve_output/checkpoints/checkpoint_15
+2026-11-18 04:59:31,134 - INFO - Stopped process pool
+
+Evolution failed: 0/15 iterations produced a candidate program. Last error: LLM generation failed: Claude CLI exited with code 1. stderr: error: option '--max-budget-usd <amount>' argument 'None' is invalid. --max-budget-usd must be a number greater than 0

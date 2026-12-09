@@ -1,0 +1,77 @@
+{
+  "falsified": false,
+  "falsifying_number": "any layer largest share >= 0.70",
+  "label": "[host]",
+  "tokens_per_expert": {
+    "collapse_share": 0.7,
+    "collapsed_layers": [],
+    "layers": [
+      {
+        "largest_share": 0.45277628994822355,
+        "layer_index": 0,
+        "opportunities": {
+          "0": 2536,
+          "1": 1142,
+          "2": 969,
+          "3": 954
+        },
+        "total": 5601
+      },
+      {
+        "largest_share": 0.4317086234600964,
+        "layer_index": 1,
+        "opportunities": {
+          "0": 2418,
+          "1": 873,
+          "2": 1065,
+          "3": 1245
+        },
+        "total": 5601
+      },
+      {
+        "largest_share": 0.5309766113194072,
+        "layer_index": 2,
+        "opportunities": {
+          "0": 429,
+          "1": 691,
+          "2": 2974,
+          "3": 1507
+        },
+        "total": 5601
+      },
+      {
+        "largest_share": 0.3935011605070523,
+        "layer_index": 3,
+        "opportunities": {
+          "0": 1916,
+          "1": 647,
+          "2": 2204,
+          "3": 834
+        },
+        "total": 5601
+      },
+      {
+        "largest_share": 0.4009998214604535,
+        "layer_index": 4,
+        "opportunities": {
+          "0": 2246,
+          "1": 753,
+          "2": 1212,
+          "3": 1390
+        },
+        "total": 5601
+      },
+      {
+        "largest_share": 0.3983217282628102,
+        "layer_index": 5,
+        "opportunities": {
+          "0": 950,
+          "1": 2231,
+          "2": 375,
+          "3": 2045
+        },
+        "total": 5601
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 25000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert Python/PyTorch data-pipeline performance engineer optimizing Stage 3 chat dataset loading & batch sampling (`train/stage3_dataset.py`).
+
+    Your goal is to minimize `load_warm_ms + batch_200_ms` while preserving `parity_ok == 1.0` (exact `inputs`, `targets`, and `masks` for every sampled `indices` array).
+
+    ### Why the Seed is Slow
+    1. `load_dataset_fast`: re-reads and JSON-parses + SentencePiece-encodes every row on every run instead of caching pre-encoded packed arrays (`tokens.npy` / `masks.npy` or `.pt` keyed by `(jsonl_path, mtime, size, max_seq_len)`) in `cache_dir`!
+    2. `sample_batch_fast`: loops `for b_idx, ex_idx in enumerate(indices):` in Python, filling 3 NumPy arrays one row at a time and calling `torch.from_numpy(...).to(device)` 3 separate times!
+    - Instead:
+      - Store the dataset as **contiguous pre-padded `[N, max_seq_len + 1]` tensors/arrays** (e.g. `inputs [N, T]` int64/int32, `targets [N, T]` int64/int32, `masks [N, T]` float32) — or even pre-stage them on `device` (or pinned/contiguous) so `sample_batch_fast(dataset, indices, seq_len, device)` is just **3 vectorized index gathers** (`inputs_t[idx, :seq_len]`, `targets_t[idx, :seq_len]`, `masks_t[idx, :seq_len]`) with **zero Python loops**!
+      - Save/load the packed tensors in `cache_dir` using `torch.save` / `np.savez` (keyed by file size + mtime + `max_seq_len`) so warm loads take a few milliseconds!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

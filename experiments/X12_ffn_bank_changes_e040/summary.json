@@ -1,0 +1,177 @@
+{
+  "checkpoints": {
+    "e040a_step250": "build/E040a/attempt02/step_250.pt",
+    "e040a_step300": "build/E040a/attempt02/step_300.pt",
+    "e040b_candidate": "build/E040b/candidate.pt",
+    "e040b_random_control": "build/E040b/random_control/candidate.pt",
+    "student": "build/S3-T19b/student_best.pt"
+  },
+  "label": "[host]",
+  "results": {
+    "e040a_step250": {
+      "concentration_condition_falsified": false,
+      "identical_weights_to_student": false,
+      "neurons_with_changed_activation_count": 5919,
+      "relative_l2_change_all_expert_weights": 0.04684696529188516,
+      "router_relative_l2_change_by_layer": {
+        "0": 0.03021426136337194,
+        "1": 0.046308447636892486,
+        "2": 0.05148957159433002,
+        "3": 0.05760765478649636,
+        "4": 0.050443299394174135,
+        "5": 0.054964627622130946
+      },
+      "routing_condition_falsified": true,
+      "routing_tv_by_layer": {
+        "0": 0.015841584158415842,
+        "1": 0.053663366336633656,
+        "2": 0.04059405940594057,
+        "3": 0.042772277227722755,
+        "4": 0.04752475247524755,
+        "5": 0.03287128712871288
+      },
+      "silent_neurons": 15,
+      "student_silent_neurons": 2,
+      "top3_share": 0.19729533212185738,
+      "top3_units": [
+        {
+          "share_of_sq_change": 0.0697370906502069,
+          "unit": "layer:5/expert:2"
+        },
+        {
+          "share_of_sq_change": 0.06491549705183103,
+          "unit": "layer:0/expert:3"
+        },
+        {
+          "share_of_sq_change": 0.06264274441981944,
+          "unit": "layer:0/expert:1"
+        }
+      ],
+      "total_sq_ffn_expert_change": 28.06742821529042
+    },
+    "e040a_step300": {
+      "concentration_condition_falsified": false,
+      "identical_weights_to_student": false,
+      "neurons_with_changed_activation_count": 5905,
+      "relative_l2_change_all_expert_weights": 0.047109849846184985,
+      "router_relative_l2_change_by_layer": {
+        "0": 0.029716698769278054,
+        "1": 0.04608338491086571,
+        "2": 0.05269293622273013,
+        "3": 0.05720552610098035,
+        "4": 0.05077655378378781,
+        "5": 0.05515416414398837
+      },
+      "routing_condition_falsified": true,
+      "routing_tv_by_layer": {
+        "0": 0.02138613861386139,
+        "1": 0.01861386138613863,
+        "2": 0.025346534653465334,
+        "3": 0.03861386138613859,
+        "4": 0.054455445544554476,
+        "5": 0.020990099009901002
+      },
+      "silent_neurons": 11,
+      "student_silent_neurons": 2,
+      "top3_share": 0.1968599814190116,
+      "top3_units": [
+        {
+          "share_of_sq_change": 0.07004831534709932,
+          "unit": "layer:5/expert:2"
+        },
+        {
+          "share_of_sq_change": 0.06459212613380923,
+          "unit": "layer:0/expert:3"
+        },
+        {
+          "share_of_sq_change": 0.06221953993810306,
+          "unit": "layer:0/expert:1"
+        }
+      ],
+      "total_sq_ffn_expert_change": 28.38331615977222
+    },
+    "e040b_candidate": {
+      "concentration_condition_falsified": false,
+      "identical_weights_to_student": true,
+      "neurons_with_changed_activation_count": 0,
+      "relative_l2_change_all_expert_weights": 0.0,
+      "router_relative_l2_change_by_layer": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "routing_condition_falsified": false,
+      "routing_tv_by_layer": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "silent_neurons": 2,
+      "student_silent_neurons": 2,
+      "top3_share": null,
+      "top3_units": [
+        {
+          "share_of_sq_change": null,
+          "unit": "layer:0/expert:0"
+        },
+        {
+          "share_of_sq_change": null,
+          "unit": "layer:0/expert:1"
+        },
+        {
+          "share_of_sq_change": null,
+          "unit": "layer:0/expert:2"
+        }
+      ],
+      "total_sq_ffn_expert_change": 0.0
+    },
+    "e040b_random_control": {
+      "concentration_condition_falsified": false,
+      "identical_weights_to_student": false,
+      "neurons_with_changed_activation_count": 5933,
+      "relative_l2_change_all_expert_weights": 0.047290693869351225,
+      "router_relative_l2_change_by_layer": {
+        "0": 0.025315282170401535,
+        "1": 0.05321335058415153,
+        "2": 0.057546401015979576,
+        "3": 0.05724047122403015,
+        "4": 0.049888452776733275,
+        "5": 0.05581649694618941
+      },
+      "routing_condition_falsified": true,
+      "routing_tv_by_layer": {
+        "0": 0.007128712871287135,
+        "1": 0.021980198019802,
+        "2": 0.04435643564356432,
+        "3": 0.04633663366336635,
+        "4": 0.05425742574257425,
+        "5": 0.0211881188118812
+      },
+      "silent_neurons": 7,
+      "student_silent_neurons": 2,
+      "top3_share": 0.18678312069950803,
+      "top3_units": [
+        {
+          "share_of_sq_change": 0.06411706372441468,
+          "unit": "layer:5/expert:2"
+        },
+        {
+          "share_of_sq_change": 0.061772306070103436,
+          "unit": "layer:0/expert:1"
+        },
+        {
+          "share_of_sq_change": 0.06089375090498991,
+          "unit": "layer:0/expert:0"
+        }
+      ],
+      "total_sq_ffn_expert_change": 28.601648641109932
+    }
+  },
+  "rows": 133
+}

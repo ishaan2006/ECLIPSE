@@ -1,0 +1,5055 @@
+{
+ "description": "Stage 3 v1 tool vectors: span between <calc> and </calc> -> code, injected text, approx",
+ "contract": "docs/stage3_tools_v1.md",
+ "seed": 20261117,
+ "case_count": 566,
+ "cases": [
+  {
+   "span": "3/4+1/6",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "11/12",
+   "approx": false
+  },
+  {
+   "span": "2^10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1024",
+   "approx": false
+  },
+  {
+   "span": "2^-2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.25",
+   "approx": false
+  },
+  {
+   "span": "-2^2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-4",
+   "approx": false
+  },
+  {
+   "span": "(-2)^2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "4",
+   "approx": false
+  },
+  {
+   "span": "2^3^2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "512",
+   "approx": false
+  },
+  {
+   "span": "sqrt(16)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "4",
+   "approx": false
+  },
+  {
+   "span": "sqrt(2)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1.414214",
+   "approx": true
+  },
+  {
+   "span": "sqrt(1/4)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.5",
+   "approx": false
+  },
+  {
+   "span": "sqrt(1000)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "31.622777",
+   "approx": true
+  },
+  {
+   "span": "sqrt(-1)",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR root",
+   "approx": false
+  },
+  {
+   "span": "7/2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "3.5",
+   "approx": false
+  },
+  {
+   "span": "1/3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1/3",
+   "approx": false
+  },
+  {
+   "span": "22/7",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "22/7",
+   "approx": false
+  },
+  {
+   "span": "10%3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1",
+   "approx": false
+  },
+  {
+   "span": "-7%3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-1",
+   "approx": false
+  },
+  {
+   "span": "7%-3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1",
+   "approx": false
+  },
+  {
+   "span": "gcd(12,18)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "6",
+   "approx": false
+  },
+  {
+   "span": "lcm(4,6)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "12",
+   "approx": false
+  },
+  {
+   "span": "gcd(0,0)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": false
+  },
+  {
+   "span": "round(2.345,2)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2.35",
+   "approx": false
+  },
+  {
+   "span": "round(-2.5)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-3",
+   "approx": false
+  },
+  {
+   "span": "round(2.5)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "3",
+   "approx": false
+  },
+  {
+   "span": "0.15*80",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "12",
+   "approx": false
+  },
+  {
+   "span": "1/0",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR zero",
+   "approx": false
+  },
+  {
+   "span": "0^0",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR zero",
+   "approx": false
+  },
+  {
+   "span": "0^-1",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR zero",
+   "approx": false
+  },
+  {
+   "span": "99999999*99",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "1234567890",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "1.1234567",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "2^0.5",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no exponent",
+   "approx": false
+  },
+  {
+   "span": "x+1",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no variables",
+   "approx": false
+  },
+  {
+   "span": "pi*3^2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "28.274334",
+   "approx": true
+  },
+  {
+   "span": "2(3+4)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "14",
+   "approx": false
+  },
+  {
+   "span": "abs(-3.5)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "3.5",
+   "approx": false
+  },
+  {
+   "span": "1/2x",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no variables",
+   "approx": false
+  },
+  {
+   "span": "3 4",
+   "tool": "calc",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "",
+   "tool": "calc",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "96/12",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "8",
+   "approx": false
+  },
+  {
+   "span": "351+905",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1256",
+   "approx": false
+  },
+  {
+   "span": "(1+2)*(3+4)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "21",
+   "approx": false
+  },
+  {
+   "span": "-(-3)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "3",
+   "approx": false
+  },
+  {
+   "span": "--3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "3",
+   "approx": false
+  },
+  {
+   "span": "2^65",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no range",
+   "approx": false
+  },
+  {
+   "span": "1^64",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1",
+   "approx": false
+  },
+  {
+   "span": "100000^2",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "50000^2",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "70/1.75^2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "22.857143",
+   "approx": true
+  },
+  {
+   "span": "2/3.0",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.666667",
+   "approx": true
+  },
+  {
+   "span": "1000*1.05^14",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1979.9316",
+   "approx": true
+  },
+  {
+   "span": "1000*1.05^15",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2078.9282",
+   "approx": true
+  },
+  {
+   "span": "1000*(1+0.05/12)^60",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1283.3587",
+   "approx": true
+  },
+  {
+   "span": "1.05^64",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "22.704667",
+   "approx": true
+  },
+  {
+   "span": "sqrt(2)*sqrt(2)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2",
+   "approx": true
+  },
+  {
+   "span": "0.1^20",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": true
+  },
+  {
+   "span": "2^31",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "99999.999999*99999",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "1234567.123456",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1234567.1",
+   "approx": true
+  },
+  {
+   "span": "1000/7",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1000/7",
+   "approx": false
+  },
+  {
+   "span": "2/3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2/3",
+   "approx": false
+  },
+  {
+   "span": "expand (x+2)*(x-3)",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^2-x-6",
+   "approx": false
+  },
+  {
+   "span": "expand (x+1)^2",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^2+2x+1",
+   "approx": false
+  },
+  {
+   "span": "expand (2x-1)(x+3)",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "2x^2+5x-3",
+   "approx": false
+  },
+  {
+   "span": "expand (x+y)^2",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^2+2xy+y^2",
+   "approx": false
+  },
+  {
+   "span": "expand (x+1)^5",
+   "tool": "expand",
+   "code": "UNSUPPORTED",
+   "injected_text": "no degree",
+   "approx": false
+  },
+  {
+   "span": "expand x/2+x/3",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "(5/6)x",
+   "approx": false
+  },
+  {
+   "span": "expand 3",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "3",
+   "approx": false
+  },
+  {
+   "span": "expand 1/x",
+   "tool": "expand",
+   "code": "UNSUPPORTED",
+   "injected_text": "no denominator",
+   "approx": false
+  },
+  {
+   "span": "expand (x-1)(x+1)",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^2-1",
+   "approx": false
+  },
+  {
+   "span": "expand x-x",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": false
+  },
+  {
+   "span": "expand (x+y+z)^2",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^2+2xy+2xz+y^2+2yz+z^2",
+   "approx": false
+  },
+  {
+   "span": "expand 2x(3x-4)",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "6x^2-8x",
+   "approx": false
+  },
+  {
+   "span": "expand (x^2+1)(x^2-1)",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^4-1",
+   "approx": false
+  },
+  {
+   "span": "expand pi*x",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "3.141593x",
+   "approx": true
+  },
+  {
+   "span": "expand sqrt(2)*x",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "1.414214x",
+   "approx": true
+  },
+  {
+   "span": "expand x/3+0.5",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "0.333333x+0.5",
+   "approx": true
+  },
+  {
+   "span": "factor x^2-5x+6",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x-2)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor 2x^2+5x-3",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+3)(2x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor x^2-9",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+3)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor x^2+1",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x^2+1",
+   "approx": false
+  },
+  {
+   "span": "factor x^4+5x^2+4",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x^2+1)(x^2+4)",
+   "approx": false
+  },
+  {
+   "span": "factor x^3-x",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x(x+1)(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor x^2-6x+9",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x-3)^2",
+   "approx": false
+  },
+  {
+   "span": "factor 2x^2-8",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+2)(x-2)",
+   "approx": false
+  },
+  {
+   "span": "factor -x^2+1",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+1)(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor x^2/2-1/2",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/2)(x+1)(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 12",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2^2*3",
+   "approx": false
+  },
+  {
+   "span": "factor 7",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "7",
+   "approx": false
+  },
+  {
+   "span": "factor -12",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-2^2*3",
+   "approx": false
+  },
+  {
+   "span": "factor 1",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "1",
+   "approx": false
+  },
+  {
+   "span": "factor 0",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": false
+  },
+  {
+   "span": "factor 1/2",
+   "tool": "factor",
+   "code": "UNSUPPORTED",
+   "injected_text": "no decimal",
+   "approx": false
+  },
+  {
+   "span": "factor x*y",
+   "tool": "factor",
+   "code": "UNSUPPORTED",
+   "injected_text": "no unknowns",
+   "approx": false
+  },
+  {
+   "span": "factor x^4-1",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+1)(x-1)(x^2+1)",
+   "approx": false
+  },
+  {
+   "span": "factor 4x^2-4x+1",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(2x-1)^2",
+   "approx": false
+  },
+  {
+   "span": "factor x^3-2",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x^3-2",
+   "approx": false
+  },
+  {
+   "span": "factor x",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x",
+   "approx": false
+  },
+  {
+   "span": "factor 3x",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "3x",
+   "approx": false
+  },
+  {
+   "span": "factor x^4-4",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x^2-2)(x^2+2)",
+   "approx": false
+  },
+  {
+   "span": "factor x^4+4",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x^2-2x+2)(x^2+2x+2)",
+   "approx": false
+  },
+  {
+   "span": "factor 6x^2+x-2",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(3x+2)(2x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor x^3+1",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+1)(x^2-x+1)",
+   "approx": false
+  },
+  {
+   "span": "factor sqrt(2)x",
+   "tool": "factor",
+   "code": "UNSUPPORTED",
+   "injected_text": "no decimal",
+   "approx": false
+  },
+  {
+   "span": "integrate x^3",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "0.25x^4+C",
+   "approx": false
+  },
+  {
+   "span": "integrate 3x^2+2x+5",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "x^3+x^2+5x+C",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,0,3",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "9",
+   "approx": false
+  },
+  {
+   "span": "integrate 2x,1,4",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "15",
+   "approx": false
+  },
+  {
+   "span": "integrate 0.5x,0,3",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "2.25",
+   "approx": false
+  },
+  {
+   "span": "integrate 5",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "5x+C",
+   "approx": false
+  },
+  {
+   "span": "integrate 0",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "C",
+   "approx": false
+  },
+  {
+   "span": "integrate x^4-x,0,2",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "4.4",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,3,0",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "-9",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,1,1",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": false
+  },
+  {
+   "span": "integrate 1/2x^2",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "(1/6)x^3+C",
+   "approx": false
+  },
+  {
+   "span": "integrate y^2",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "(1/3)y^3+C",
+   "approx": false
+  },
+  {
+   "span": "integrate x*y",
+   "tool": "integrate",
+   "code": "UNSUPPORTED",
+   "injected_text": "no variables",
+   "approx": false
+  },
+  {
+   "span": "integrate x^5",
+   "tool": "integrate",
+   "code": "UNSUPPORTED",
+   "injected_text": "no degree",
+   "approx": false
+  },
+  {
+   "span": "integrate sqrt(x)",
+   "tool": "integrate",
+   "code": "UNSUPPORTED",
+   "injected_text": "no radical",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,1",
+   "tool": "integrate",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,0,x",
+   "tool": "integrate",
+   "code": "UNSUPPORTED",
+   "injected_text": "no bounds",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,0,1,2",
+   "tool": "integrate",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "integrate 1/x",
+   "tool": "integrate",
+   "code": "UNSUPPORTED",
+   "injected_text": "no denominator",
+   "approx": false
+  },
+  {
+   "span": "integrate x^2,0.5,2.5",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "5.166667",
+   "approx": true
+  },
+  {
+   "span": "fac x^2-5x+6",
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x-2)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "int 3x^2+2x,1,4",
+   "tool": "integrate",
+   "code": "OK",
+   "injected_text": "78",
+   "approx": false
+  },
+  {
+   "span": "solve 2x+5=17",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=6",
+   "approx": false
+  },
+  {
+   "span": "solve x(x+3)=40",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8 or x=5",
+   "approx": false
+  },
+  {
+   "span": "expand (x+2)(x-3)",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "x^2-x-6",
+   "approx": false
+  },
+  {
+   "span": "expand 2xy+x",
+   "tool": "expand",
+   "code": "OK",
+   "injected_text": "2xy+x",
+   "approx": false
+  },
+  {
+   "span": "2(3+4)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "14",
+   "approx": false
+  },
+  {
+   "span": "2pi",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "6.283185",
+   "approx": true
+  },
+  {
+   "span": "sin(30)",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no trig",
+   "approx": false
+  },
+  {
+   "span": "cos(0)",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no trig",
+   "approx": false
+  },
+  {
+   "span": "ln(2)",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no log",
+   "approx": false
+  },
+  {
+   "span": "log(100)",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no log",
+   "approx": false
+  },
+  {
+   "span": "solve sin(x)=1",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no trig",
+   "approx": false
+  },
+  {
+   "span": "solve 2^x=32",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no exponent",
+   "approx": false
+  },
+  {
+   "span": "solve 1/x=2",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no denominator",
+   "approx": false
+  },
+  {
+   "span": "solve x*y=6;x+y=5",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no nonlinear",
+   "approx": false
+  },
+  {
+   "span": "solve x^5=2",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no degree",
+   "approx": false
+  },
+  {
+   "span": "1/0",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR zero",
+   "approx": false
+  },
+  {
+   "span": "sqrt(-4)",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR root",
+   "approx": false
+  },
+  {
+   "span": "1000000*1000000",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "gcd(1.5,3)",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR whole",
+   "approx": false
+  },
+  {
+   "span": "round(1.5,9)",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR places",
+   "approx": false
+  },
+  {
+   "span": "3 4",
+   "tool": "calc",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "x+1",
+   "tool": "calc",
+   "code": "UNSUPPORTED",
+   "injected_text": "no variables",
+   "approx": false
+  },
+  {
+   "span": "conv 96 in ft",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "8 ft",
+   "approx": false
+  },
+  {
+   "span": "conv 5 ft in",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "60 in",
+   "approx": false
+  },
+  {
+   "span": "conv 100 f c",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "37.777778 c",
+   "approx": true
+  },
+  {
+   "span": "conv 0 c f",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "32 f",
+   "approx": false
+  },
+  {
+   "span": "conv 300 k c",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "26.85 c",
+   "approx": false
+  },
+  {
+   "span": "conv 1 mi km",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "1.609344 km",
+   "approx": false
+  },
+  {
+   "span": "conv 2 lb oz",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "32 oz",
+   "approx": false
+  },
+  {
+   "span": "conv 1 gal qt",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "4 qt",
+   "approx": false
+  },
+  {
+   "span": "conv 60 mph kph",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "96.56064 kph",
+   "approx": false
+  },
+  {
+   "span": "conv 3.5 hr min",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "210 min",
+   "approx": false
+  },
+  {
+   "span": "conv 1 yr day",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "365 day",
+   "approx": false
+  },
+  {
+   "span": "conv 5 kg ft",
+   "tool": "convert",
+   "code": "ERR",
+   "injected_text": "ERR units",
+   "approx": false
+  },
+  {
+   "span": "conv 5 xx ft",
+   "tool": "convert",
+   "code": "ERR",
+   "injected_text": "ERR unit",
+   "approx": false
+  },
+  {
+   "span": "conv 5 in",
+   "tool": "convert",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "conv x in ft",
+   "tool": "convert",
+   "code": "UNSUPPORTED",
+   "injected_text": "no variables",
+   "approx": false
+  },
+  {
+   "span": "conv 1/3 ft in",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "4 in",
+   "approx": false
+  },
+  {
+   "span": "conv 250 cm m",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "2.5 m",
+   "approx": false
+  },
+  {
+   "span": "conv 0.5 l ml",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "500 ml",
+   "approx": false
+  },
+  {
+   "span": "conv 1000000000 mm km",
+   "tool": "convert",
+   "code": "ERR",
+   "injected_text": "ERR range",
+   "approx": false
+  },
+  {
+   "span": "conv -40 f c",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "-40 c",
+   "approx": false
+  },
+  {
+   "span": "at x^2+1,x=3",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "10",
+   "approx": false
+  },
+  {
+   "span": "at 2x+3y,x=1,y=2",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "8",
+   "approx": false
+  },
+  {
+   "span": "at x^2+y,x=2",
+   "tool": "evaluate",
+   "code": "ERR",
+   "injected_text": "ERR values",
+   "approx": false
+  },
+  {
+   "span": "at x/3,x=1",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "1/3",
+   "approx": false
+  },
+  {
+   "span": "at x^2,x=0.5",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "0.25",
+   "approx": false
+  },
+  {
+   "span": "at x,x=y",
+   "tool": "evaluate",
+   "code": "UNSUPPORTED",
+   "injected_text": "no values",
+   "approx": false
+  },
+  {
+   "span": "at 5,x=1",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "5",
+   "approx": false
+  },
+  {
+   "span": "at x^2+1",
+   "tool": "evaluate",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "at x^2+1,x=-2",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "5",
+   "approx": false
+  },
+  {
+   "span": "at (x+1)(x-1),x=1/2",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "-0.75",
+   "approx": false
+  },
+  {
+   "span": "at x^3,x=1000",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "1000000000",
+   "approx": false
+  },
+  {
+   "span": "at 2x,x=3,x=4",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "8",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+5=17",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=6",
+   "approx": false
+  },
+  {
+   "span": "solve x*(x+3)=40",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8 or x=5",
+   "approx": false
+  },
+  {
+   "span": "solve x^2-5x+6=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=2 or x=3",
+   "approx": false
+  },
+  {
+   "span": "solve x^2=2",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1.414214 or x=1.414214",
+   "approx": true
+  },
+  {
+   "span": "solve x^2+1=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve x+y=30;x-y=4",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=17, y=13",
+   "approx": false
+  },
+  {
+   "span": "solve x+y=1;x+y=2",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no solution",
+   "approx": false
+  },
+  {
+   "span": "solve x+y=1;2x+2y=2",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "infinitely many solutions",
+   "approx": false
+  },
+  {
+   "span": "solve x+y+z=6;2x-y+z=3;x+2y-z=2",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1, y=2, z=3",
+   "approx": false
+  },
+  {
+   "span": "solve x=x",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "every x",
+   "approx": false
+  },
+  {
+   "span": "solve x+1=x",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no solution",
+   "approx": false
+  },
+  {
+   "span": "solve x^3-6x^2+11x-6=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1 or x=2 or x=3",
+   "approx": false
+  },
+  {
+   "span": "solve x^3-2=0",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no irrational",
+   "approx": false
+  },
+  {
+   "span": "solve x^4-5x^2+4=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=-1 or x=1 or x=2",
+   "approx": false
+  },
+  {
+   "span": "solve x^4-4=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1.414214 or x=1.414214",
+   "approx": true
+  },
+  {
+   "span": "solve 2x+3y=6",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no equations",
+   "approx": false
+  },
+  {
+   "span": "solve x^2+y=1;x+y=1",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no nonlinear",
+   "approx": false
+  },
+  {
+   "span": "solve 1/x=2",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no denominator",
+   "approx": false
+  },
+  {
+   "span": "solve x/0=1",
+   "tool": "solve",
+   "code": "ERR",
+   "injected_text": "ERR zero",
+   "approx": false
+  },
+  {
+   "span": "solve x=6",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=6",
+   "approx": false
+  },
+  {
+   "span": "solve 2+2=4",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "true",
+   "approx": false
+  },
+  {
+   "span": "solve 2+2=5",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "false",
+   "approx": false
+  },
+  {
+   "span": "solve x^2-5x+3=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0.697224 or x=4.302776",
+   "approx": true
+  },
+  {
+   "span": "solve x^2-4",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=2",
+   "approx": false
+  },
+  {
+   "span": "solve x^2=2;y=1",
+   "tool": "solve",
+   "code": "UNSUPPORTED",
+   "injected_text": "no nonlinear",
+   "approx": false
+  },
+  {
+   "span": "solve x=1=2",
+   "tool": "solve",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "solve x+y=1;x-y",
+   "tool": "solve",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "solve 3x/4=6",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=8",
+   "approx": false
+  },
+  {
+   "span": "solve 0.5*x+1.25=3",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=3.5",
+   "approx": false
+  },
+  {
+   "span": "solve (x-1)^2=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1",
+   "approx": false
+  },
+  {
+   "span": "solve x^4+4=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve x^2-2x-1=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.414214 or x=2.414214",
+   "approx": true
+  },
+  {
+   "span": "solve 1000x^2-1=0",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.031623 or x=0.031623",
+   "approx": true
+  },
+  {
+   "span": "solve x+y=3;x-y=1;2x+y=5",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=2, y=1",
+   "approx": false
+  },
+  {
+   "span": "solve a+b=3;a-b=1",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "a=2, b=1",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x=pi",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1.570796",
+   "approx": true
+  },
+  {
+   "span": "solve 1.5x=1",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0.666667",
+   "approx": true
+  },
+  {
+   "span": "solve x+y=1.5;x-y=0.2",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0.85, y=0.65",
+   "approx": false
+  },
+  {
+   "span": "solve x^2=2.25",
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1.5 or x=1.5",
+   "approx": false
+  },
+  {
+   "span": "3=4",
+   "tool": "calc",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "expand x=1",
+   "tool": "expand",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "calculate 3+4",
+   "tool": "calc",
+   "code": "SYNTAX",
+   "injected_text": "ERR syntax",
+   "approx": false
+  },
+  {
+   "span": "25*352",
+   "expected_value": "8800",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "8800",
+   "approx": false
+  },
+  {
+   "span": "12+292-752-84.551",
+   "expected_value": "-532551/1000",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-532.551",
+   "approx": false
+  },
+  {
+   "span": "937-636-(130+15.8)-(577+708)",
+   "expected_value": "-5649/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-1129.8",
+   "approx": false
+  },
+  {
+   "span": "78*875",
+   "expected_value": "68250",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "68250",
+   "approx": false
+  },
+  {
+   "span": "146/117/525",
+   "expected_value": "146/61425",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.002377",
+   "approx": true
+  },
+  {
+   "span": "928/(999+193)+683-(289+577)",
+   "expected_value": "-27151/149",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-182.22148",
+   "approx": true
+  },
+  {
+   "span": "125+(912+99.737)+501-384",
+   "expected_value": "1253737/1000",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1253.737",
+   "approx": false
+  },
+  {
+   "span": "818-(504+148)/649*(556+242)",
+   "expected_value": "10586/649",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "16.311248",
+   "approx": true
+  },
+  {
+   "span": "716-(854+115)+18.59/252",
+   "expected_value": "-6373741/25200",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-252.92623",
+   "approx": true
+  },
+  {
+   "span": "685+632+(779+93)-(86.186+586)",
+   "expected_value": "758407/500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1516.814",
+   "approx": false
+  },
+  {
+   "span": "32+706",
+   "expected_value": "738",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "738",
+   "approx": false
+  },
+  {
+   "span": "505-920",
+   "expected_value": "-415",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-415",
+   "approx": false
+  },
+  {
+   "span": "263+984",
+   "expected_value": "1247",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1247",
+   "approx": false
+  },
+  {
+   "span": "922-(289+698)+(66.406+627)",
+   "expected_value": "314203/500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "628.406",
+   "approx": false
+  },
+  {
+   "span": "226*(508+347)/261",
+   "expected_value": "21470/29",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "21470/29",
+   "approx": false
+  },
+  {
+   "span": "500*325+461",
+   "expected_value": "162961",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "162961",
+   "approx": false
+  },
+  {
+   "span": "792/(64.2+9)+747",
+   "expected_value": "46227/61",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "757.81967",
+   "approx": true
+  },
+  {
+   "span": "240/442/(880+8)/(99.79+559)",
+   "expected_value": "500/538692583",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.000001",
+   "approx": true
+  },
+  {
+   "span": "249*(543+274)-(26.0+140)",
+   "expected_value": "203267",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "203267",
+   "approx": false
+  },
+  {
+   "span": "201-(499+282)+82",
+   "expected_value": "-498",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-498",
+   "approx": false
+  },
+  {
+   "span": "459*50-(498+836)-241",
+   "expected_value": "21375",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "21375",
+   "approx": false
+  },
+  {
+   "span": "877+(600+273)/(494+26.49)",
+   "expected_value": "45734273/52049",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "878.67727",
+   "approx": true
+  },
+  {
+   "span": "946+454/(112+457)+417",
+   "expected_value": "776001/569",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1363.7979",
+   "approx": true
+  },
+  {
+   "span": "858*(847+381)",
+   "expected_value": "1053624",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1053624",
+   "approx": false
+  },
+  {
+   "span": "96-65.7",
+   "expected_value": "303/10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "30.3",
+   "approx": false
+  },
+  {
+   "span": "60-935*(708+730)-305",
+   "expected_value": "-1344775",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-1344775",
+   "approx": false
+  },
+  {
+   "span": "467+880-998",
+   "expected_value": "349",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "349",
+   "approx": false
+  },
+  {
+   "span": "714*79.55/(513+65.0)",
+   "expected_value": "33411/340",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "98.267647",
+   "approx": true
+  },
+  {
+   "span": "520-665",
+   "expected_value": "-145",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-145",
+   "approx": false
+  },
+  {
+   "span": "446/(911+17.388)",
+   "expected_value": "111500/232097",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.480403",
+   "approx": true
+  },
+  {
+   "span": "318+869",
+   "expected_value": "1187",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1187",
+   "approx": false
+  },
+  {
+   "span": "48.5+45.93+829",
+   "expected_value": "92343/100",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "923.43",
+   "approx": false
+  },
+  {
+   "span": "872/211/454",
+   "expected_value": "436/47897",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.009103",
+   "approx": true
+  },
+  {
+   "span": "466*(912+553)/346*(465+585)",
+   "expected_value": "358412250/173",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2071747.1",
+   "approx": true
+  },
+  {
+   "span": "566+(26.6+15)-583",
+   "expected_value": "123/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "24.6",
+   "approx": false
+  },
+  {
+   "span": "33.87/885/328-257",
+   "expected_value": "-2486730871/9676000",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-256.99988",
+   "approx": true
+  },
+  {
+   "span": "602+38.253-39.71*142",
+   "expected_value": "-4998567/1000",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-4998.567",
+   "approx": false
+  },
+  {
+   "span": "303/769/(42+546)+16.15",
+   "expected_value": "3042867/188405",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "16.15067",
+   "approx": true
+  },
+  {
+   "span": "534+60.3-709/70.88",
+   "expected_value": "5176873/8860",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "584.29718",
+   "approx": true
+  },
+  {
+   "span": "716/539+(31+380)",
+   "expected_value": "222245/539",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "412.32839",
+   "approx": true
+  },
+  {
+   "span": "855/(289+88.0)",
+   "expected_value": "855/377",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2.267905",
+   "approx": true
+  },
+  {
+   "span": "264+2",
+   "expected_value": "266",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "266",
+   "approx": false
+  },
+  {
+   "span": "580/831",
+   "expected_value": "580/831",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.697954",
+   "approx": true
+  },
+  {
+   "span": "193*(998+644)",
+   "expected_value": "316906",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "316906",
+   "approx": false
+  },
+  {
+   "span": "43+543-(273+908)",
+   "expected_value": "-595",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-595",
+   "approx": false
+  },
+  {
+   "span": "463/(302+292)+70.734*(260+791)",
+   "expected_value": "11039818699/148500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "74342.214",
+   "approx": true
+  },
+  {
+   "span": "312/491",
+   "expected_value": "312/491",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.635438",
+   "approx": true
+  },
+  {
+   "span": "543/(59+358)",
+   "expected_value": "181/139",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1.302158",
+   "approx": true
+  },
+  {
+   "span": "592-(64+385)+(874+946)",
+   "expected_value": "1963",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1963",
+   "approx": false
+  },
+  {
+   "span": "5.44+(87+4.4)/(88.9+88.80)-(22.224+470)",
+   "expected_value": "-108012646/222125",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-486.26965",
+   "approx": true
+  },
+  {
+   "span": "600-32.9",
+   "expected_value": "5671/10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "567.1",
+   "approx": false
+  },
+  {
+   "span": "376*703-(759+54)+72.8",
+   "expected_value": "1317939/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "263587.8",
+   "approx": false
+  },
+  {
+   "span": "10.73*(37.6+113)+339+(51.16+80)",
+   "expected_value": "1043049/500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2086.098",
+   "approx": false
+  },
+  {
+   "span": "29.5+16.6-(399+590)",
+   "expected_value": "-9429/10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-942.9",
+   "approx": false
+  },
+  {
+   "span": "49.304-(10.00+929)",
+   "expected_value": "-111212/125",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-889.696",
+   "approx": false
+  },
+  {
+   "span": "995*(974+251)",
+   "expected_value": "1218875",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1218875",
+   "approx": false
+  },
+  {
+   "span": "279*335",
+   "expected_value": "93465",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "93465",
+   "approx": false
+  },
+  {
+   "span": "23.828/637/782/520",
+   "expected_value": "37/402220000",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": true
+  },
+  {
+   "span": "639+55.5+342+274",
+   "expected_value": "2621/2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1310.5",
+   "approx": false
+  },
+  {
+   "span": "15-129",
+   "expected_value": "-114",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-114",
+   "approx": false
+  },
+  {
+   "span": "84.979*340",
+   "expected_value": "1444643/50",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "28892.86",
+   "approx": false
+  },
+  {
+   "span": "398/3.895+369*264",
+   "expected_value": "75966664/779",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "97518.182",
+   "approx": true
+  },
+  {
+   "span": "599*546",
+   "expected_value": "327054",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "327054",
+   "approx": false
+  },
+  {
+   "span": "364*670",
+   "expected_value": "243880",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "243880",
+   "approx": false
+  },
+  {
+   "span": "839-(67+81.03)",
+   "expected_value": "69097/100",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "690.97",
+   "approx": false
+  },
+  {
+   "span": "857+501",
+   "expected_value": "1358",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1358",
+   "approx": false
+  },
+  {
+   "span": "629-806*112-(863+819)",
+   "expected_value": "-91325",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-91325",
+   "approx": false
+  },
+  {
+   "span": "413*(519+814)+(259+406)/805",
+   "expected_value": "12662186/23",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "12662186/23",
+   "approx": false
+  },
+  {
+   "span": "817-9.842",
+   "expected_value": "403579/500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "807.158",
+   "approx": false
+  },
+  {
+   "span": "668*(95+497)*78",
+   "expected_value": "30845568",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "30845568",
+   "approx": false
+  },
+  {
+   "span": "99.5+972-880+745",
+   "expected_value": "1873/2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "936.5",
+   "approx": false
+  },
+  {
+   "span": "139-(36.78+309)+(512+968)-737",
+   "expected_value": "26811/50",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "536.22",
+   "approx": false
+  },
+  {
+   "span": "49.46-433-338/(93.3+417)",
+   "expected_value": "-98029231/255150",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-384.20236",
+   "approx": true
+  },
+  {
+   "span": "267+(252+652)+618-(897+657)",
+   "expected_value": "235",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "235",
+   "approx": false
+  },
+  {
+   "span": "601+439*297",
+   "expected_value": "130984",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "130984",
+   "approx": false
+  },
+  {
+   "span": "624/437",
+   "expected_value": "624/437",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1.427918",
+   "approx": true
+  },
+  {
+   "span": "79.2+617*(945+377)",
+   "expected_value": "4078766/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "815753.2",
+   "approx": false
+  },
+  {
+   "span": "193/771/886*46.6",
+   "expected_value": "44969/3415530",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.013166",
+   "approx": true
+  },
+  {
+   "span": "34/958+85.987-734",
+   "expected_value": "-310381227/479000",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-647.97751",
+   "approx": true
+  },
+  {
+   "span": "501-75.32*292*(428+43.30)",
+   "expected_value": "-1295625909/125",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-10365007.272",
+   "approx": false
+  },
+  {
+   "span": "740-(241+419)+72",
+   "expected_value": "152",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "152",
+   "approx": false
+  },
+  {
+   "span": "192+12",
+   "expected_value": "204",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "204",
+   "approx": false
+  },
+  {
+   "span": "218/290-75.90/289",
+   "expected_value": "40991/83810",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.489094",
+   "approx": true
+  },
+  {
+   "span": "971*65-906",
+   "expected_value": "62209",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "62209",
+   "approx": false
+  },
+  {
+   "span": "314-291",
+   "expected_value": "23",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "23",
+   "approx": false
+  },
+  {
+   "span": "511-69.8+(370+67)",
+   "expected_value": "4391/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "878.2",
+   "approx": false
+  },
+  {
+   "span": "921*128-(85.3+719)",
+   "expected_value": "1170837/10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "117083.7",
+   "approx": false
+  },
+  {
+   "span": "30/(250+706)",
+   "expected_value": "15/478",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.031381",
+   "approx": true
+  },
+  {
+   "span": "238*93.063/673",
+   "expected_value": "11074497/336500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "32.910838",
+   "approx": true
+  },
+  {
+   "span": "813*796+16.0/472",
+   "expected_value": "38181734/59",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "647148.03",
+   "approx": true
+  },
+  {
+   "span": "148/(536+509)",
+   "expected_value": "148/1045",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0.141627",
+   "approx": true
+  },
+  {
+   "span": "866+(847+473)-(955+544)",
+   "expected_value": "687",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "687",
+   "approx": false
+  },
+  {
+   "span": "795-(43.5+159)",
+   "expected_value": "1185/2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "592.5",
+   "approx": false
+  },
+  {
+   "span": "989*47/(162+931)*33.77",
+   "expected_value": "156973091/109300",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1436.1673",
+   "approx": true
+  },
+  {
+   "span": "88.10-(881+948)",
+   "expected_value": "-17409/10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-1740.9",
+   "approx": false
+  },
+  {
+   "span": "78.8+(312+27.144)",
+   "expected_value": "52243/125",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "417.944",
+   "approx": false
+  },
+  {
+   "span": "84.8+(300+146)*636",
+   "expected_value": "1418704/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "283740.8",
+   "approx": false
+  },
+  {
+   "span": "715*386+(35.8+549)",
+   "expected_value": "1382874/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "276574.8",
+   "approx": false
+  },
+  {
+   "span": "503-(867+568)*816+(3.4+366)",
+   "expected_value": "-5850438/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-1170087.6",
+   "approx": false
+  },
+  {
+   "span": "467-8",
+   "expected_value": "459",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "459",
+   "approx": false
+  },
+  {
+   "span": "32.872+853*734+44.53",
+   "expected_value": "313089701/500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "626179.402",
+   "approx": false
+  },
+  {
+   "span": "613-(798+762)+(76.6+113)-(113+177)",
+   "expected_value": "-5237/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-1047.4",
+   "approx": false
+  },
+  {
+   "span": "516-680+531",
+   "expected_value": "367",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "367",
+   "approx": false
+  },
+  {
+   "span": "286-50",
+   "expected_value": "236",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "236",
+   "approx": false
+  },
+  {
+   "span": "817+603-739",
+   "expected_value": "681",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "681",
+   "approx": false
+  },
+  {
+   "span": "31.3+104",
+   "expected_value": "1353/10",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "135.3",
+   "approx": false
+  },
+  {
+   "span": "762/269",
+   "expected_value": "762/269",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2.832714",
+   "approx": true
+  },
+  {
+   "span": "659-301",
+   "expected_value": "358",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "358",
+   "approx": false
+  },
+  {
+   "span": "84.7-967*23.7",
+   "expected_value": "-114166/5",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-22833.2",
+   "approx": false
+  },
+  {
+   "span": "83*116",
+   "expected_value": "9628",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "9628",
+   "approx": false
+  },
+  {
+   "span": "739*728",
+   "expected_value": "537992",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "537992",
+   "approx": false
+  },
+  {
+   "span": "513-433+260+(273+953)",
+   "expected_value": "1566",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1566",
+   "approx": false
+  },
+  {
+   "span": "449*200",
+   "expected_value": "89800",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "89800",
+   "approx": false
+  },
+  {
+   "span": "378/75/477-263",
+   "expected_value": "-348461/1325",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-262.98943",
+   "approx": true
+  },
+  {
+   "span": "96-22.4*(254+638)/500",
+   "expected_value": "35024/625",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "56.0384",
+   "approx": false
+  },
+  {
+   "span": "902-172",
+   "expected_value": "730",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "730",
+   "approx": false
+  },
+  {
+   "span": "64/(402+940)+(309+411)",
+   "expected_value": "483152/671",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "720.04769",
+   "approx": true
+  },
+  {
+   "span": "304-68.608/(947+609)-(55+539)",
+   "expected_value": "-14103394/48625",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "-290.04409",
+   "approx": true
+  },
+  {
+   "span": "345/336*234",
+   "expected_value": "13455/56",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "13455/56",
+   "approx": false
+  },
+  {
+   "span": "516/666+(328+72.762)",
+   "expected_value": "22285291/55500",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "401.53677",
+   "approx": true
+  },
+  {
+   "span": "factor 1*x^3+-25*x",
+   "expected_roots": [
+    "-5",
+    "0",
+    "5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x(x+5)(x-5)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^4+(-35/3)*x^3+16*x^2+(-16/3)*x",
+   "expected_roots": [
+    "0",
+    "1/2",
+    "4",
+    "4/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/3)x(2x-1)(3x-4)(x-4)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+-13*x+42",
+   "expected_roots": [
+    "6",
+    "7"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x-6)(x-7)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^2+(-23/3)*x+(8/3)",
+   "expected_roots": [
+    "-8",
+    "1/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/3)(x+8)(3x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^3+(-13/6)*x^2+(-1/3)*x+(5/6)",
+   "expected_roots": [
+    "-1",
+    "-5/3",
+    "1/2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/6)(3x+5)(x+1)(2x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^3+(27/2)*x^2+-27*x+(-243/2)",
+   "expected_roots": [
+    "-3",
+    "-9/2",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(3/2)(2x+9)(x+3)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x+6",
+   "expected_roots": [
+    "-6"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x+6",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x+-2",
+   "expected_roots": [
+    "1"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^3+13*x^2+24*x+-108",
+   "expected_roots": [
+    "-6",
+    "-9",
+    "2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+9)(x+6)(x-2)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^3+(23/3)*x^2+(-32/3)*x+4",
+   "expected_roots": [
+    "1",
+    "2/3",
+    "6"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/3)(3x-2)(x-1)(x-6)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+-2*x+-4",
+   "expected_roots": [
+    "-1",
+    "2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+1)(x-2)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^3+(-5/2)*x^2+57*x+216",
+   "expected_roots": [
+    "-6",
+    "-9/2",
+    "8"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/2)(x+6)(2x+9)(x-8)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^3+(31/3)*x^2+30*x+24",
+   "expected_roots": [
+    "-3",
+    "-4/3",
+    "-6"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/3)(x+6)(x+3)(3x+4)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^4+(63/2)*x^3+78*x^2+(-63/2)*x+-81",
+   "expected_roots": [
+    "-1",
+    "-6",
+    "-9/2",
+    "1"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(3/2)(x+6)(2x+9)(x+1)(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^2+-8*x+9",
+   "expected_roots": [
+    "-9",
+    "1"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+9)(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^3+-3*x^2+-42*x+72",
+   "expected_roots": [
+    "-4",
+    "2",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "3(x+4)(x-2)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^4+(29/2)*x^3+-57*x^2+(55/2)*x+100",
+   "expected_roots": [
+    "-1",
+    "5",
+    "5/2",
+    "8"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/2)(x+1)(2x-5)(x-5)(x-8)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^2+-36*x+81",
+   "expected_roots": [
+    "3",
+    "9"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "3(x-3)(x-9)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^4+-23*x^3+36*x^2+48*x+-64",
+   "expected_roots": [
+    "-4/3",
+    "1",
+    "4",
+    "4"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(3x+4)(x-1)(x-4)^2",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^3+(-49/6)*x^2+(-37/2)*x+-9",
+   "expected_roots": [
+    "-2/3",
+    "-3",
+    "-9/2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/6)(2x+9)(x+3)(3x+2)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x+-7",
+   "expected_roots": [
+    "7/2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2x-7",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x+9",
+   "expected_roots": [
+    "-3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "3(x+3)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^4+13*x^3+48*x^2+36*x",
+   "expected_roots": [
+    "-1",
+    "-6",
+    "-6",
+    "0"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x(x+6)^2(x+1)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^4+(28/3)*x^3+(-446/3)*x^2+(-2468/3)*x+-480",
+   "expected_roots": [
+    "-2/3",
+    "-5",
+    "-8",
+    "9"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(2/3)(x+8)(x+5)(3x+2)(x-9)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^2+-12*x+-35",
+   "expected_roots": [
+    "-5",
+    "-7"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+7)(x+5)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^3+-1*x^2+-25*x+25",
+   "expected_roots": [
+    "-5",
+    "1",
+    "5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+5)(x-1)(x-5)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+12*x+10",
+   "expected_roots": [
+    "-1",
+    "-5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+5)(x+1)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+(-7/3)*x+-2",
+   "expected_roots": [
+    "-2/3",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/3)(3x+2)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+4*x+-45",
+   "expected_roots": [
+    "-9",
+    "5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+9)(x-5)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^4+(29/2)*x^3+-58*x^2+(159/2)*x+-27",
+   "expected_roots": [
+    "1/2",
+    "2",
+    "3",
+    "9"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/2)(2x-1)(x-2)(x-3)(x-9)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^4+9*x^3+-11*x^2+-81*x+180",
+   "expected_roots": [
+    "-3",
+    "3",
+    "4",
+    "5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+3)(x-3)(x-4)(x-5)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+(22/3)*x+(-8/3)",
+   "expected_roots": [
+    "-4",
+    "1/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(2/3)(x+4)(3x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^2+-8*x+-3",
+   "expected_roots": [
+    "-1/3",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(3x+1)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x+(7/3)",
+   "expected_roots": [
+    "7/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/3)(3x-7)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+-1*x+-6",
+   "expected_roots": [
+    "-2",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x+2)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^2+(-1/2)*x+(1/2)",
+   "expected_roots": [
+    "-1",
+    "1/2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/2)(x+1)(2x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^4+-4*x^3+-136*x^2+516*x+-378",
+   "expected_roots": [
+    "-9",
+    "1",
+    "3",
+    "7"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+9)(x-1)(x-3)(x-7)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+(-26/3)*x+8",
+   "expected_roots": [
+    "3",
+    "4/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(2/3)(3x-4)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x+-5",
+   "expected_roots": [
+    "-5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+5)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+-10*x+12",
+   "expected_roots": [
+    "2",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x-2)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^4+22*x^3+-173*x^2+572*x+-672",
+   "expected_roots": [
+    "3",
+    "4",
+    "7",
+    "8"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x-3)(x-4)(x-7)(x-8)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x+-7",
+   "expected_roots": [
+    "7"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x-7",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+-18",
+   "expected_roots": [
+    "-3",
+    "3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+3)(x-3)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^4+-14*x^3+73*x^2+-168*x+144",
+   "expected_roots": [
+    "3",
+    "3",
+    "4",
+    "4"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x-3)^2(x-4)^2",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^4+(5/3)*x^3+(23/4)*x^2+(7/3)*x",
+   "expected_roots": [
+    "-1/2",
+    "-4/3",
+    "0",
+    "7/2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(-1/12)x(3x+4)(2x+1)(2x-7)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^2+-1*x+42",
+   "expected_roots": [
+    "-7",
+    "6"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+7)(x-6)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+(-1/3)*x+(-2/9)",
+   "expected_roots": [
+    "-1/3",
+    "2/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/9)(3x+1)(3x-2)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^3+4*x^2+-80*x+128",
+   "expected_roots": [
+    "-8",
+    "2",
+    "4"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+8)(x-2)(x-4)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^3+14*x^2+-50*x+-350",
+   "expected_roots": [
+    "-5",
+    "-7",
+    "5"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+7)(x+5)(x-5)",
+   "approx": false
+  },
+  {
+   "span": "factor -1*x^2+-2*x+-1",
+   "expected_roots": [
+    "-1",
+    "-1"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "-(x+1)^2",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+-14*x+45",
+   "expected_roots": [
+    "5",
+    "9"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(x-5)(x-9)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^2+(5/3)*x+(-8/3)",
+   "expected_roots": [
+    "-8/3",
+    "1"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/3)(3x+8)(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^4+(13/3)*x^3+(16/9)*x^2+(-64/9)*x",
+   "expected_roots": [
+    "-8/3",
+    "-8/3",
+    "0",
+    "1"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/9)x(3x+8)^2(x-1)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^3+(-91/6)*x^2+(389/6)*x+-84",
+   "expected_roots": [
+    "7/2",
+    "8/3",
+    "9"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/6)(3x-8)(2x-7)(x-9)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x^2+-12*x+-32",
+   "expected_roots": [
+    "-2",
+    "8"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2(x+2)(x-8)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x+(4/3)",
+   "expected_roots": [
+    "-4/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/3)(3x+4)",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x+-4",
+   "expected_roots": [
+    "4"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "x-4",
+   "approx": false
+  },
+  {
+   "span": "factor 1*x^3+(-13/3)*x^2+(-65/9)*x+(175/9)",
+   "expected_roots": [
+    "-7/3",
+    "5",
+    "5/3"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/9)(3x+7)(3x-5)(x-5)",
+   "approx": false
+  },
+  {
+   "span": "factor 3*x^3+-34*x^2+(181/3)*x+24",
+   "expected_roots": [
+    "-1/3",
+    "8/3",
+    "9"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "(1/3)(3x+1)(3x-8)(x-9)",
+   "approx": false
+  },
+  {
+   "span": "factor 2*x+5",
+   "expected_roots": [
+    "-5/2"
+   ],
+   "tool": "factor",
+   "code": "OK",
+   "injected_text": "2x+5",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+(14/3)*x+(80/3)=0",
+   "expected_roots": [
+    "-10/3",
+    "8"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-10/3 or x=8",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+15*x+-44=0",
+   "expected_roots": [
+    "11",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=4 or x=11",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+8*x^3+-88*x^2+-192*x=0",
+   "expected_roots": [
+    "-2",
+    "-8",
+    "0",
+    "6"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8 or x=-2 or x=0 or x=6",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+-3*x+-20=0",
+   "expected_roots": [
+    "-5/2",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2.5 or x=4",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^4+(15/2)*x^3+(-59/4)*x^2+(45/8)*x=0",
+   "expected_roots": [
+    "0",
+    "1/2",
+    "5/2",
+    "9/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0 or x=0.5 or x=2.5 or x=4.5",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^4+(13/3)*x^3+(79/12)*x^2+(-7/12)*x+(-11/6)=0",
+   "expected_roots": [
+    "-1",
+    "-2/3",
+    "1/2",
+    "11/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1 or x=-2/3 or x=0.5 or x=5.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x=0",
+   "expected_roots": [
+    "0"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+(-11/3)*x^2+(62/3)*x+40=0",
+   "expected_roots": [
+    "-5/3",
+    "-6",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-6 or x=-5/3 or x=4",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^4+(-11/6)*x^3+(-295/18)*x^2+(-179/9)*x+(-44/9)=0",
+   "expected_roots": [
+    "-1/3",
+    "-2",
+    "-4/3",
+    "11/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=-4/3 or x=-1/3 or x=5.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+-13*x^2+31*x+45=0",
+   "expected_roots": [
+    "-1",
+    "5",
+    "9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1 or x=5 or x=9",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+7*x=0",
+   "expected_roots": [
+    "0",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0 or x=7",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^4+-34*x^2+225=0",
+   "expected_roots": [
+    "-3",
+    "-5",
+    "3",
+    "5"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5 or x=-3 or x=3 or x=5",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+-5*x^2+(118/9)*x+(-56/9)=0",
+   "expected_roots": [
+    "-7",
+    "2/3",
+    "4/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-7 or x=2/3 or x=4/3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+8=0",
+   "expected_roots": [
+    "-4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^3+(-70/3)*x^2+(752/9)*x+(-280/3)=0",
+   "expected_roots": [
+    "10/3",
+    "6",
+    "7/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=7/3 or x=10/3 or x=6",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+-32*x+96=0",
+   "expected_roots": [
+    "12",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=4 or x=12",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+16*x^2+-71*x+56=0",
+   "expected_roots": [
+    "1",
+    "7",
+    "8"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1 or x=7 or x=8",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+(-4/3)=0",
+   "expected_roots": [
+    "-4/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4/3",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+11*x+12=0",
+   "expected_roots": [
+    "-1",
+    "12"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1 or x=12",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^4+13*x^3+33*x^2+31*x+10=0",
+   "expected_roots": [
+    "-1",
+    "-10"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-10 or x=-1",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+2=0",
+   "expected_roots": [
+    "2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=2",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+(-11/3)*x^2+(-124/3)*x+-60=0",
+   "expected_roots": [
+    "-10/3",
+    "-2",
+    "9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-10/3 or x=-2 or x=9",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+-7*x^2+6*x=0",
+   "expected_roots": [
+    "0",
+    "1",
+    "6"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0 or x=1 or x=6",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+-9*x^2+22*x+120=0",
+   "expected_roots": [
+    "-10",
+    "-3",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-10 or x=-3 or x=4",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+-1=0",
+   "expected_roots": [
+    "1"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+(-2/3)=0",
+   "expected_roots": [
+    "1/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1/3",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+(-21/2)*x+-20=0",
+   "expected_roots": [
+    "-5/2",
+    "-8"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8 or x=-2.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+-10*x+9=0",
+   "expected_roots": [
+    "1",
+    "9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1 or x=9",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+4=0",
+   "expected_roots": [
+    "-2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+-1*x+-55=0",
+   "expected_roots": [
+    "-5",
+    "11/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5 or x=5.5",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+(-130/3)*x^3+(844/3)*x^2+-624*x+384=0",
+   "expected_roots": [
+    "1",
+    "12",
+    "6",
+    "8/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1 or x=8/3 or x=6 or x=12",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+-1*x+-3=0",
+   "expected_roots": [
+    "-1",
+    "3/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1 or x=1.5",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+-10*x^3+(-43/2)*x^2+97*x+(105/2)=0",
+   "expected_roots": [
+    "-1/2",
+    "-3",
+    "5",
+    "7/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3 or x=-0.5 or x=3.5 or x=5",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+3*x=0",
+   "expected_roots": [
+    "0",
+    "3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0 or x=3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+-22=0",
+   "expected_roots": [
+    "11"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=11",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+11*x+12=0",
+   "expected_roots": [
+    "-3/2",
+    "-4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4 or x=-1.5",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^4+33*x^3+-400*x^2+2100*x+-4000=0",
+   "expected_roots": [
+    "10",
+    "5",
+    "8"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=5 or x=8 or x=10",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^3+-20*x^2+46*x+-28=0",
+   "expected_roots": [
+    "1",
+    "2",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1 or x=2 or x=7",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+-3*x^2+(-51/4)*x+(-11/2)=0",
+   "expected_roots": [
+    "-1/2",
+    "-2",
+    "11/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=-0.5 or x=5.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+-7*x=0",
+   "expected_roots": [
+    "0",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0 or x=7",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+-5*x^2+-121*x+605=0",
+   "expected_roots": [
+    "-11",
+    "11",
+    "5"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-11 or x=5 or x=11",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+-1=0",
+   "expected_roots": [
+    "1"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+(7/2)=0",
+   "expected_roots": [
+    "-7/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3.5",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^2+(16/3)*x+4=0",
+   "expected_roots": [
+    "-2/3",
+    "6"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2/3 or x=6",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+(-28/3)*x^2+(131/3)*x+140=0",
+   "expected_roots": [
+    "-12",
+    "-7/3",
+    "5"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-12 or x=-7/3 or x=5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+(4/3)*x+(-32/3)=0",
+   "expected_roots": [
+    "-4",
+    "8/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4 or x=8/3",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+6*x^2+(41/9)*x+(-20/9)=0",
+   "expected_roots": [
+    "-4/3",
+    "-5",
+    "1/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5 or x=-4/3 or x=1/3",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+15*x+54=0",
+   "expected_roots": [
+    "-6",
+    "-9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-9 or x=-6",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^3+(10/3)*x^2+(-188/9)*x+(-1120/27)=0",
+   "expected_roots": [
+    "-7/3",
+    "-8/3",
+    "10/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8/3 or x=-7/3 or x=10/3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+6=0",
+   "expected_roots": [
+    "-3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+(-73/3)*x^3+(82/3)*x^2+289*x+-198=0",
+   "expected_roots": [
+    "-3",
+    "11/2",
+    "2/3",
+    "9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3 or x=2/3 or x=5.5 or x=9",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+(-8/3)=0",
+   "expected_roots": [
+    "8/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=8/3",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+-1=0",
+   "expected_roots": [
+    "1"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+32*x^3+172*x^2+352*x+210=0",
+   "expected_roots": [
+    "-1",
+    "-3",
+    "-5",
+    "-7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-7 or x=-5 or x=-3 or x=-1",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+-44*x^3+258*x^2+-216*x=0",
+   "expected_roots": [
+    "0",
+    "1",
+    "12",
+    "9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0 or x=1 or x=9 or x=12",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+12=0",
+   "expected_roots": [
+    "-12"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-12",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^3+-1*x^2+-15*x=0",
+   "expected_roots": [
+    "-5/2",
+    "0",
+    "3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2.5 or x=0 or x=3",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+-1*x^2+-82*x+-80=0",
+   "expected_roots": [
+    "-1",
+    "-8",
+    "10"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8 or x=-1 or x=10",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^4+-16*x^3+-47*x^2+256*x+1008=0",
+   "expected_roots": [
+    "-4",
+    "-7",
+    "-9",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-9 or x=-7 or x=-4 or x=4",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+-11=0",
+   "expected_roots": [
+    "-11"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-11",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^3+(-14/3)*x^2+(-5/9)*x+(50/3)=0",
+   "expected_roots": [
+    "-5/3",
+    "10/3",
+    "3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5/3 or x=3 or x=10/3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+(-112/3)*x^3+(566/3)*x^2+(-292/3)*x+-560=0",
+   "expected_roots": [
+    "-4/3",
+    "10",
+    "3",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4/3 or x=3 or x=7 or x=10",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^4+(-4/3)*x^3+(-104/3)*x^2+(16/3)*x+(320/3)=0",
+   "expected_roots": [
+    "-10/3",
+    "-2",
+    "2",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-10/3 or x=-2 or x=2 or x=4",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^4+15*x^3+-33*x^2+-847*x=0",
+   "expected_roots": [
+    "-11",
+    "0",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-11 or x=0 or x=7",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+-12*x+-32=0",
+   "expected_roots": [
+    "-2",
+    "8"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=8",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+3=0",
+   "expected_roots": [
+    "-3/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-1.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+(7/3)*x+(2/3)=0",
+   "expected_roots": [
+    "-1/3",
+    "-2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=-1/3",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+(47/3)*x^2+(-170/3)*x+(176/3)=0",
+   "expected_roots": [
+    "11",
+    "2",
+    "8/3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=2 or x=8/3 or x=11",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^3+-2*x^2+-228*x+1008=0",
+   "expected_roots": [
+    "-12",
+    "6",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-12 or x=6 or x=7",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+(11/3)*x^2+16*x+-12=0",
+   "expected_roots": [
+    "-3",
+    "2/3",
+    "6"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3 or x=2/3 or x=6",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+-2*x+-35=0",
+   "expected_roots": [
+    "-5",
+    "7"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5 or x=7",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+6=0",
+   "expected_roots": [
+    "6"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=6",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+(-1/3)*x+(-44/3)=0",
+   "expected_roots": [
+    "-11/3",
+    "4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-11/3 or x=4",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+(-5/2)=0",
+   "expected_roots": [
+    "-5/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+(1/2)=0",
+   "expected_roots": [
+    "-1/2"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.5",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+6=0",
+   "expected_roots": [
+    "-6"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-6",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x^3+3*x^2+144*x+-432=0",
+   "expected_roots": [
+    "-12",
+    "12",
+    "3"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-12 or x=3 or x=12",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+-9=0",
+   "expected_roots": [
+    "9"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=9",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+-4=0",
+   "expected_roots": [
+    "-4"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^3+-10*x^2+-132*x=0",
+   "expected_roots": [
+    "-6",
+    "0",
+    "11"
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-6 or x=0 or x=11",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+9*x+5=0",
+   "quadratic": [
+    2,
+    9,
+    5
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3.850781 or x=-0.649219",
+   "approx": true
+  },
+  {
+   "span": "solve 9*x^2+9*x+12=0",
+   "quadratic": [
+    9,
+    9,
+    12
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 9*x^2+0*x+3=0",
+   "quadratic": [
+    9,
+    0,
+    3
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 7*x^2-10*x+16=0",
+   "quadratic": [
+    7,
+    -10,
+    16
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x^2-13*x+3=0",
+   "quadratic": [
+    4,
+    -13,
+    3
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0.25 or x=3",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x^2-17*x-17=0",
+   "quadratic": [
+    4,
+    -17,
+    -17
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.83568 or x=5.08568",
+   "approx": true
+  },
+  {
+   "span": "solve 6*x^2+19*x+1=0",
+   "quadratic": [
+    6,
+    19,
+    1
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3.11313 or x=-0.053537",
+   "approx": true
+  },
+  {
+   "span": "solve 7*x^2+2*x+20=0",
+   "quadratic": [
+    7,
+    2,
+    20
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+15*x-11=0",
+   "quadratic": [
+    2,
+    15,
+    -11
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8.172952 or x=0.672952",
+   "approx": true
+  },
+  {
+   "span": "solve 5*x^2+12*x-20=0",
+   "quadratic": [
+    5,
+    12,
+    -20
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3.532381 or x=1.132381",
+   "approx": true
+  },
+  {
+   "span": "solve 7*x^2+19*x+7=0",
+   "quadratic": [
+    7,
+    19,
+    7
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2.274659 or x=-0.439626",
+   "approx": true
+  },
+  {
+   "span": "solve 4*x^2-8*x-11=0",
+   "quadratic": [
+    4,
+    -8,
+    -11
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.936492 or x=2.936492",
+   "approx": true
+  },
+  {
+   "span": "solve 6*x^2-16*x+3=0",
+   "quadratic": [
+    6,
+    -16,
+    3
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0.202945 or x=2.463722",
+   "approx": true
+  },
+  {
+   "span": "solve 6*x^2-7*x+20=0",
+   "quadratic": [
+    6,
+    -7,
+    20
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x^2+5*x+9=0",
+   "quadratic": [
+    4,
+    5,
+    9
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 5*x^2-18*x-13=0",
+   "quadratic": [
+    5,
+    -18,
+    -13
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.616609 or x=4.216609",
+   "approx": true
+  },
+  {
+   "span": "solve 5*x^2+11*x-19=0",
+   "quadratic": [
+    5,
+    11,
+    -19
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3.338303 or x=1.138303",
+   "approx": true
+  },
+  {
+   "span": "solve 7*x^2-16*x+1=0",
+   "quadratic": [
+    7,
+    -16,
+    1
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0.064309 or x=2.221405",
+   "approx": true
+  },
+  {
+   "span": "solve 6*x^2+16*x+13=0",
+   "quadratic": [
+    6,
+    16,
+    13
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 8*x^2-17*x+11=0",
+   "quadratic": [
+    8,
+    -17,
+    11
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x^2+11*x+4=0",
+   "quadratic": [
+    1,
+    11,
+    4
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-10.623475 or x=-0.376525",
+   "approx": true
+  },
+  {
+   "span": "solve 8*x^2-8*x+20=0",
+   "quadratic": [
+    8,
+    -8,
+    20
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 5*x^2-12*x+14=0",
+   "quadratic": [
+    5,
+    -12,
+    14
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x^2+18*x+14=0",
+   "quadratic": [
+    4,
+    18,
+    14
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3.5 or x=-1",
+   "approx": false
+  },
+  {
+   "span": "solve 7*x^2+17*x+6=0",
+   "quadratic": [
+    7,
+    17,
+    6
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2 or x=-3/7",
+   "approx": false
+  },
+  {
+   "span": "solve 7*x^2+17*x+0=0",
+   "quadratic": [
+    7,
+    17,
+    0
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-17/7 or x=0",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x^2+8*x-15=0",
+   "quadratic": [
+    2,
+    8,
+    -15
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5.391165 or x=1.391165",
+   "approx": true
+  },
+  {
+   "span": "solve 5*x^2-5*x+9=0",
+   "quadratic": [
+    5,
+    -5,
+    9
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 5*x^2+12*x+15=0",
+   "quadratic": [
+    5,
+    12,
+    15
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "no real solution",
+   "approx": false
+  },
+  {
+   "span": "solve 6*x^2-14*x-2=0",
+   "quadratic": [
+    6,
+    -14,
+    -2
+   ],
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-0.135042 or x=2.468375",
+   "approx": true
+  },
+  {
+   "span": "solve 5*x+0*y=-10;3*x+0*y=-6",
+   "expected_solution": {
+    "x": "-2",
+    "y": "9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "infinitely many solutions",
+   "approx": false
+  },
+  {
+   "span": "solve -3*x-5*y=1;3*x+0*y=-6",
+   "expected_solution": {
+    "x": "-2",
+    "y": "1"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2, y=1",
+   "approx": false
+  },
+  {
+   "span": "solve 3*x+2*y=0;3*x+3*y=-3",
+   "expected_solution": {
+    "x": "2",
+    "y": "-3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=2, y=-3",
+   "approx": false
+  },
+  {
+   "span": "solve -4*x+0*y+5*z=-10;-3*x+0*y+3*z=-9;-5*x+1*y-3*z=-29",
+   "expected_solution": {
+    "x": "5",
+    "y": "2",
+    "z": "2"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=5, y=2, z=2",
+   "approx": false
+  },
+  {
+   "span": "solve -2*x-1*y-3*z=13;5*x-5*y-2*z=13;4*x-3*y+5*z=-17",
+   "expected_solution": {
+    "x": "0",
+    "y": "-1",
+    "z": "-4"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0, y=-1, z=-4",
+   "approx": false
+  },
+  {
+   "span": "solve -5*x-2*y+4*z=-34;2*x-4*y+3*z=43;-2*x-2*y+4*z=-10",
+   "expected_solution": {
+    "x": "8",
+    "y": "-9",
+    "z": "-3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=8, y=-9, z=-3",
+   "approx": false
+  },
+  {
+   "span": "solve 0*x-2*y-4*z=-20;-4*x+5*y-1*z=59;5*x+4*y-3*z=4",
+   "expected_solution": {
+    "x": "-5",
+    "y": "8",
+    "z": "1"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5, y=8, z=1",
+   "approx": false
+  },
+  {
+   "span": "solve -5*x+2*y+1*z=6;-3*x+0*y+1*z=4;1*x-2*y-5*z=26",
+   "expected_solution": {
+    "x": "-3",
+    "y": "-2",
+    "z": "-5"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3, y=-2, z=-5",
+   "approx": false
+  },
+  {
+   "span": "solve -5*x-5*y=-5;-1*x+2*y=-13",
+   "expected_solution": {
+    "x": "5",
+    "y": "-4"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=5, y=-4",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x-3*y+2*z=-15;-4*x-3*y+1*z=-3;-2*x-4*y-5*z=5",
+   "expected_solution": {
+    "x": "-3",
+    "y": "4",
+    "z": "-3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3, y=4, z=-3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+3*y+0*z=-15;-4*x+1*y+0*z=23;-1*x+2*y+0*z=4",
+   "expected_solution": {
+    "x": "-6",
+    "y": "-1",
+    "z": "9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "infinitely many solutions",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x+3*y+0*z=-9;3*x+4*y+2*z=-4;-5*x-5*y-3*z=3",
+   "expected_solution": {
+    "x": "0",
+    "y": "-3",
+    "z": "4"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0, y=-3, z=4",
+   "approx": false
+  },
+  {
+   "span": "solve -5*x+4*y=-36;-1*x+2*y=-12",
+   "expected_solution": {
+    "x": "4",
+    "y": "-4"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=4, y=-4",
+   "approx": false
+  },
+  {
+   "span": "solve 3*x+4*y=31;-5*x-3*y=-37",
+   "expected_solution": {
+    "x": "5",
+    "y": "4"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=5, y=4",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x-5*y=31;-4*x+2*y=14",
+   "expected_solution": {
+    "x": "-6",
+    "y": "-5"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-6, y=-5",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x-5*y+3*z=4;-1*x-3*y-2*z=41;-4*x+5*y-3*z=-4",
+   "expected_solution": {
+    "x": "-8",
+    "y": "-9",
+    "z": "-3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "infinitely many solutions",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+4*y=12;2*x-2*y=-30",
+   "expected_solution": {
+    "x": "-8",
+    "y": "7"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8, y=7",
+   "approx": false
+  },
+  {
+   "span": "solve -4*x+4*y+5*z=4;5*x+2*y+0*z=19;2*x+2*y+1*z=12",
+   "expected_solution": {
+    "x": "1",
+    "y": "7",
+    "z": "-4"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1, y=7, z=-4",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+4*y+5*z=-47;5*x-2*y-5*z=42;-1*x+1*y+4*z=-27",
+   "expected_solution": {
+    "x": "1",
+    "y": "-6",
+    "z": "-5"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1, y=-6, z=-5",
+   "approx": false
+  },
+  {
+   "span": "solve -4*x-1*y=3;5*x+0*y=-15",
+   "expected_solution": {
+    "x": "-3",
+    "y": "9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3, y=9",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x-5*y+5*z=-38;-5*x+2*y+5*z=-10;-2*x-5*y+3*z=18",
+   "expected_solution": {
+    "x": "-7",
+    "y": "-5",
+    "z": "-7"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-7, y=-5, z=-7",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x+2*y=-14;1*x+2*y=-5",
+   "expected_solution": {
+    "x": "-3",
+    "y": "-1"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-3, y=-1",
+   "approx": false
+  },
+  {
+   "span": "solve -5*x-1*y=53;-4*x-3*y=60",
+   "expected_solution": {
+    "x": "-9",
+    "y": "-8"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-9, y=-8",
+   "approx": false
+  },
+  {
+   "span": "solve -4*x-5*y+2*z=-42;-4*x+2*y-1*z=5;-4*x+3*y+3*z=25",
+   "expected_solution": {
+    "x": "2",
+    "y": "8",
+    "z": "3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=2, y=8, z=3",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x-5*y+4*z=-19;0*x-5*y+0*z=0;-5*x+0*y-4*z=49",
+   "expected_solution": {
+    "x": "-5",
+    "y": "0",
+    "z": "-6"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5, y=0, z=-6",
+   "approx": false
+  },
+  {
+   "span": "solve -3*x+4*y=-1;5*x-5*y=-10",
+   "expected_solution": {
+    "x": "-9",
+    "y": "-7"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-9, y=-7",
+   "approx": false
+  },
+  {
+   "span": "solve -5*x-3*y=67;5*x+1*y=-49",
+   "expected_solution": {
+    "x": "-8",
+    "y": "-9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-8, y=-9",
+   "approx": false
+  },
+  {
+   "span": "solve 0*x+3*y+4*z=3;3*x+1*y-3*z=-18;-4*x-4*y-3*z=11",
+   "expected_solution": {
+    "x": "-2",
+    "y": "-3",
+    "z": "3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-2, y=-3, z=3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x+3*y+3*z=-9;-2*x+0*y-1*z=-3;3*x+1*y-3*z=-15",
+   "expected_solution": {
+    "x": "0",
+    "y": "-6",
+    "z": "3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=0, y=-6, z=3",
+   "approx": false
+  },
+  {
+   "span": "solve -3*x-2*y=34;5*x+2*y=-46",
+   "expected_solution": {
+    "x": "-6",
+    "y": "-8"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-6, y=-8",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x-3*y+4*z=19;-1*x+5*y-4*z=3;4*x-5*y+5*z=-6",
+   "expected_solution": {
+    "x": "-4",
+    "y": "7",
+    "z": "9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-4, y=7, z=9",
+   "approx": false
+  },
+  {
+   "span": "solve -2*x+1*y-2*z=3;3*x+3*y+5*z=3;-5*x-5*y-1*z=-27",
+   "expected_solution": {
+    "x": "3",
+    "y": "3",
+    "z": "-3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=3, y=3, z=-3",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x-3*y+0*z=30;4*x-2*y+0*z=28;-3*x-4*y+3*z=-4",
+   "expected_solution": {
+    "x": "6",
+    "y": "-2",
+    "z": "2"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=6, y=-2, z=2",
+   "approx": false
+  },
+  {
+   "span": "solve -1*x+3*y=35;1*x-3*y=-35",
+   "expected_solution": {
+    "x": "-8",
+    "y": "9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "infinitely many solutions",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x-1*y+4*z=46;-5*x+1*y+3*z=13;4*x-3*y-1*z=-11",
+   "expected_solution": {
+    "x": "4",
+    "y": "6",
+    "z": "9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=4, y=6, z=9",
+   "approx": false
+  },
+  {
+   "span": "solve 1*x+0*y=-5;4*x-4*y=4",
+   "expected_solution": {
+    "x": "-5",
+    "y": "-6"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5, y=-6",
+   "approx": false
+  },
+  {
+   "span": "solve 5*x+2*y=-19;-1*x-4*y=-7",
+   "expected_solution": {
+    "x": "-5",
+    "y": "3"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=-5, y=3",
+   "approx": false
+  },
+  {
+   "span": "solve 2*x-4*y=-30;3*x+2*y=19",
+   "expected_solution": {
+    "x": "1",
+    "y": "8"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1, y=8",
+   "approx": false
+  },
+  {
+   "span": "solve 4*x-1*y+2*z=34;0*x-1*y+1*z=15;-4*x-3*y-1*z=5",
+   "expected_solution": {
+    "x": "3",
+    "y": "-8",
+    "z": "7"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=3, y=-8, z=7",
+   "approx": false
+  },
+  {
+   "span": "solve -4*x+3*y=-31;1*x+2*y=-17",
+   "expected_solution": {
+    "x": "1",
+    "y": "-9"
+   },
+   "tool": "solve",
+   "code": "OK",
+   "injected_text": "x=1, y=-9",
+   "approx": false
+  },
+  {
+   "span": "ans/2",
+   "previous_span": "365+101",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "233",
+   "approx": false
+  },
+  {
+   "span": "3ans+1",
+   "previous_span": "solve 2x+5=17",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "19",
+   "approx": false
+  },
+  {
+   "span": "ans^2",
+   "previous_span": "sqrt(2)",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "2.000001",
+   "approx": true
+  },
+  {
+   "span": "ans*3",
+   "previous_span": "1/3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "1",
+   "approx": false
+  },
+  {
+   "span": "conv ans ft m",
+   "previous_span": "20",
+   "tool": "convert",
+   "code": "OK",
+   "injected_text": "6.096 m",
+   "approx": false
+  },
+  {
+   "span": "ans+1",
+   "previous_span": "solve x^2=9",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR ans",
+   "approx": false
+  },
+  {
+   "span": "ans+1",
+   "previous_span": "expand (x+1)^2",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR ans",
+   "approx": false
+  },
+  {
+   "span": "ans+1",
+   "previous_span": "1/0",
+   "tool": "calc",
+   "code": "ERR",
+   "injected_text": "ERR ans",
+   "approx": false
+  },
+  {
+   "span": "ans+ans",
+   "previous_span": "int x^2,0,3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "18",
+   "approx": false
+  },
+  {
+   "span": "at x+ans,x=2",
+   "previous_span": "7",
+   "tool": "evaluate",
+   "code": "OK",
+   "injected_text": "9",
+   "approx": false
+  },
+  {
+   "span": "ans",
+   "previous_span": "conv 96 in ft",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "8",
+   "approx": false
+  },
+  {
+   "span": "ans*2",
+   "previous_span": "100/3",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "200/3",
+   "approx": false
+  },
+  {
+   "span": "ans/7",
+   "previous_span": "0.1+0.2",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "3/70",
+   "approx": false
+  },
+  {
+   "span": "sqrt(ans)",
+   "previous_span": "16",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "4",
+   "approx": false
+  },
+  {
+   "span": "ans-ans",
+   "previous_span": "pi",
+   "tool": "calc",
+   "code": "OK",
+   "injected_text": "0",
+   "approx": false
+  }
+ ]
+}

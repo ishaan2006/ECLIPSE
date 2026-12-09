@@ -1,0 +1,51 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: python
+file_suffix: .py
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert PyTorch MPS performance engineer optimizing `PowerOfTwoInt8Linear`, `SequenceCausalAttentionLayer`, and `PowerOfTwoClassFactoredHead` (`train/stage3_model.py`).
+
+    Your goal is to minimize `median_ms` on MPS for `fast_head_forward(head, fast_attn_forward(attn, x))` (fwd+bwd at `[16, 128, 256]`) while maintaining `parity_ok == 1.0` (`max(fwd_diff, max_grad_diff) < 1e-3`).
+
+    ### Ideas
+    1. Eliminate `.item()` CPU–MPS syncs in `PowerOfTwoInt8Linear.current_shift()` by computing `shift` and `scale = torch.exp2(shift)` purely on-device (`_gpu_dequant_stack` from `train/stage3_model.py`).
+    2. Fuse `q_proj`, `k_proj`, `v_proj` in `SequenceCausalAttentionLayer` into ONE single `[3 * 64, 256]` `F.linear` call (using `_gpu_dequant_stack([attn.q_proj, attn.k_proj, attn.v_proj], attn.qat)`), and run ONE batched `_ste_round` + `clamp` on the concatenated `[q, k, v]` tensor!
+    3. Use `F.scaled_dot_product_attention(q, k, v, is_causal=True)` (available in PyTorch MPS, supports single-head `[B, 1, T, kv_dim]` or `[B, T, kv_dim]`) instead of allocating a `[T, T]` `torch.triu` mask + `scores + causal` + `softmax` + `matmul`!
+    4. Fuse `head.classes` (`32`) and `head.tokens` (`1024`) in `PowerOfTwoClassFactoredHead` into ONE single `[1056, 256]` `F.linear` call!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

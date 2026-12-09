@@ -1,0 +1,12 @@
+{
+  "commit": "44977f9b54632521ec0cfac84d0b571d07cd2d69",
+  "committed_blob_sha": "385ebaa001ed51eb5c43d759579aef03a58bab6d",
+  "content_sha256": "d97a02dfb15082ea1d1045d434348b168f9e1d48ee294ab5ec5c7db89362c1ea",
+  "head_commit": "44977f9b54632521ec0cfac84d0b571d07cd2d69",
+  "hypothesis_blob_sha": "385ebaa001ed51eb5c43d759579aef03a58bab6d",
+  "missing_sections": [],
+  "relative_path": "experiments/X13_copy_scalar_0_1p5_3/hypothesis.md",
+  "stamped_at_utc": "2026-11-14T08:09:29+00:00",
+  "status": "committed-matching",
+  "working_blob_sha": "385ebaa001ed51eb5c43d759579aef03a58bab6d"
+}

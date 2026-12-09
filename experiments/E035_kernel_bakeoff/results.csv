@@ -1,0 +1,6 @@
+experiment,kernel,unit,n,median,min,max,flash_weight_bytes_per_layer,correctness_mismatches,source,rom_label
+E035,bit_plane,timer_32k_ticks,31,29261,29261,29262,65536,0,CEmu-standin-rom,CEmu-standin-rom
+E035,byte_5_trit,timer_32k_ticks,31,183738,183738,183739,65536,0,CEmu-standin-rom,CEmu-standin-rom
+E035,byte_4_trit,timer_32k_ticks,31,101747,101747,101748,65536,0,CEmu-standin-rom,CEmu-standin-rom
+E035,column_major_active_skip,timer_32k_ticks,31,15809,15808,15809,65536_setup_then_0_per_inference,0,CEmu-standin-rom,CEmu-standin-rom
+E035,mlt_int8_assembly,timer_32k_ticks,31,5816,5816,5817,65536,0,CEmu-standin-rom,CEmu-standin-rom

@@ -1,0 +1,63 @@
+2026-11-18 05:17:13,775 - INFO - Logging to experiments/S3_autocomplete_openevolve/openevolve_output/logs/openevolve_20261118_051713.log
+2026-11-18 05:17:13,811 - INFO - Set random seed to 42 for reproducibility
+2026-11-18 05:17:13,811 - INFO - Initialized ClaudeCodeLLM with model: opus
+2026-11-18 05:17:13,811 - INFO - Initialized LLM ensemble with models: opus (weight: 1.00)
+2026-11-18 05:17:13,811 - INFO - Initialized ClaudeCodeLLM with model: opus
+2026-11-18 05:17:13,812 - INFO - Initialized prompt sampler
+2026-11-18 05:17:13,813 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-11-18 05:17:13,813 - INFO - Initialized program database with 0 programs
+2026-11-18 05:17:13,816 - INFO - Successfully loaded evaluation function from experiments/S3_autocomplete_openevolve/evaluator.py
+2026-11-18 05:17:13,816 - INFO - Initialized evaluator with experiments/S3_autocomplete_openevolve/evaluator.py
+2026-11-18 05:17:13,816 - INFO - Initialized OpenEvolve with experiments/S3_autocomplete_openevolve/initial_program.c
+2026-11-18 05:17:13,816 - INFO - Adding initial program to database
+2026-11-18 05:17:15,098 - INFO - Evaluated program 01bfabe2-1f1a-44cf-8eb5-6f747b03936a in 1.28s: combined_score=1.0000, bit_exact=True, lookup_cycles=96895487.0000, binary_bytes=3922.0000, linear_scan_loops=2.0000, reason=100/100 golden cases, lookup_cycles=96895487 [CEmu], binary=3922B, full-dictionary loops=2
+2026-11-18 05:17:15,099 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 5, 'diversity': 0}
+2026-11-18 05:17:15,109 - INFO - Initialized process parallel controller with 1 workers
+2026-11-18 05:17:15,109 - INFO - Set max None tasks per child
+2026-11-18 05:17:15,110 - INFO - Started process pool with 1 processes
+2026-11-18 05:17:15,110 - INFO - Using island-based evolution with 2 islands
+2026-11-18 05:17:15,110 - INFO - Island Status:
+2026-11-18 05:17:15,110 - INFO -  * Island 0: 1 programs, best=1.0000, avg=1.0000, diversity=0.00, gen=0 (best: 01bfabe2-1f1a-44cf-8eb5-6f747b03936a)
+2026-11-18 05:17:15,110 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 05:17:15,110 - INFO - Starting process-based evolution from iteration 1 for 15 iterations (total: 16)
+2026-11-18 05:17:15,113 - INFO - Early stopping disabled
+2026-11-18 05:18:09,285 - INFO - New MAP-Elites cell occupied in island 0: {'complexity': 9, 'diversity': 5}
+2026-11-18 05:18:09,285 - INFO - New best program 74fd3712-58a7-4aac-969c-6becfa0d3347 replaces 01bfabe2-1f1a-44cf-8eb5-6f747b03936a (combined_score: 1.0000 → 9.4937, +8.4937)
+2026-11-18 05:18:09,285 - INFO - Iteration 1: Program 74fd3712-58a7-4aac-969c-6becfa0d3347 (parent: 01bfabe2-1f1a-44cf-8eb5-6f747b03936a) completed in 53.86s
+2026-11-18 05:18:09,285 - INFO - Metrics: combined_score=9.4937, bit_exact=1.0000, lookup_cycles=7367904.0000, binary_bytes=4086.0000, linear_scan_loops=1.0000, reason=100/100 golden cases, lookup_cycles=7367904 [CEmu], binary=4086B, full-dictionary loops=1
+2026-11-18 05:18:09,285 - INFO - 🌟 New best solution found at iteration 1: 74fd3712-58a7-4aac-969c-6becfa0d3347
+2026-11-18 05:18:09,285 - INFO - Checkpointing new best solution at iteration 1
+2026-11-18 05:18:09,287 - INFO - Island Status:
+2026-11-18 05:18:09,287 - INFO -  * Island 0: 2 programs, best=9.4937, avg=5.2469, diversity=222.60, gen=1 (best: 74fd3712-58a7-4aac-969c-6becfa0d3347)
+2026-11-18 05:18:09,287 - INFO -    Island 1: 0 programs, best=0.0000, avg=0.0000, diversity=0.00, gen=0
+2026-11-18 05:18:09,288 - INFO - Saved database with 2 programs to experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_1
+2026-11-18 05:18:09,288 - INFO - Saved best program at checkpoint 1 with metrics: combined_score=9.4937, bit_exact=True, lookup_cycles=7367904.0000, binary_bytes=4086.0000, linear_scan_loops=1.0000, reason=100/100 golden cases, lookup_cycles=7367904 [CEmu], binary=4086B, full-dictionary loops=1
+2026-11-18 05:18:09,288 - INFO - Saved checkpoint at iteration 1 to experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_1
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.. Retrying...
+All 3 attempts failed with error: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+LLM generation failed: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+2026-11-18 05:18:49,114 - WARNING - Iteration 2 error [diff]: LLM generation failed: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+Claude Code CLI error on attempt 1/3: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.. Retrying...
+Claude Code CLI error on attempt 2/3: Claude CLI exited with code 1. stderr: Warning: this sign-in can end at any time from now until 2026-11-19. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.. Retrying...
+2026-11-18 05:19:05,707 - INFO - Received signal 15, initiating graceful shutdown...
+2026-11-18 05:19:05,707 - INFO - Graceful shutdown requested...
+2026-11-18 05:19:05,707 - INFO - Shutdown requested, canceling remaining evaluations...
+2026-11-18 05:19:05,708 - INFO - ✅ Evolution completed - Shutdown requested
+2026-11-18 05:19:05,708 - INFO - Evolution stopped due to shutdown request
+2026-11-18 05:19:05,713 - INFO - Stopped process pool
+2026-11-18 05:19:05,713 - INFO - Using tracked best program: 74fd3712-58a7-4aac-969c-6becfa0d3347
+2026-11-18 05:19:05,714 - INFO - Evolution complete. Best program has metrics: combined_score=9.4937, bit_exact=True, lookup_cycles=7367904.0000, binary_bytes=4086.0000, linear_scan_loops=1.0000, reason=100/100 golden cases, lookup_cycles=7367904 [CEmu], binary=4086B, full-dictionary loops=1
+2026-11-18 05:19:05,714 - INFO - Saved best program to experiments/S3_autocomplete_openevolve/openevolve_output/best/best_program.c with program info to experiments/S3_autocomplete_openevolve/openevolve_output/best/best_program_info.json
+
+Evolution complete!
+Best program metrics:
+  combined_score: 9.4937
+  bit_exact: 1.0000
+  lookup_cycles: 7367904.0000
+  binary_bytes: 4086.0000
+  linear_scan_loops: 1.0000
+  reason: 100/100 golden cases, lookup_cycles=7367904 [CEmu], binary=4086B, full-dictionary loops=1
+
+Latest checkpoint saved at: experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_1
+To resume, use: --checkpoint experiments/S3_autocomplete_openevolve/openevolve_output/checkpoints/checkpoint_1

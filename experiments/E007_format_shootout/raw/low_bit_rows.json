@@ -1,0 +1,31 @@
+{
+  "float_accuracy_percent": 97.47999906539917,
+  "rows": {
+    "int8_per_layer_control": {
+      "test_accuracy_percent_host_fake_quant": 98.00999760627747,
+      "bits_per_weight": 8,
+      "weight_bytes_exact": 21120
+    },
+    "int4_per_layer": {
+      "test_accuracy_percent_host_fake_quant": 96.4900016784668,
+      "bits_per_weight": 4,
+      "weight_bytes_exact": 10560
+    },
+    "ternary_group128": {
+      "test_accuracy_percent_host_fake_quant": 95.81999778747559,
+      "bits_per_weight": 2,
+      "weight_bytes_exact": 5280
+    },
+    "ternary_lut_subset_sum": {
+      "test_images_checked": 10000,
+      "layer_one_mismatching_images_vs_direct_dot_product": 0,
+      "lut_group_size_inputs": 4,
+      "weight_bytes_exact": 5280
+    },
+    "binary_per_row": {
+      "test_accuracy_percent_host_fake_quant": 92.33999848365784,
+      "bits_per_weight": 1,
+      "weight_bytes_exact": 2640
+    }
+  }
+}

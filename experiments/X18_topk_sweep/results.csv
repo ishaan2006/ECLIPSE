@@ -1,0 +1,8 @@
+arm_name,correct_rows,total_rows,syntax_valid_rows
+control_hook_off,76,133,129
+top_k_8,5,133,66
+top_k_16,32,133,123
+top_k_24,60,133,129
+top_k_32,76,133,129
+top_k_48,53,133,129
+top_k_64,26,133,128

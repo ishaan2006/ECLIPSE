@@ -1,0 +1,51 @@
+ROLE: Orca worker for the TIG1 FFN Observatory (finish swarm, leader branch `Finish-Project`). You report to the
+  swarm leader with `orca orchestration worker_done` (or `ask` for a question, then end your turn). Never start Orca workers.
+  You may use at most one lightweight review subagent.
+WORKSPACE: this worktree only, on your own branch created from `Finish-Project` (which contains all of
+  integrate/ffn-observatory). FIRST link gitignored shared assets (uncommitted, never `git add` them):
+    for d in .venv third_party CEdev datasets eclipse_private; do ln -s /Users/ishaandixit/TIG1/$d $d; done
+    mkdir -p build && ln -s /Users/ishaandixit/TIG1/build/P5-T01.1 build/P5-T01.1
+  Never link the whole build/ directory. Python: /Users/ishaandixit/TIG1/.venv/bin/python (ruff: .venv/bin/ruff).
+  Real checkpoint (only if your task needs it): /Users/ishaandixit/TIG1/build/S3-T19b/student_best.pt with config
+  train/configs/stage3_final.json; tokenizer /Users/ishaandixit/TIG1/datasets/stage3_tok_v1/tok_v1.model;
+  training-corpus rows /Users/ishaandixit/TIG1/datasets/stage3_chat/train/chat_train.jsonl.
+READ FIRST: CLAUDE.md -> ECLIPSE_AGENT.md section 2 ONLY (hard safety rules; do NOT run its session loop, do NOT touch
+  agent_state/TASKS.json or any agent_state/ file); AGENTS.md hard rules (commit rules: no Co-Authored-By, no
+  "Generated with" or any attribution line, never push); docs/architecture/FFN_OBSERVATORY.md sections 3, 15, 17, 18
+  plus the full spec entries for your IDs (sections 14 and 16 list R01-R125; search for "R<nn>"); 
+  docs/architecture/FFN_OBSERVATORY_AGENT_PROMPT.md sections 4, 5, 7, 8, 9, 13; agent_state/ffn_observatory/INTERFACES.md
+  and the FEATURES.json entries (read-only) for your IDs, especially `limitations` and `dependencies`.
+SHARED-FILE RULE (decision D031): do NOT edit tools/ffn_observatory/__main__.py, tools/ffn_observatory/server/**,
+  tools/ffn_observatory/viewer/**, tools/ffn_observatory/research/__init__.py, tests/conftest.py, pyproject/ruff config,
+  or tests/Makefile unless your task's MAY EDIT list names them. New research features live in their own new module(s)
+  under tools/ffn_observatory/research/ with a `python -m tools.ffn_observatory.research.<module>` CLI when a CLI is
+  needed, their own tests/test_ffn_<topic>.py file, and a short spec/usage doc under docs/ffn_observatory/specs/.
+  Reuse existing modules by importing them; if you must change an existing module not in your MAY EDIT list, ask first.
+HEAVY-COMPUTE LOCK: before loading the real checkpoint, using MPS, running the full `make -C tests fast`, or running
+  browser tests at scale: `mkdir ~/.ffn_observatory_swarm/heavy.lock` (atomic; if it exists, wait and retry with
+  backoff, max a few minutes between tries), write your dispatch id and PID into ~/.ffn_observatory_swarm/heavy.lock/owner,
+  and `rm -r ~/.ffn_observatory_swarm/heavy.lock` when done (also on failure). A lock whose PID is dead may be broken
+  (say so in your report). Small synthetic-fixture unit tests need no lock.
+GENERAL ACCEPTANCE (in addition to the task-specific list): tests in tests/ that FAIL without your change, including
+  at least one adversarial/negative case and one null-versus-zero (missing/undefined vs real 0) case; no test may
+  merely restate the implementation (compute expected values independently: hand-computed toy cases, analytic
+  values, brute-force references); ruff clean on the whole repo (`.venv/bin/ruff check .`); targeted pytest green;
+  run the full `PATH=/Users/ishaandixit/TIG1/.venv/bin:$PATH make -C tests fast` once at the end under the heavy lock
+  and report the counts. State model (spec section 18): list which existing states your feature uses and any new
+  state/transition it introduces, with the test that exercises it, as JSON objects shaped like the entries in
+  agent_state/ffn_observatory/state_transitions.json (put them in your report; the leader merges them).
+DECIDE YOURSELF: library and design choices, schemas, defaults; install pinned (==) free packages into the shared .venv
+  only if truly needed and record them in requirements-observatory.txt. Log decisions in your final report.
+LABELS: every number you report or write is [host], [host-int], [CEmu-standin-rom] or [ESTIMATE]. Never [device];
+  there is no calculator attached; never write that anything "runs on the calculator".
+FORBIDDEN: git push of any kind; reading the 150-row final eval, the frozen probe split, or any protected/selection eval
+  file (use synthetic fixtures for every protected-data policy); new training runs; fabricated evidence, numbers or
+  screenshots; committing TI files/ROMs/datasets/checkpoints; paid services; commit messages with attribution lines;
+  `rm -rf` outside this worktree; editing other worktrees or the main checkout /Users/ishaandixit/TIG1.
+FINISH: commit on your branch (message `FFN-<ids>: <what>`, body line `Verified: <how>`), make sure `git status` is
+  clean apart from the uncommitted asset symlinks, then report with worker_done: status (done | failed |
+  needs_decomposition | blocked), branch + commit sha, per-ID status suggestion (verified | implemented_unverified |
+  partial | blocked) with evidence (test names, commands, exit codes, artifact paths), decisions, new state transitions
+  (JSON), known limitations. A non-zero test exit means failed. If the task is too big (> ~800 lines), report
+  needs_decomposition with a proposed split instead of a half-done job. `blocked` is accepted ONLY for: a physical
+  calculator, a ROM not in ~/eclipse_private/, or owner-supplied protected split files; build everything else.

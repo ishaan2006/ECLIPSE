@@ -1,0 +1,5 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+S3_calc_parser_openevolve,baseline,binary_size,bytes,7220,host_build,1,,,,,280ea78,2026-11-18T05:10:00Z
+S3_calc_parser_openevolve,baseline,vector_mismatches,count,0,CEmu,1,,,,,280ea78,2026-11-18T05:10:00Z
+S3_calc_parser_openevolve,best_sonnet_iter8,binary_size,bytes,7034,host_build,1,,,,,280ea78,2026-11-18T05:10:00Z
+S3_calc_parser_openevolve,best_sonnet_iter8,vector_mismatches,count,0,CEmu,1,,,,,280ea78,2026-11-18T05:10:00Z

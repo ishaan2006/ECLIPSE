@@ -1,0 +1,6 @@
+iteration,train_bot_loss,eval_bot_loss,arith_eval_bot_loss,selection_expression_accuracy,selection_bot_loss,learning_rate,elapsed_sec
+0,3.1401,3.1401,1.6176,,,2e-06,6.23
+300,0.0127,3.5592,1.608,0.0,0.1063,0.000282,170.67
+600,0.0009,3.6337,1.6902,0.0,0.0924,0.000189,337.43
+900,0.003,3.5377,1.6019,0.0,0.0719,7.9e-05,505.04
+1200,0.0135,3.5123,1.5725,0.0,0.0593,3e-05,673.24

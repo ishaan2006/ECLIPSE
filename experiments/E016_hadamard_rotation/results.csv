@@ -1,0 +1,9 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E016,no_rotation,final_validation_loss,nats,1.530352,host-MPS,20,,,,,,,
+E016,no_rotation,sign_agreement_with_teacher_pooled,fraction,0.978632,host-MPS,1,,,,,,,
+E016,no_rotation,zero_code_fraction_pooled,fraction,0.292699,host-MPS,1,,,,,,,
+E016,no_rotation,seconds_per_iteration,seconds,0.4246,host-MPS,1,,,,,,,
+E016,hadamard,final_validation_loss,nats,1.553538,host-MPS,20,,,,,,,
+E016,hadamard,sign_agreement_with_teacher_pooled,fraction,0.787826,host-MPS,1,,,,,,,
+E016,hadamard,zero_code_fraction_pooled,fraction,0.075685,host-MPS,1,,,,,,,
+E016,hadamard,seconds_per_iteration,seconds,0.4863,host-MPS,1,,,,,,,

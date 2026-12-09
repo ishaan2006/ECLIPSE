@@ -1,0 +1,19 @@
+experiment_id,network_name,metric_name,metric_unit,value,measurement_source,git_commit,timestamp_utc,detail
+E010,mnist_mlp_256_64_64_10,selected_fastest_measured_per_layer_total_cycles,cycles,2623194,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,"layer0=mlt_asm, layer1=mlt_asm, layer2=mlt_asm"
+E010,mnist_mlp_256_64_64_10,best_fixed_kernel_total_cycles,cycles,2623194,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,mlt_asm
+E010,mnist_mlp_256_64_64_10,selected_over_best_fixed_ratio,ratio,1.0,derived,82dea83,2026-11-10T17:55:08Z,
+E010,h1_256_16_10,selected_fastest_measured_per_layer_total_cycles,cycles,561454,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,"layer0=mlt_asm, layer1=mlt_asm"
+E010,h1_256_16_10,best_fixed_kernel_total_cycles,cycles,561454,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,mlt_asm
+E010,h1_256_16_10,selected_over_best_fixed_ratio,ratio,1.0,derived,82dea83,2026-11-10T17:55:08Z,
+E010,h2_256_32_10,selected_fastest_measured_per_layer_total_cycles,cycles,1066398,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,"layer0=mlt_asm, layer1=mlt_asm"
+E010,h2_256_32_10,best_fixed_kernel_total_cycles,cycles,1066398,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,mlt_asm
+E010,h2_256_32_10,selected_over_best_fixed_ratio,ratio,1.0,derived,82dea83,2026-11-10T17:55:08Z,
+E010,h3_256_40_40_10,selected_fastest_measured_per_layer_total_cycles,cycles,1551594,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,"layer0=mlt_asm, layer1=mlt_asm, layer2=mlt_asm"
+E010,h3_256_40_40_10,best_fixed_kernel_total_cycles,cycles,1551594,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,mlt_asm
+E010,h3_256_40_40_10,selected_over_best_fixed_ratio,ratio,1.0,derived,82dea83,2026-11-10T17:55:08Z,
+E010,h4_256_48_24_10,selected_fastest_measured_per_layer_total_cycles,cycles,1705874,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,"layer0=mlt_asm, layer1=mlt_asm, layer2=mlt_asm"
+E010,h4_256_48_24_10,best_fixed_kernel_total_cycles,cycles,1705874,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,mlt_asm
+E010,h4_256_48_24_10,selected_over_best_fixed_ratio,ratio,1.0,derived,82dea83,2026-11-10T17:55:08Z,
+E010,h5_256_64_32_10,selected_fastest_measured_per_layer_total_cycles,cycles,2313722,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,"layer0=mlt_asm, layer1=mlt_asm, layer2=mlt_asm"
+E010,h5_256_64_32_10,best_fixed_kernel_total_cycles,cycles,2313722,CEmu-standin-rom,82dea83,2026-11-10T17:55:08Z,mlt_asm
+E010,h5_256_64_32_10,selected_over_best_fixed_ratio,ratio,1.0,derived,82dea83,2026-11-10T17:55:08Z,

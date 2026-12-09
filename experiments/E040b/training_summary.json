@@ -1,0 +1,53 @@
+{
+  "label": "[host]",
+  "device": "mps",
+  "iterations": 300,
+  "n": 3,
+  "floor": 0.2,
+  "peak_lr": 0.000375,
+  "minimum_lr": 3.75e-05,
+  "best_selection": [
+    111,
+    0
+  ],
+  "45_token_loss": 3.781969942326752,
+  "story_loss": 4.155657569567363,
+  "elapsed_sec": 1159.8432068824768,
+  "best_checkpoint_path": "build/E040b/candidate.pt",
+  "selection_mode": "shipped_runtime_injection_constrained",
+  "selection_baseline": "experiments/E039_spec_constants_v3/records.jsonl",
+  "paired_gate": {
+    "status": "fail",
+    "b": 0,
+    "c": 0,
+    "net_gain": 0,
+    "one_sided_p": 1.0,
+    "rows": 133
+  },
+  "candidate_checkpoint_sha256": "04ed97718febf18cdd6816c58d9c5b9d0e2e2447506c0c2740aa83931acc48a1",
+  "probe_monitor": "inherited from E039: identical selected weights, existing monitor pass; no probe read in E040b",
+  "syntax_guard": "inherited from E039 drift_guard.json because selected weights are identical; no 150-row eval opened",
+  "selected_weights_equal_E039_incumbent": true,
+  "random_control": {
+    "best_step": 250,
+    "best_correct_rows": 115,
+    "vs_E039": {
+      "b": 8,
+      "c": 4,
+      "net_gain": 4,
+      "one_sided_p": 0.19384765625,
+      "status": "fail"
+    },
+    "vs_aligned_treatment": {
+      "treatment_best_step": 0,
+      "treatment_correct_rows": 111,
+      "control_b": 8,
+      "control_c": 4,
+      "control_net_gain": 4,
+      "one_sided_p": 0.19384765625,
+      "status": "fail"
+    },
+    "45_token_loss": 3.8070195520456425,
+    "story_loss": 4.126827398935954
+  }
+}

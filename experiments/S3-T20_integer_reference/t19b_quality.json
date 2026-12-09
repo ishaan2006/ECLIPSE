@@ -1,0 +1,18 @@
+{
+  "checkpoint": "build/S3-T19b/student_best.pt",
+  "checkpoint_sha256": "2d441a07eb1ec15a75eab6be0bc5d3a8251dc94171492f3986eeb5d5116cc602",
+  "eval_sha256": {
+    "datasets/stage3_chat/eval/general_45tok.jsonl": "8fa6d0730f0f0ab1a3e5f881a7f153a4dffadd3e20db8996451c14d2fa4ee974",
+    "datasets/stage3_chat/eval/name_recall_45tok.jsonl": "c51c6ac5111b67fee2c5ff6673364c1aa3185d1892331e66151999dab1ea68ae",
+    "datasets/stage3_chat/eval/calc_45tok.jsonl": "98746bdd04dc6eb04dcbcebfc339151f39cecdc35a93e654cf32ddcff9dd8a06"
+  },
+  "examples": 45,
+  "masked_tokens": 2822,
+  "qat_label": "[host]",
+  "integer_label": "[host-int]",
+  "qat_loss_nats": 3.7819709061393496,
+  "integer_loss_nats": 3.768154148147139,
+  "relative_loss_increase": -0.0036533221262441407,
+  "passes_5_percent": true,
+  "elapsed_seconds": 23.600370332998864
+}

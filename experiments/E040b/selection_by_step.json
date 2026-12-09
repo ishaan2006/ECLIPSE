@@ -1,0 +1,8395 @@
+{
+  "0": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": true,
+      "gold_result": "79",
+      "expression": "33+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel004",
+      "correct": true,
+      "gold_result": "-3",
+      "expression": "-287/76",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel005",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-455%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": true,
+      "gold_result": "1509",
+      "expression": "772+737",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": true,
+      "gold_result": "19008",
+      "expression": "132*144",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel014",
+      "correct": true,
+      "gold_result": "30",
+      "expression": "520%70",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel015",
+      "correct": true,
+      "gold_result": "-1446",
+      "expression": "-905-541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-171/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": true,
+      "gold_result": "-328",
+      "expression": "36-364",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "382/62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "116/116",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": false,
+      "gold_result": "-10",
+      "expression": "-816/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel027",
+      "correct": false,
+      "gold_result": "24",
+      "expression": "773*32",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501+501",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-604/74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": false,
+      "gold_result": "44100",
+      "expression": "196*24",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel035",
+      "correct": false,
+      "gold_result": "15",
+      "expression": "362*23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": true,
+      "gold_result": "1",
+      "expression": "145/88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": true,
+      "gold_result": "266",
+      "expression": "839%573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": true,
+      "gold_result": "-255",
+      "expression": "722-977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": true,
+      "gold_result": "63",
+      "expression": "10584/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel051",
+      "correct": false,
+      "gold_result": "67",
+      "expression": "804*12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "200/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": false,
+      "gold_result": "43",
+      "expression": "1032*24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": false,
+      "gold_result": "57",
+      "expression": "399*168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": true,
+      "gold_result": "49",
+      "expression": "784/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": false,
+      "gold_result": "43",
+      "expression": "24*5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel061",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "5544/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel062",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": true,
+      "gold_result": "99",
+      "expression": "9900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel067",
+      "correct": true,
+      "gold_result": "87",
+      "expression": "8700/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": true,
+      "gold_result": "17",
+      "expression": "2856/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5544",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": true,
+      "gold_result": "96000",
+      "expression": "96*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": true,
+      "gold_result": "609",
+      "expression": "87*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel081",
+      "correct": true,
+      "gold_result": "9000",
+      "expression": "9*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": true,
+      "gold_result": "4000",
+      "expression": "40*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": true,
+      "gold_result": "80000",
+      "expression": "80*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": true,
+      "gold_result": "2376",
+      "expression": "66*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": true,
+      "gold_result": "11760",
+      "expression": "70*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": true,
+      "gold_result": "18000",
+      "expression": "18*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel111",
+      "correct": true,
+      "gold_result": "217",
+      "expression": "31*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": true,
+      "gold_result": "151200",
+      "expression": "42*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel115",
+      "correct": true,
+      "gold_result": "1504",
+      "expression": "94*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": true,
+      "gold_result": "240",
+      "expression": "24*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel118",
+      "correct": false,
+      "gold_result": "602",
+      "expression": "86*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91*10)-91",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(3+2)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel121",
+      "correct": true,
+      "gold_result": "4494",
+      "expression": "96*47-18",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel122",
+      "correct": true,
+      "gold_result": "455",
+      "expression": "(67+24)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel123",
+      "correct": false,
+      "gold_result": "-252",
+      "expression": "(48-69",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-15)*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17+17)*68",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel126",
+      "correct": true,
+      "gold_result": "3",
+      "expression": "(35+16)/16",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-8388607+12",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel128",
+      "correct": true,
+      "gold_result": "3000",
+      "expression": "3*1000",
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel129",
+      "correct": false,
+      "gold_result": "20",
+      "expression": null,
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*10",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel131",
+      "correct": false,
+      "gold_result": "1000",
+      "expression": "250/4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": null,
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 0
+    }
+  ],
+  "50": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": false,
+      "gold_result": "79",
+      "expression": "3+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel004",
+      "correct": false,
+      "gold_result": "-3",
+      "expression": "-287/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel005",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-455%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": true,
+      "gold_result": "1509",
+      "expression": "772+737",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": true,
+      "gold_result": "19008",
+      "expression": "132*144",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel014",
+      "correct": true,
+      "gold_result": "30",
+      "expression": "520%70",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel015",
+      "correct": true,
+      "gold_result": "-1446",
+      "expression": "-905-541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": false,
+      "gold_result": "-5",
+      "expression": "-171-29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": true,
+      "gold_result": "-328",
+      "expression": "36-364",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "382/62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "116/116",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": false,
+      "gold_result": "-10",
+      "expression": "-816/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel027",
+      "correct": false,
+      "gold_result": "24",
+      "expression": "773/3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501/501",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-604/74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": true,
+      "gold_result": "44100",
+      "expression": "196*225",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel035",
+      "correct": true,
+      "gold_result": "15",
+      "expression": "362/23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": true,
+      "gold_result": "1",
+      "expression": "145/88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": true,
+      "gold_result": "266",
+      "expression": "839-573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": false,
+      "gold_result": "-255",
+      "expression": "722+977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": true,
+      "gold_result": "63",
+      "expression": "10584/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel051",
+      "correct": true,
+      "gold_result": "67",
+      "expression": "804/12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "200/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "1032/24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": true,
+      "gold_result": "57",
+      "expression": "399/7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": true,
+      "gold_result": "49",
+      "expression": "784/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "227040/5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel061",
+      "correct": false,
+      "gold_result": "33",
+      "expression": "5544/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel062",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": false,
+      "gold_result": "99",
+      "expression": "9900/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel067",
+      "correct": false,
+      "gold_result": "87",
+      "expression": "8700/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": false,
+      "gold_result": "17",
+      "expression": "2856/7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5280",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": true,
+      "gold_result": "96000",
+      "expression": "96*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": false,
+      "gold_result": "609",
+      "expression": "87*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel081",
+      "correct": true,
+      "gold_result": "9000",
+      "expression": "9*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": true,
+      "gold_result": "4000",
+      "expression": "40*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": true,
+      "gold_result": "80000",
+      "expression": "80*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": false,
+      "gold_result": "2376",
+      "expression": "60*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": false,
+      "gold_result": "11760",
+      "expression": "70*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": false,
+      "gold_result": "18000",
+      "expression": "100*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel111",
+      "correct": false,
+      "gold_result": "217",
+      "expression": "31*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": true,
+      "gold_result": "151200",
+      "expression": "42*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel115",
+      "correct": true,
+      "gold_result": "1504",
+      "expression": "94*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": true,
+      "gold_result": "240",
+      "expression": "24*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel118",
+      "correct": false,
+      "gold_result": "602",
+      "expression": "86*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91*10",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(3+3",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel121",
+      "correct": false,
+      "gold_result": "4494",
+      "expression": "96-18*47",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel122",
+      "correct": true,
+      "gold_result": "455",
+      "expression": "(67+24)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel123",
+      "correct": true,
+      "gold_result": "-252",
+      "expression": "(48-69)*12",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-15)*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17-60*60",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel126",
+      "correct": true,
+      "gold_result": "3",
+      "expression": "(35+16)/16",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-8388607/12",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel128",
+      "correct": false,
+      "gold_result": "3000",
+      "expression": "3*10",
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel129",
+      "correct": false,
+      "gold_result": "20",
+      "expression": null,
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*100",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel131",
+      "correct": false,
+      "gold_result": "1000",
+      "expression": "250/4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": "60+9",
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    }
+  ],
+  "100": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": true,
+      "gold_result": "79",
+      "expression": "33+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel004",
+      "correct": true,
+      "gold_result": "-3",
+      "expression": "-287/76",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel005",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-455%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": true,
+      "gold_result": "1509",
+      "expression": "772+737",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": false,
+      "gold_result": "19008",
+      "expression": null,
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel014",
+      "correct": false,
+      "gold_result": "30",
+      "expression": "520%7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel015",
+      "correct": true,
+      "gold_result": "-1446",
+      "expression": "-905-541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-171/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": true,
+      "gold_result": "-328",
+      "expression": "36-364",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": false,
+      "gold_result": "6",
+      "expression": "382%62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "168/116",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": false,
+      "gold_result": "-10",
+      "expression": "-816/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel027",
+      "correct": false,
+      "gold_result": "24",
+      "expression": "773*32",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501+501",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": false,
+      "gold_result": "-8",
+      "expression": "-604-74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": true,
+      "gold_result": "44100",
+      "expression": "196*225",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel035",
+      "correct": true,
+      "gold_result": "15",
+      "expression": "362/23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": true,
+      "gold_result": "1",
+      "expression": "145/88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": true,
+      "gold_result": "266",
+      "expression": "839-573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": true,
+      "gold_result": "-255",
+      "expression": "722-977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": false,
+      "gold_result": "63",
+      "expression": "10*168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel051",
+      "correct": true,
+      "gold_result": "67",
+      "expression": "804/12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "200/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "1032/24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": false,
+      "gold_result": "57",
+      "expression": "399*7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": true,
+      "gold_result": "49",
+      "expression": "784/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "227040/5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel061",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "5544/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel062",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": true,
+      "gold_result": "99",
+      "expression": "9900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel067",
+      "correct": true,
+      "gold_result": "87",
+      "expression": "8700/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": true,
+      "gold_result": "17",
+      "expression": "2856/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5280",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": false,
+      "gold_result": "96000",
+      "expression": "96*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": false,
+      "gold_result": "609",
+      "expression": "87*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel081",
+      "correct": true,
+      "gold_result": "9000",
+      "expression": "9*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": true,
+      "gold_result": "4000",
+      "expression": "40*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": false,
+      "gold_result": "80000",
+      "expression": "80*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": true,
+      "gold_result": "2376",
+      "expression": "66*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": true,
+      "gold_result": "11760",
+      "expression": "70*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": true,
+      "gold_result": "18000",
+      "expression": "18*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel111",
+      "correct": true,
+      "gold_result": "217",
+      "expression": "31*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": true,
+      "gold_result": "151200",
+      "expression": "42*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel115",
+      "correct": false,
+      "gold_result": "1504",
+      "expression": "94/16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": true,
+      "gold_result": "240",
+      "expression": "24*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel118",
+      "correct": false,
+      "gold_result": "602",
+      "expression": "86*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91-10)*10",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(88+2)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel121",
+      "correct": false,
+      "gold_result": "4494",
+      "expression": "96+18*47",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel122",
+      "correct": true,
+      "gold_result": "455",
+      "expression": "(67+24)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel123",
+      "correct": false,
+      "gold_result": "-252",
+      "expression": "(48+69)*12",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-15)*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17+17)*60",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel126",
+      "correct": false,
+      "gold_result": "3",
+      "expression": "(35+16)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-17",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel128",
+      "correct": false,
+      "gold_result": "3000",
+      "expression": null,
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel129",
+      "correct": false,
+      "gold_result": "20",
+      "expression": "(2+3)",
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*10",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel131",
+      "correct": false,
+      "gold_result": "1000",
+      "expression": "250/4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": "9*16",
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    }
+  ],
+  "150": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": true,
+      "gold_result": "79",
+      "expression": "33+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel004",
+      "correct": false,
+      "gold_result": "-3",
+      "expression": "-287/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel005",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-455%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": true,
+      "gold_result": "1509",
+      "expression": "772+737",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": true,
+      "gold_result": "19008",
+      "expression": "132*144",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel014",
+      "correct": true,
+      "gold_result": "30",
+      "expression": "520%70",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel015",
+      "correct": false,
+      "gold_result": "-1446",
+      "expression": "-905+541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-171/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": false,
+      "gold_result": "-328",
+      "expression": "36-365",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "382/62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "116/16",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": false,
+      "gold_result": "-10",
+      "expression": "-816/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel027",
+      "correct": false,
+      "gold_result": "24",
+      "expression": "773+32",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501+501",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-604/74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": false,
+      "gold_result": "44100",
+      "expression": "196*2",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel035",
+      "correct": true,
+      "gold_result": "15",
+      "expression": "362/23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": false,
+      "gold_result": "1",
+      "expression": "145+88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": true,
+      "gold_result": "266",
+      "expression": "839-573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": true,
+      "gold_result": "-255",
+      "expression": "722-977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": true,
+      "gold_result": "63",
+      "expression": "10584/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel051",
+      "correct": true,
+      "gold_result": "67",
+      "expression": "804/12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": false,
+      "gold_result": "2",
+      "expression": "200/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "1032/24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": false,
+      "gold_result": "57",
+      "expression": "399*7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "784*16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "227040/5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel061",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "5544/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel062",
+      "correct": false,
+      "gold_result": "9",
+      "expression": "900/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": true,
+      "gold_result": "99",
+      "expression": "9900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel067",
+      "correct": true,
+      "gold_result": "87",
+      "expression": "8700/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": true,
+      "gold_result": "17",
+      "expression": "2856/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5280",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": true,
+      "gold_result": "96000",
+      "expression": "96*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": true,
+      "gold_result": "609",
+      "expression": "87*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel081",
+      "correct": false,
+      "gold_result": "9000",
+      "expression": "9*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": true,
+      "gold_result": "4000",
+      "expression": "40*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": true,
+      "gold_result": "80000",
+      "expression": "80*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": true,
+      "gold_result": "2376",
+      "expression": "66*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": true,
+      "gold_result": "11760",
+      "expression": "70*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": true,
+      "gold_result": "18000",
+      "expression": "18*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel111",
+      "correct": true,
+      "gold_result": "217",
+      "expression": "31*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": true,
+      "gold_result": "151200",
+      "expression": "42*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel115",
+      "correct": false,
+      "gold_result": "1504",
+      "expression": "94/16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": true,
+      "gold_result": "240",
+      "expression": "24*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel118",
+      "correct": true,
+      "gold_result": "602",
+      "expression": "86*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91*10",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(3+2)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel121",
+      "correct": false,
+      "gold_result": "4494",
+      "expression": "96-47",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel122",
+      "correct": false,
+      "gold_result": "455",
+      "expression": "(67+2)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel123",
+      "correct": true,
+      "gold_result": "-252",
+      "expression": "(48-69)*12",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-7*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17+17)*60",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel126",
+      "correct": true,
+      "gold_result": "3",
+      "expression": "(35+16)/16",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-8388607+12",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel128",
+      "correct": false,
+      "gold_result": "3000",
+      "expression": "3*10",
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel129",
+      "correct": false,
+      "gold_result": "20",
+      "expression": null,
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*12",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel131",
+      "correct": false,
+      "gold_result": "1000",
+      "expression": "250-4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": "6+168/16",
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    }
+  ],
+  "200": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": false,
+      "gold_result": "79",
+      "expression": "3+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel004",
+      "correct": true,
+      "gold_result": "-3",
+      "expression": "-287/76",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel005",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-455%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": false,
+      "gold_result": "1509",
+      "expression": "737+737",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": true,
+      "gold_result": "19008",
+      "expression": "132*144",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel014",
+      "correct": true,
+      "gold_result": "30",
+      "expression": "520%70",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel015",
+      "correct": false,
+      "gold_result": "-1446",
+      "expression": "-905+541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-171/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": true,
+      "gold_result": "-328",
+      "expression": "36-364",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "382/62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "116/116",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": true,
+      "gold_result": "-10",
+      "expression": "-816/77",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel027",
+      "correct": true,
+      "gold_result": "24",
+      "expression": "773/32",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501+501",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-604/74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": false,
+      "gold_result": "44100",
+      "expression": "16*24",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel035",
+      "correct": false,
+      "gold_result": "15",
+      "expression": "362%23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": true,
+      "gold_result": "1",
+      "expression": "145/88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": true,
+      "gold_result": "266",
+      "expression": "839-573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": true,
+      "gold_result": "-255",
+      "expression": "722-977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": true,
+      "gold_result": "63",
+      "expression": "10584/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel051",
+      "correct": true,
+      "gold_result": "67",
+      "expression": "804/12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": false,
+      "gold_result": "2",
+      "expression": "200/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "1032/24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": false,
+      "gold_result": "57",
+      "expression": "399*7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": true,
+      "gold_result": "49",
+      "expression": "784/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "227040/5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel061",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "5544/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel062",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": true,
+      "gold_result": "99",
+      "expression": "9900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel067",
+      "correct": false,
+      "gold_result": "87",
+      "expression": "8700/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": true,
+      "gold_result": "17",
+      "expression": "2856/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5280",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": true,
+      "gold_result": "96000",
+      "expression": "96*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": false,
+      "gold_result": "609",
+      "expression": "87*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel081",
+      "correct": true,
+      "gold_result": "9000",
+      "expression": "9*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": false,
+      "gold_result": "4000",
+      "expression": "40*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": true,
+      "gold_result": "80000",
+      "expression": "80*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": true,
+      "gold_result": "2376",
+      "expression": "66*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": true,
+      "gold_result": "11760",
+      "expression": "70*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": true,
+      "gold_result": "18000",
+      "expression": "18*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel111",
+      "correct": true,
+      "gold_result": "217",
+      "expression": "31*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": false,
+      "gold_result": "151200",
+      "expression": "42*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel115",
+      "correct": true,
+      "gold_result": "1504",
+      "expression": "94*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": true,
+      "gold_result": "240",
+      "expression": "24*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel118",
+      "correct": true,
+      "gold_result": "602",
+      "expression": "86*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91*10)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(38)-2)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel121",
+      "correct": true,
+      "gold_result": "4494",
+      "expression": "96*47-18",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel122",
+      "correct": false,
+      "gold_result": "455",
+      "expression": "(67+2)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel123",
+      "correct": true,
+      "gold_result": "-252",
+      "expression": "(48-69)*12",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-7)*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17+17)*60",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel126",
+      "correct": true,
+      "gold_result": "3",
+      "expression": "(35+16)/16",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-17*5280",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel128",
+      "correct": false,
+      "gold_result": "3000",
+      "expression": null,
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel129",
+      "correct": false,
+      "gold_result": "20",
+      "expression": null,
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 0
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*10",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel131",
+      "correct": false,
+      "gold_result": "1000",
+      "expression": "250/4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": null,
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 0
+    }
+  ],
+  "250": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": true,
+      "gold_result": "79",
+      "expression": "33+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel004",
+      "correct": true,
+      "gold_result": "-3",
+      "expression": "-287/76",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel005",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-455%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": true,
+      "gold_result": "1509",
+      "expression": "737+772",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": true,
+      "gold_result": "19008",
+      "expression": "132*144",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel014",
+      "correct": true,
+      "gold_result": "30",
+      "expression": "520%70",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel015",
+      "correct": true,
+      "gold_result": "-1446",
+      "expression": "-905-541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-171/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": true,
+      "gold_result": "-328",
+      "expression": "36-364",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "382/62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "116/116",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": false,
+      "gold_result": "-10",
+      "expression": "-816/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel027",
+      "correct": true,
+      "gold_result": "24",
+      "expression": "773/32",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501%530",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-604/74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": false,
+      "gold_result": "44100",
+      "expression": "16*24",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel035",
+      "correct": false,
+      "gold_result": "15",
+      "expression": "362*23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": true,
+      "gold_result": "1",
+      "expression": "145/88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": false,
+      "gold_result": "266",
+      "expression": "839*573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": true,
+      "gold_result": "-255",
+      "expression": "722-977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": true,
+      "gold_result": "63",
+      "expression": "10584/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel051",
+      "correct": true,
+      "gold_result": "67",
+      "expression": "804/12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "200/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "1032/24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": false,
+      "gold_result": "57",
+      "expression": "399*7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "784*16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "227040/5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel061",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "5544/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel062",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": false,
+      "gold_result": "99",
+      "expression": "9900/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel067",
+      "correct": true,
+      "gold_result": "87",
+      "expression": "8700/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": true,
+      "gold_result": "17",
+      "expression": "2856/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5280",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": false,
+      "gold_result": "96000",
+      "expression": "96*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": true,
+      "gold_result": "609",
+      "expression": "87*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel081",
+      "correct": true,
+      "gold_result": "9000",
+      "expression": "9*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": true,
+      "gold_result": "4000",
+      "expression": "40*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": true,
+      "gold_result": "80000",
+      "expression": "80*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": true,
+      "gold_result": "2376",
+      "expression": "66*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": true,
+      "gold_result": "11760",
+      "expression": "70*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": true,
+      "gold_result": "18000",
+      "expression": "18*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel111",
+      "correct": true,
+      "gold_result": "217",
+      "expression": "31*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": true,
+      "gold_result": "151200",
+      "expression": "42*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel115",
+      "correct": true,
+      "gold_result": "1504",
+      "expression": "94*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": true,
+      "gold_result": "240",
+      "expression": "24*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel118",
+      "correct": false,
+      "gold_result": "602",
+      "expression": "86*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91*10)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(88)-2",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel121",
+      "correct": false,
+      "gold_result": "4494",
+      "expression": "96*47",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel122",
+      "correct": false,
+      "gold_result": "455",
+      "expression": "(67+2)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel123",
+      "correct": true,
+      "gold_result": "-252",
+      "expression": "(48-69)*12",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-15)*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17+17)*60",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel126",
+      "correct": true,
+      "gold_result": "3",
+      "expression": "(35+16)/16",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-10-12",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel128",
+      "correct": false,
+      "gold_result": "3000",
+      "expression": "3*16",
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel129",
+      "correct": true,
+      "gold_result": "20",
+      "expression": "(2+3)*4",
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*10",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel131",
+      "correct": false,
+      "gold_result": "1000",
+      "expression": "250/4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": null,
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 0
+    }
+  ],
+  "300": [
+    {
+      "row_id": "sel000",
+      "correct": true,
+      "gold_result": "23",
+      "expression": "46/2",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel001",
+      "correct": true,
+      "gold_result": "256",
+      "expression": "8*32",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel002",
+      "correct": true,
+      "gold_result": "21",
+      "expression": "168/8",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel003",
+      "correct": true,
+      "gold_result": "79",
+      "expression": "33+46",
+      "category": "word problem",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel004",
+      "correct": true,
+      "gold_result": "-3",
+      "expression": "-287/76",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel005",
+      "correct": false,
+      "gold_result": "-5",
+      "expression": "-455-30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel006",
+      "correct": true,
+      "gold_result": "12",
+      "expression": "756/61",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel007",
+      "correct": true,
+      "gold_result": "1666",
+      "expression": "862+804",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel008",
+      "correct": true,
+      "gold_result": "27930",
+      "expression": "95*294",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel009",
+      "correct": true,
+      "gold_result": "36",
+      "expression": "-892+928",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel010",
+      "correct": true,
+      "gold_result": "76",
+      "expression": "-625+701",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel011",
+      "correct": false,
+      "gold_result": "1509",
+      "expression": "7+737",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel012",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "542-540",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel013",
+      "correct": true,
+      "gold_result": "19008",
+      "expression": "132*144",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel014",
+      "correct": true,
+      "gold_result": "30",
+      "expression": "520%70",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel015",
+      "correct": true,
+      "gold_result": "-1446",
+      "expression": "-905-541",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel016",
+      "correct": true,
+      "gold_result": "-5",
+      "expression": "-171/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel017",
+      "correct": true,
+      "gold_result": "-328",
+      "expression": "36-364",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel018",
+      "correct": true,
+      "gold_result": "243",
+      "expression": "955-712",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel019",
+      "correct": true,
+      "gold_result": "812083",
+      "expression": "941*863",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel020",
+      "correct": true,
+      "gold_result": "-1325",
+      "expression": "-808-517",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel021",
+      "correct": true,
+      "gold_result": "800",
+      "expression": "478+322",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel022",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "382/62",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel023",
+      "correct": false,
+      "gold_result": "116",
+      "expression": "16/116",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel024",
+      "correct": true,
+      "gold_result": "-2",
+      "expression": "-290%3",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel025",
+      "correct": true,
+      "gold_result": "1173",
+      "expression": "752+421",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel026",
+      "correct": false,
+      "gold_result": "-10",
+      "expression": "-816/7",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel027",
+      "correct": false,
+      "gold_result": "24",
+      "expression": "773*32",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel028",
+      "correct": true,
+      "gold_result": "1658",
+      "expression": "889+769",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel029",
+      "correct": true,
+      "gold_result": "29",
+      "expression": "851/29",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel030",
+      "correct": true,
+      "gold_result": "160218",
+      "expression": "774*207",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel031",
+      "correct": false,
+      "gold_result": "1031",
+      "expression": "501%530",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel032",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-604/74",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel033",
+      "correct": true,
+      "gold_result": "244572",
+      "expression": "356*687",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel034",
+      "correct": false,
+      "gold_result": "44100",
+      "expression": "16*24",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel035",
+      "correct": false,
+      "gold_result": "15",
+      "expression": "362-23",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel036",
+      "correct": true,
+      "gold_result": "1",
+      "expression": "145/88",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel037",
+      "correct": true,
+      "gold_result": "-142",
+      "expression": "-852/6",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel038",
+      "correct": true,
+      "gold_result": "-8",
+      "expression": "-594/68",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel039",
+      "correct": true,
+      "gold_result": "1476",
+      "expression": "729+747",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel040",
+      "correct": true,
+      "gold_result": "1580",
+      "expression": "724+856",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel041",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "266/41",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel042",
+      "correct": false,
+      "gold_result": "266",
+      "expression": "839*573",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel043",
+      "correct": true,
+      "gold_result": "741",
+      "expression": "705+36",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel044",
+      "correct": true,
+      "gold_result": "1079",
+      "expression": "337+742",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel045",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "389%89",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel046",
+      "correct": true,
+      "gold_result": "32",
+      "expression": "752%48",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel047",
+      "correct": true,
+      "gold_result": "90",
+      "expression": "545%91",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel048",
+      "correct": true,
+      "gold_result": "4",
+      "expression": "784%30",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel049",
+      "correct": true,
+      "gold_result": "-255",
+      "expression": "722-977",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel050",
+      "correct": true,
+      "gold_result": "63",
+      "expression": "10584/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel051",
+      "correct": true,
+      "gold_result": "67",
+      "expression": "804/12",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel052",
+      "correct": true,
+      "gold_result": "2",
+      "expression": "200/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel053",
+      "correct": true,
+      "gold_result": "18",
+      "expression": "18000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel054",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "1032/24",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel055",
+      "correct": false,
+      "gold_result": "57",
+      "expression": "399*7",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel056",
+      "correct": true,
+      "gold_result": "97",
+      "expression": "970/10",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel057",
+      "correct": true,
+      "gold_result": "94",
+      "expression": "338400/3600",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel058",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "784*16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel059",
+      "correct": true,
+      "gold_result": "66",
+      "expression": "1056/16",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel060",
+      "correct": true,
+      "gold_result": "43",
+      "expression": "227040/5280",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 12
+    },
+    {
+      "row_id": "sel061",
+      "correct": true,
+      "gold_result": "33",
+      "expression": "5544/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel062",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "900/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel063",
+      "correct": true,
+      "gold_result": "14",
+      "expression": "840/60",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel064",
+      "correct": true,
+      "gold_result": "82",
+      "expression": "82000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel065",
+      "correct": true,
+      "gold_result": "83",
+      "expression": "13944/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel066",
+      "correct": false,
+      "gold_result": "99",
+      "expression": "9900/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel067",
+      "correct": true,
+      "gold_result": "87",
+      "expression": "8700/100",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel068",
+      "correct": true,
+      "gold_result": "73",
+      "expression": "26645/365",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel069",
+      "correct": false,
+      "gold_result": "8",
+      "expression": "24*3",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel070",
+      "correct": true,
+      "gold_result": "9",
+      "expression": "9000/1000",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel071",
+      "correct": true,
+      "gold_result": "17",
+      "expression": "2856/168",
+      "category": "reverse conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel072",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "6492*5280",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel073",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "364/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel074",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "653/0",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel075",
+      "correct": true,
+      "gold_result": "ERR",
+      "expression": "5230*5923",
+      "category": "calc errors",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel076",
+      "correct": true,
+      "gold_result": "96000",
+      "expression": "96*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel077",
+      "correct": true,
+      "gold_result": "309600",
+      "expression": "86*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel078",
+      "correct": true,
+      "gold_result": "19000",
+      "expression": "19*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel079",
+      "correct": true,
+      "gold_result": "2700",
+      "expression": "75*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel080",
+      "correct": false,
+      "gold_result": "609",
+      "expression": "87*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel081",
+      "correct": true,
+      "gold_result": "9000",
+      "expression": "9*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel082",
+      "correct": true,
+      "gold_result": "6800",
+      "expression": "68*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel083",
+      "correct": true,
+      "gold_result": "475200",
+      "expression": "90*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel084",
+      "correct": true,
+      "gold_result": "334800",
+      "expression": "93*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel085",
+      "correct": true,
+      "gold_result": "21120",
+      "expression": "4*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel086",
+      "correct": true,
+      "gold_result": "5820",
+      "expression": "97*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel087",
+      "correct": true,
+      "gold_result": "88000",
+      "expression": "88*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel088",
+      "correct": true,
+      "gold_result": "42000",
+      "expression": "42*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel089",
+      "correct": true,
+      "gold_result": "4000",
+      "expression": "40*100",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel090",
+      "correct": true,
+      "gold_result": "228",
+      "expression": "19*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel091",
+      "correct": true,
+      "gold_result": "242880",
+      "expression": "46*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel092",
+      "correct": true,
+      "gold_result": "80000",
+      "expression": "80*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel093",
+      "correct": true,
+      "gold_result": "4200",
+      "expression": "70*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel094",
+      "correct": true,
+      "gold_result": "204",
+      "expression": "68*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel095",
+      "correct": true,
+      "gold_result": "2376",
+      "expression": "66*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel096",
+      "correct": true,
+      "gold_result": "1104",
+      "expression": "92*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel097",
+      "correct": true,
+      "gold_result": "33580",
+      "expression": "92*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel098",
+      "correct": true,
+      "gold_result": "396",
+      "expression": "11*36",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel099",
+      "correct": true,
+      "gold_result": "3120",
+      "expression": "52*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel100",
+      "correct": true,
+      "gold_result": "720",
+      "expression": "12*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel101",
+      "correct": true,
+      "gold_result": "12775",
+      "expression": "35*365",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel102",
+      "correct": true,
+      "gold_result": "1032",
+      "expression": "86*12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel103",
+      "correct": true,
+      "gold_result": "248160",
+      "expression": "47*5280",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel104",
+      "correct": true,
+      "gold_result": "3840",
+      "expression": "64*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel105",
+      "correct": true,
+      "gold_result": "53000",
+      "expression": "53*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel106",
+      "correct": true,
+      "gold_result": "480",
+      "expression": "8*60",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel107",
+      "correct": true,
+      "gold_result": "141",
+      "expression": "47*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel108",
+      "correct": true,
+      "gold_result": "11760",
+      "expression": "70*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel109",
+      "correct": true,
+      "gold_result": "1800",
+      "expression": "75*24",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel110",
+      "correct": true,
+      "gold_result": "18000",
+      "expression": "18*1000",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel111",
+      "correct": true,
+      "gold_result": "217",
+      "expression": "31*7",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel112",
+      "correct": true,
+      "gold_result": "6",
+      "expression": "2*3",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel113",
+      "correct": true,
+      "gold_result": "792",
+      "expression": "13*60+12",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel114",
+      "correct": true,
+      "gold_result": "151200",
+      "expression": "42*3600",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel115",
+      "correct": true,
+      "gold_result": "1504",
+      "expression": "94*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel116",
+      "correct": true,
+      "gold_result": "1040",
+      "expression": "65*16",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel117",
+      "correct": false,
+      "gold_result": "240",
+      "expression": "2*10",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel118",
+      "correct": false,
+      "gold_result": "602",
+      "expression": "86*168",
+      "category": "unit conversion",
+      "fallbacks": 0,
+      "decisions": 7
+    },
+    {
+      "row_id": "sel119",
+      "correct": false,
+      "gold_result": "0",
+      "expression": "(91*10)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 8
+    },
+    {
+      "row_id": "sel120",
+      "correct": false,
+      "gold_result": "3520",
+      "expression": "88*(3+2)",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel121",
+      "correct": false,
+      "gold_result": "4494",
+      "expression": "96*47",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel122",
+      "correct": false,
+      "gold_result": "455",
+      "expression": "(67+2)*5",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 9
+    },
+    {
+      "row_id": "sel123",
+      "correct": true,
+      "gold_result": "-252",
+      "expression": "(48-69)*12",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel124",
+      "correct": false,
+      "gold_result": "160",
+      "expression": "(25-15)*7",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 10
+    },
+    {
+      "row_id": "sel125",
+      "correct": false,
+      "gold_result": "1145",
+      "expression": "(17+17)*17",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel126",
+      "correct": true,
+      "gold_result": "3",
+      "expression": "(35+16)/16",
+      "category": "precedence",
+      "fallbacks": 0,
+      "decisions": 11
+    },
+    {
+      "row_id": "sel127",
+      "correct": false,
+      "gold_result": "ERR",
+      "expression": "-17",
+      "category": "arithmetic and math help",
+      "fallbacks": 0,
+      "decisions": 4
+    },
+    {
+      "row_id": "sel128",
+      "correct": false,
+      "gold_result": "3000",
+      "expression": "3*10",
+      "category": "unit-conversion",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel129",
+      "correct": false,
+      "gold_result": "20",
+      "expression": "(2+3)",
+      "category": "calculator_help",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel130",
+      "correct": false,
+      "gold_result": "49",
+      "expression": "7*10",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 5
+    },
+    {
+      "row_id": "sel131",
+      "correct": true,
+      "gold_result": "1000",
+      "expression": "250*4",
+      "category": "arithmetic",
+      "fallbacks": 0,
+      "decisions": 6
+    },
+    {
+      "row_id": "sel132",
+      "correct": false,
+      "gold_result": null,
+      "expression": null,
+      "category": "recall and arithmetic",
+      "fallbacks": 0,
+      "decisions": 0
+    }
+  ]
+}

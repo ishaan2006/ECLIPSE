@@ -1,0 +1,4 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E004,layer_weights_in_ram,layer_kernel_cycles_median_over_31_samples,cycles,9628266,CEmu-standin-rom,31,9628266,9628266,9628266,,,
+E004,layer_weights_in_vram,layer_kernel_cycles_median_over_31_samples,cycles,9628266,CEmu-standin-rom,31,9628266,9628266,9628266,,,
+E004,layer_weights_in_arch,layer_kernel_cycles_median_over_31_samples,cycles,9710186,CEmu-standin-rom,31,9710186,9710186,9710186,,,

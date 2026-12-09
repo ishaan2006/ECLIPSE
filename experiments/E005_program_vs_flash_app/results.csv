@@ -1,0 +1,2 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E005,app_install,none,,,CEmu-standin-rom,0,,,,,,2026-11-10

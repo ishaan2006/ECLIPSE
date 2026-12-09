@@ -1,0 +1,17 @@
+arm,metric,value
+baseline,mean_p_plus,0.7095218731297387
+baseline,mean_p_gold_other,0.8689019889840731
+k5,top_mean_p_plus,0.6169604725307889
+k5,top_relative_drop,0.13045602130721712
+k5,top_mean_p_gold_other,0.8672455902149989
+k5,top_other_relative_change,-0.0019063125531694203
+k5,random_mean_p_plus,0.7019357802967231
+k5,random_relative_drop,0.010691837870413945
+k5,random_other_relative_change,-0.000819496056450264
+k20,top_mean_p_plus,0.5733066842787795
+k20,top_relative_drop,0.1919816625949905
+k20,top_mean_p_gold_other,0.8674384898662383
+k20,top_other_relative_change,-0.0016843086290387888
+k20,random_mean_p_plus,0.6984288353059027
+k20,random_relative_drop,0.01563452550786626
+k20,random_other_relative_change,-0.0029531287214372703

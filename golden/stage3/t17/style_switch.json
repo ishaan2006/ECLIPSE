@@ -1,0 +1,115 @@
+{
+  "fixture_only_prompt": "<ste><user>talk normally<normal><bot>",
+  "prompt_token_ids": [
+    929,
+    8,
+    3,
+    931,
+    138,
+    952,
+    50,
+    41,
+    945,
+    670,
+    9,
+    4
+  ],
+  "generated_token_ids": [
+    929,
+    972,
+    332,
+    50,
+    608,
+    23,
+    171,
+    929,
+    988,
+    983,
+    944,
+    929,
+    5
+  ],
+  "model_step_logit_hashes": [
+    {
+      "step": 0,
+      "context_tokens": 12,
+      "logit_sha256_i64le": "9882e3b3bbfe63534e5040653aae647e107be52d48e0b6af5910549686c164e3",
+      "selected_token_id": 929
+    },
+    {
+      "step": 1,
+      "context_tokens": 13,
+      "logit_sha256_i64le": "86a20a498e7ed195166d6602863854d0acda8a00053250b5497adfff0affb297",
+      "selected_token_id": 972
+    },
+    {
+      "step": 2,
+      "context_tokens": 14,
+      "logit_sha256_i64le": "55abbc9e3f2783766fca2c22f4c6eb4d102a0df0f3433a5dc612a969c643d7dd",
+      "selected_token_id": 332
+    },
+    {
+      "step": 3,
+      "context_tokens": 15,
+      "logit_sha256_i64le": "c12f07203c4d14ad2fd774f6f27e456153caeef567e8d6c9d13faea9bfb173e7",
+      "selected_token_id": 50
+    },
+    {
+      "step": 4,
+      "context_tokens": 16,
+      "logit_sha256_i64le": "e6cb537391df9983417521432de87993807c038414a07491fbec48a0199362bb",
+      "selected_token_id": 608
+    },
+    {
+      "step": 5,
+      "context_tokens": 17,
+      "logit_sha256_i64le": "b73ef5b5e0c5a9603286e9e54fd4c7f257719a336cae48850553cd1003aba08d",
+      "selected_token_id": 23
+    },
+    {
+      "step": 6,
+      "context_tokens": 18,
+      "logit_sha256_i64le": "652fb7e70b8c694fdbe7e0f979af75bf6c0d6ca3820b03d4b66355727bc4fcf4",
+      "selected_token_id": 171
+    },
+    {
+      "step": 7,
+      "context_tokens": 19,
+      "logit_sha256_i64le": "55db1204dec6edb49b3d5b5f6fdf8861c668e341e0f4f544a1a1fcde434aa557",
+      "selected_token_id": 929
+    },
+    {
+      "step": 8,
+      "context_tokens": 20,
+      "logit_sha256_i64le": "422fe9a415a35896ab5ce9c999022c17be98dd0d7736ac0d65eaa68a14e4ae04",
+      "selected_token_id": 988
+    },
+    {
+      "step": 9,
+      "context_tokens": 21,
+      "logit_sha256_i64le": "4ba481e177a0cc5b193548a2b9f9eef3cfe4bcbc4bf2e0701b4699686b752bba",
+      "selected_token_id": 983
+    },
+    {
+      "step": 10,
+      "context_tokens": 22,
+      "logit_sha256_i64le": "207381de61d8865721bc0c79f6d2fab7d8844bf41162c68a19605168f437f393",
+      "selected_token_id": 944
+    },
+    {
+      "step": 11,
+      "context_tokens": 23,
+      "logit_sha256_i64le": "2a39266085143fa1805579b3581e431ef53dbd4a5ccf2ab0f922eefd1ab3e581",
+      "selected_token_id": 929
+    },
+    {
+      "step": 12,
+      "context_tokens": 24,
+      "logit_sha256_i64le": "203dc213b2fd1334fde7fe4120a443e34fba32564ac90b8d4f5e42ff7599662e",
+      "selected_token_id": 5
+    }
+  ],
+  "injections": [],
+  "ended": true,
+  "decoded_generated_text": "Your number is 42. <end>"
+}

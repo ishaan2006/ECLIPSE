@@ -1,0 +1,8 @@
+{
+  "experiment_id": "D002",
+  "arm_id": "arm_baseline",
+  "seed": 42,
+  "attempt": 1,
+  "num_examples": 24,
+  "decode_mode": "int8_numbers_whole_keep929"
+}

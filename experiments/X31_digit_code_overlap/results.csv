@@ -1,0 +1,7 @@
+metric,value
+layer_0_digit_code_jaccard,0.4452452023262315
+layer_1_digit_code_jaccard,1.0
+layer_2_digit_code_jaccard,1.0
+layer_3_digit_code_jaccard,1.0
+layer_4_digit_code_jaccard,1.0
+layer_5_digit_code_jaccard,1.0

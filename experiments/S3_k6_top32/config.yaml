@@ -1,0 +1,50 @@
+max_iterations: 5
+checkpoint_interval: 2
+checkpoint_on_improvement: true
+language: c
+file_suffix: .c
+diff_based_evolution: true
+full_rewrite_probability: 0.25
+enforce_evolve_blocks: true
+max_code_length: 20000
+
+llm:
+  temperature: 0.7
+  max_tokens: 16000
+  timeout: 300
+  retries: 2
+  provider: claude_code
+  models:
+  - name: sonnet
+    weight: 1.0
+    max_tokens: 16000
+    max_budget_usd: 1.0
+
+prompt:
+  include_artifacts: true
+  max_artifact_bytes: 20480
+  num_top_programs: 3
+  num_diverse_programs: 2
+  system_message: |
+    You are an expert eZ80 C optimization engineer working on ECLIPSE (TI-84 Plus CE Python, `ez80-clang -Wall -Wextra -Oz`, 24-bit `int` = 3 bytes, 32-bit `long` = 4 bytes).
+
+    Your goal is to minimize 32,768 Hz timer ticks (`k6_ticks`) for 6 calls to `select_top32(vals, out_indices)` over 256 `uint8_t` values, while remaining 100% BIT-EXACT (`k6_mism == 0` against the reference, with ties broken toward the lowest index).
+
+    ### Why the Seed is Slow (10,154 ticks = ~310 ms per token!)
+    - The seed runs an O(32 * 256) selection sort (`idx[256]`) on every call.
+    - A **256-bin `uint8_t` histogram** (`uint8_t hist[256]` — note counts fit in `uint8_t` unless all 256 equal one value, so `uint16_t hist[256]` or `uint8_t` with `0` check / `memset(hist, 0, 256)`!) finds the exact threshold `thresh` in O(256) from bin 255 down to 0, then does a single O(256) scan to collect `vals[i] > thresh` and `vals[i] == thresh` (lowest indices first)!
+    - Fast path for saturated `255`s (`hist[255] >= 32` -> just scan for the first 32 occurrences of `255`!), pointer-walked `memset`, unrolled loops, or inline eZ80 assembly can make this dramatically faster!
+
+database:
+  population_size: 20
+  archive_size: 10
+  num_islands: 2
+  elite_selection_ratio: 0.2
+  exploitation_ratio: 0.7
+  similarity_threshold: 0.99
+
+evaluator:
+  timeout: 120
+  cascade_evaluation: false
+  parallel_evaluations: 1
+  enable_artifacts: true

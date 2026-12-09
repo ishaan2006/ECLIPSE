@@ -1,0 +1,17 @@
+experiment_id,variant_name,metric_name,metric_unit,value,measurement_source,repetitions,median,min,max,iqr,git_commit,timestamp_utc
+E009,h1_256_16_10,predicted_cycles_per_inference,cycles,2733226,model,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h1_256_16_10,measured_cycles_per_inference_median,cycles,2757155,CEmu-standin-rom,31,2757155,2757155,2757155,,daae389,2026-11-10T17:39:24Z
+E009,h1_256_16_10,prediction_error_percent,percent,-0.868,derived,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h2_256_32_10,predicted_cycles_per_inference,cycles,5436033,model,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h2_256_32_10,measured_cycles_per_inference_median,cycles,5506412,CEmu-standin-rom,31,5506412,5506412,5506412,,daae389,2026-11-10T17:39:24Z
+E009,h2_256_32_10,prediction_error_percent,percent,-1.278,derived,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h3_256_40_40_10,predicted_cycles_per_inference,cycles,7906910,model,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h3_256_40_40_10,measured_cycles_per_inference_median,cycles,7985829,CEmu-standin-rom,31,7985829,7985829,7985829,,daae389,2026-11-10T17:39:24Z
+E009,h3_256_40_40_10,prediction_error_percent,percent,-0.988,derived,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h4_256_48_24_10,predicted_cycles_per_inference,cycles,8780590,model,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h4_256_48_24_10,measured_cycles_per_inference_median,cycles,8886268,CEmu-standin-rom,31,8886268,8886268,8886268,,daae389,2026-11-10T17:39:24Z
+E009,h4_256_48_24_10,prediction_error_percent,percent,-1.189,derived,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h5_256_64_32_10,predicted_cycles_per_inference,cycles,12016608,model,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,h5_256_64_32_10,measured_cycles_per_inference_median,cycles,12167510,CEmu-standin-rom,31,12167510,12167510,12167510,,daae389,2026-11-10T17:39:24Z
+E009,h5_256_64_32_10,prediction_error_percent,percent,-1.24,derived,0,,,,,daae389,2026-11-10T17:39:24Z
+E009,all_held_out,mean_absolute_percentage_error,percent,1.113,derived,0,,,,,daae389,2026-11-10T17:39:24Z

@@ -1,0 +1,13 @@
+metric,value
+layer_0_unique_code_patterns,1823
+layer_0_code_entropy_bits,9.609318543022539
+layer_1_unique_code_patterns,3867
+layer_1_code_entropy_bits,11.293799075884431
+layer_2_unique_code_patterns,4120
+layer_2_code_entropy_bits,11.424276103549335
+layer_3_unique_code_patterns,4282
+layer_3_code_entropy_bits,11.503300245825434
+layer_4_unique_code_patterns,4300
+layer_4_code_entropy_bits,11.510974480974378
+layer_5_unique_code_patterns,4302
+layer_5_code_entropy_bits,11.511766560182298

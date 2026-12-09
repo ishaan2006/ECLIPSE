@@ -1,0 +1,80 @@
+{
+  "activation_rule_survives": false,
+  "decode": "shipped_unconstrained_greedy",
+  "fail": 57,
+  "label": "[host]",
+  "o1_reply_identical": 133,
+  "pass": 76,
+  "per_layer": [
+    {
+      "act_diff": 0.0,
+      "act_diff_shuffle_max": 0.0,
+      "act_exceeds": false,
+      "act_rate_fail": 0.125,
+      "act_rate_pass": 0.125,
+      "layer": 0,
+      "tv_exceeds": false,
+      "tv_pass_vs_fail": 0.018036736883032964,
+      "tv_shuffle_max": 0.024007124306337557
+    },
+    {
+      "act_diff": 0.0,
+      "act_diff_shuffle_max": 0.0,
+      "act_exceeds": false,
+      "act_rate_fail": 0.125,
+      "act_rate_pass": 0.125,
+      "layer": 1,
+      "tv_exceeds": false,
+      "tv_pass_vs_fail": 0.01719296024731745,
+      "tv_shuffle_max": 0.025311997951058235
+    },
+    {
+      "act_diff": 0.0,
+      "act_diff_shuffle_max": 0.0,
+      "act_exceeds": false,
+      "act_rate_fail": 0.125,
+      "act_rate_pass": 0.125,
+      "layer": 2,
+      "tv_exceeds": true,
+      "tv_pass_vs_fail": 0.053738054231090106,
+      "tv_shuffle_max": 0.041933667971254814
+    },
+    {
+      "act_diff": 0.0,
+      "act_diff_shuffle_max": 0.0,
+      "act_exceeds": false,
+      "act_rate_fail": 0.125,
+      "act_rate_pass": 0.125,
+      "layer": 3,
+      "tv_exceeds": true,
+      "tv_pass_vs_fail": 0.052254028958084175,
+      "tv_shuffle_max": 0.03179902002633615
+    },
+    {
+      "act_diff": 0.0,
+      "act_diff_shuffle_max": 0.0,
+      "act_exceeds": false,
+      "act_rate_fail": 0.125,
+      "act_rate_pass": 0.125,
+      "layer": 4,
+      "tv_exceeds": false,
+      "tv_pass_vs_fail": 0.02368491644961511,
+      "tv_shuffle_max": 0.03923096126930907
+    },
+    {
+      "act_diff": 0.0,
+      "act_diff_shuffle_max": 0.0,
+      "act_exceeds": false,
+      "act_rate_fail": 0.125,
+      "act_rate_pass": 0.125,
+      "layer": 5,
+      "tv_exceeds": true,
+      "tv_pass_vs_fail": 0.049290896079999966,
+      "tv_shuffle_max": 0.024097984116157677
+    }
+  ],
+  "routing_hypothesis_survives": true,
+  "rows": 133,
+  "silent_fail": 21,
+  "silent_pass": 20
+}

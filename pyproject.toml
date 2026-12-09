@@ -1,0 +1,11 @@
+[tool.ruff]
+exclude = ["CEdev", "arTIfiCE_v3_CE", "third_party", ".venv", "build", ".claude", "experiments", ".stage3-kernel-oe", "*.ipynb"]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "reference"]
+norecursedirs = ["CEdev", "arTIfiCE_v3_CE", "third_party", ".venv", "build", ".claude", "experiments", ".stage3-kernel-oe"]
+markers = [
+    "emulator: runs calculator programs in headless CEmu (slow; needs cemu-headless and a built program)",
+    "browser: drives the FFN Observatory viewer in headless Chromium via Playwright (run with make -C tests browser)",
+]

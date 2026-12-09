@@ -1,0 +1,25 @@
+{
+  "cemu_status_line": "OK status device=0 revision=2 python=0 run-rate=1000",
+  "emulated_milliseconds_at_finish": 5000,
+  "emulated_milliseconds_at_launch": 4000,
+  "entries": {
+    "boot_build": 14,
+    "boot_major": 5,
+    "boot_minor": 1,
+    "boot_revision": 5,
+    "free_arc_bytes": 2751866,
+    "free_ram_bytes": 150478,
+    "hw_type": 0,
+    "hw_type2": 9,
+    "hw_version": 7,
+    "language": 265,
+    "os_build": 37,
+    "os_major": 5,
+    "os_minor": 3,
+    "os_revision": 0
+  },
+  "measurement_source": "CEmu-standin-rom",
+  "rom_label": "CEmu-standin-rom",
+  "rom_sha256": "ef2ef036b2adc67560c555208cf642763dd346b57242cd233df8399bdaee4b70",
+  "run_status": "COMPLETE"
+}

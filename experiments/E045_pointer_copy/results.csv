@@ -1,0 +1,4 @@
+arm,selection_correct_rows,paired_b,paired_c,sign_test_p,syntax_valid_rows,selection_bot_loss,wrong_digit_positions,digit_positions,n,label
+baseline,76,0,0,1.0,129,0.30389381316436864,61,708,133,[host]
+control_uniform,74,3,5,1.0,129,0.30358447833808677,58,708,133,[host]
+pointer,84,13,5,0.048126220703125,128,0.28937948249274736,38,708,133,[host]

@@ -1,0 +1,8 @@
+metric,value,label
+qat_correct,110,[host]
+integer_correct,107,[host-int]
+signed_gap_rows,3,[host-int]
+qat_only_correct,4,[host-int]
+integer_only_correct,1,[host-int]
+rows_with_differing_generated_tokens,27,[host-int]
+token_positions_differing_total,431,[host-int]

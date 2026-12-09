@@ -1,0 +1,4 @@
+experiment,operation,unit,n,median,minimum,maximum,source,rom_label,comparison
+E034,baseline_multiply_128_shift_8_for_256_outputs_x8,Timer2_CPU_cycles,31,5387845,5387830,5387845,CEmu-standin-rom,CEmu-standin-rom,S2MIX-style multiply-then-shift source shape
+E034,direct_power_of_two_shift_for_256_outputs_x8,Timer2_CPU_cycles,31,8762381,8762381,8762381,CEmu-standin-rom,CEmu-standin-rom,nearest ties-away signed24 helper
+E034,shift_to_baseline_ratio,ratio,31,1.6259,1.6259,1.6259,derived from CEmu medians,CEmu-standin-rom,ratio above 0.90 falsifies 10 percent speedup hypothesis

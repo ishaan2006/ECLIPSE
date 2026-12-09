@@ -1,0 +1,9 @@
+matrix MACs per token: 3932160
+archive budget bytes: 3145728
+fixed LUT archive bytes: 1341952
+fixed INT8 archive bytes: 4255744 (fits: False)
+best feasible mix archive bytes: 3139328
+INT8 matrices in mix: 28 of 42
+INT8 MAC share in mix: 0.6167
+cycle ratio mix / fixed LUT (ESTIMATE): 0.5035
+INT8 choice per matrix type (count over 6 layers): {'w1': 4, 'w2': 3, 'w3': 3, 'wk': 4, 'wo': 5, 'wq': 5, 'wv': 4}

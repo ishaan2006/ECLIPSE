@@ -1,0 +1,1422 @@
+{
+  "schema": "ffn-observatory-swarm-v1",
+  "execution_note": "Swarm run run_c43842bbdc94 (leader). Wave 1: six read-only reconciliation workers (FFN-AUDIT-A1..A6).",
+  "worktree": {
+    "path": ".worktrees/ffn-observatory",
+    "branch": "task/FFN-observatory",
+    "base": "b3a1a1d"
+  },
+  "owned_paths": {
+    "coordinator_shared": [
+      "agent_state/ffn_observatory/",
+      "tools/ffn_observatory/__init__.py",
+      "tools/ffn_observatory/__main__.py",
+      "tools/ffn_observatory/identity.py",
+      "tools/ffn_observatory/context.py",
+      "tools/ffn_observatory/session.py"
+    ],
+    "A_core_measurement": [
+      "tools/ffn_observatory/aggregate.py",
+      "tools/ffn_observatory/adapters/stage3_sequence.py",
+      "train/stage3_model.py"
+    ],
+    "B_persistence_execution": [
+      "tools/ffn_observatory/storage.py",
+      "tools/ffn_observatory/runner.py",
+      "tools/ffn_observatory/export.py"
+    ],
+    "C_governance": [
+      "tools/ffn_observatory/research/gates.py",
+      "tools/ffn_observatory/research/hypotheses.py"
+    ],
+    "D_frontend": [],
+    "E_research_analysis": [],
+    "F_training_workflows": [],
+    "G_integer_emulator": [],
+    "H_verification": [
+      "tests/test_ffn_observatory_*.py"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "FFN-F01",
+      "owner": "coordinator/A",
+      "requirement_ids": [
+        "F01"
+      ],
+      "depends_on": [],
+      "status": "verified",
+      "evidence": [
+        "tests/test_ffn_observatory_fixture.py::test_bank_identifiers_are_canonical",
+        "tests/test_ffn_observatory_stage3.py::test_build_topology_rejects_missing_keys_and_bad_anchor_width"
+      ]
+    },
+    {
+      "task_id": "FFN-F02",
+      "owner": "coordinator",
+      "requirement_ids": [
+        "F02"
+      ],
+      "depends_on": [
+        "FFN-F01"
+      ],
+      "status": "verified",
+      "evidence": [
+        "tests/test_ffn_observatory_fixture.py",
+        "tests/test_ffn_observatory_stage3.py"
+      ],
+      "remaining": [],
+      "orca_task_id": "task_0f9b28dc9a11",
+      "dispatch_id": "ctx_4c096cc04be0",
+      "branch": "ffn-f02-scopes"
+    },
+    {
+      "task_id": "FFN-F03",
+      "owner": "A",
+      "requirement_ids": [
+        "F03"
+      ],
+      "depends_on": [
+        "FFN-F02"
+      ],
+      "status": "verified",
+      "evidence": [
+        "tests/test_ffn_observatory_fixture.py",
+        "tests/test_ffn_observatory_reducer_and_storage.py"
+      ],
+      "remaining": [],
+      "orca_task_id": "task_f8ebf355b11d",
+      "dispatch_id": "ctx_fdcc50b22953",
+      "branch": "ffn-f03-counters"
+    },
+    {
+      "task_id": "FFN-F04",
+      "owner": "A",
+      "requirement_ids": [
+        "F04"
+      ],
+      "depends_on": [
+        "FFN-F03"
+      ],
+      "status": "verified",
+      "evidence": [
+        "tests/test_ffn_observatory_stage3.py"
+      ],
+      "remaining": [],
+      "orca_task_id": "task_281e24fae715",
+      "dispatch_id": "ctx_c7f6da7903c6",
+      "branch": "ffn-f04-instrumentation"
+    },
+    {
+      "task_id": "FFN-F06",
+      "owner": "B",
+      "requirement_ids": [
+        "F06"
+      ],
+      "depends_on": [
+        "FFN-F03"
+      ],
+      "status": "verified",
+      "evidence": [
+        "tests/test_ffn_observatory_reducer_and_storage.py",
+        "tests/test_ffn_observatory_failure_recovery.py"
+      ],
+      "remaining": [],
+      "orca_task_id": "task_4a828fd795bd",
+      "dispatch_id": "ctx_e460f73614ad",
+      "branch": "ffn-f06-parquet"
+    },
+    {
+      "task_id": "FFN-F07",
+      "owner": "B",
+      "requirement_ids": [
+        "F07"
+      ],
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F04"
+      ],
+      "status": "verified",
+      "evidence": [
+        "tests/test_ffn_observatory_cli.py"
+      ],
+      "remaining": [],
+      "orca_task_id": "task_1945cbe1cc8c",
+      "dispatch_id": "ctx_093661de3b21",
+      "branch": "ffn-f07-cli"
+    },
+    {
+      "task_id": "FFN-R46",
+      "owner": "C",
+      "requirement_ids": [
+        "R46"
+      ],
+      "depends_on": [],
+      "status": "implemented_unverified",
+      "evidence": [
+        "tests/test_ffn_observatory_research_governance.py"
+      ],
+      "remaining": [
+        "CLI or evaluator entry point"
+      ]
+    },
+    {
+      "task_id": "FFN-R48",
+      "owner": "C",
+      "requirement_ids": [
+        "R48"
+      ],
+      "depends_on": [],
+      "status": "implemented_unverified",
+      "evidence": [
+        "tests/test_ffn_observatory_research_governance.py"
+      ],
+      "remaining": [
+        "wire into an experiment command"
+      ]
+    },
+    {
+      "task_id": "FFN-F08",
+      "owner": "D",
+      "requirement_ids": [
+        "F08"
+      ],
+      "depends_on": [
+        "FFN-F07"
+      ],
+      "status": "verified",
+      "orca_task_id": "task_405aa6a02d54",
+      "dispatch_id": "ctx_35e11d3e0e99",
+      "branch": "ffn-f08-api",
+      "evidence": [
+        "tests/test_ffn_observatory_server.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-F09",
+      "owner": "D",
+      "requirement_ids": [
+        "F09"
+      ],
+      "depends_on": [
+        "FFN-F08"
+      ],
+      "status": "verified",
+      "orca_task_id": "task_a346f83f4189",
+      "dispatch_id": "ctx_f82a808bed51",
+      "branch": "ffn-f09-3d",
+      "evidence": [
+        "tests/test_ffn_observatory_viewer.py",
+        "tests/test_ffn_observatory_server.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-F10",
+      "owner": "D",
+      "requirement_ids": [
+        "F10"
+      ],
+      "depends_on": [
+        "FFN-F08"
+      ],
+      "status": "verified",
+      "orca_task_id": "task_20942c062a4c",
+      "dispatch_id": "ctx_3828fe5aafa4",
+      "branch": "ffn-f10-2d",
+      "evidence": [
+        "tests/test_ffn_observatory_viewer.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-F05",
+      "owner": "G",
+      "requirement_ids": [
+        "F05"
+      ],
+      "depends_on": [
+        "FFN-F04"
+      ],
+      "status": "not_started"
+    },
+    {
+      "task_id": "FFN-R03",
+      "owner": "C",
+      "requirement_ids": [
+        "R03"
+      ],
+      "depends_on": [
+        "FFN-F07"
+      ],
+      "status": "verified",
+      "orca_task_id": "task_9ca3ef314a68",
+      "dispatch_id": "ctx_09a0a69c077b",
+      "branch": "ffn-r03-positions",
+      "evidence": [
+        "tests/test_s3_observatory_positions.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-R47-R52",
+      "owner": "C",
+      "requirement_ids": [
+        "R47",
+        "R52",
+        "R51"
+      ],
+      "depends_on": [
+        "FFN-R48"
+      ],
+      "status": "verified",
+      "note": "requires a protected-access design review before real split registration",
+      "orca_task_id": "task_432862d4f0d1",
+      "dispatch_id": "ctx_aac9d2bf1b9d",
+      "branch": "ffn-r47-broker",
+      "evidence": [
+        "tests/test_s3_observatory_eval_ledger.py",
+        "tests/test_s3_observatory_split_access.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I01",
+      "requirement_ids": [
+        "I01"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_73c64a157064",
+      "dispatch_id": "ctx_1502b2c84b79",
+      "branch": "ffn-i01-playback",
+      "evidence": [
+        "tests/test_ffn_observatory_playback.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I02",
+      "requirement_ids": [
+        "I02"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_24b8c06dafef",
+      "dispatch_id": "ctx_3997861aaa0c",
+      "branch": "ffn-i02-alignment",
+      "evidence": [
+        "tests/test_ffn_observatory_prompt_alignment.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I03",
+      "requirement_ids": [
+        "I03"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_256029298f90",
+      "dispatch_id": "ctx_95df1b4c22af",
+      "branch": "ffn-i03-pipeline",
+      "evidence": [
+        "tests/test_ffn_observatory_pipeline.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I04",
+      "requirement_ids": [
+        "I04"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "branch": "ffn-i04-health",
+      "evidence": [
+        "tests/test_ffn_observatory_health.py"
+      ]
+    },
+    {
+      "task_id": "FFN-I05",
+      "requirement_ids": [
+        "I05"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_ae4e1a8f3e92",
+      "dispatch_id": "ctx_8ecb4cbbc91c",
+      "branch": "ffn-i05-compare",
+      "evidence": [
+        "tests/test_ffn_observatory_compare.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I06",
+      "requirement_ids": [
+        "I06"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_5b2cf2b91681",
+      "dispatch_id": "ctx_292c8321e5e3",
+      "branch": "ffn-i06-ablation",
+      "evidence": [
+        "tests/test_ffn_observatory_ablation.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I07",
+      "requirement_ids": [
+        "I07"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_ea565b4b72f6",
+      "dispatch_id": "ctx_40753feca950",
+      "branch": "ffn-i07-coactivation",
+      "evidence": [
+        "tests/test_ffn_observatory_coactivation.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-I08",
+      "requirement_ids": [
+        "I08"
+      ],
+      "status": "verified",
+      "depends_on": [
+        "FFN-F06",
+        "FFN-F08"
+      ],
+      "orca_task_id": "task_c0a62041ef53",
+      "dispatch_id": "ctx_c4b56492f33c",
+      "branch": "ffn-i08-bundle",
+      "evidence": [
+        "tests/test_ffn_observatory_bundle.py"
+      ],
+      "remaining": []
+    },
+    {
+      "task_id": "FFN-E-remaining-R",
+      "owner": "E/F/G",
+      "requirement_ids": [
+        "R01-R125 except R46, R48"
+      ],
+      "depends_on": [
+        "FFN-R03",
+        "FFN-R47-R52"
+      ],
+      "status": "not_started"
+    },
+    {
+      "task_id": "FFN-AUDIT-A1",
+      "orca_task_id": "task_16eaed6f682a",
+      "dispatch_id": "ctx_aefce543e20d",
+      "owner": "leader/audit-readonly",
+      "requirement_ids": "F01-F12, I01-I08",
+      "depends_on": [],
+      "status": "completed",
+      "branch": null,
+      "note": "read-only reconciliation complete; applied to FEATURES.json"
+    },
+    {
+      "task_id": "FFN-AUDIT-A2",
+      "orca_task_id": "task_1cb5e7f038d8",
+      "dispatch_id": "ctx_94ae692a513e",
+      "owner": "leader/audit-readonly",
+      "requirement_ids": "R01-R25",
+      "depends_on": [],
+      "status": "completed",
+      "branch": null,
+      "note": "read-only reconciliation complete; applied to FEATURES.json"
+    },
+    {
+      "task_id": "FFN-AUDIT-A3",
+      "orca_task_id": "task_3140b1991e1a",
+      "dispatch_id": "ctx_d334c9a5bb8d",
+      "owner": "leader/audit-readonly",
+      "requirement_ids": "R26-R50",
+      "depends_on": [],
+      "status": "completed",
+      "branch": null,
+      "note": "read-only reconciliation complete; applied to FEATURES.json"
+    },
+    {
+      "task_id": "FFN-AUDIT-A4",
+      "orca_task_id": "task_7570e855f33d",
+      "dispatch_id": "ctx_5ceee97c29b0",
+      "owner": "leader/audit-readonly",
+      "requirement_ids": "R51-R75",
+      "depends_on": [],
+      "status": "completed",
+      "branch": null,
+      "note": "read-only reconciliation complete; applied to FEATURES.json"
+    },
+    {
+      "task_id": "FFN-AUDIT-A5",
+      "orca_task_id": "task_00c42ced9e51",
+      "dispatch_id": "ctx_01af1e680e30",
+      "owner": "leader/audit-readonly",
+      "requirement_ids": "R76-R100",
+      "depends_on": [],
+      "status": "completed",
+      "branch": null,
+      "note": "read-only reconciliation complete; applied to FEATURES.json"
+    },
+    {
+      "task_id": "FFN-AUDIT-A6",
+      "orca_task_id": "task_6023020d5ec7",
+      "dispatch_id": "ctx_515ba58120ba",
+      "owner": "leader/audit-readonly",
+      "requirement_ids": "R101-R125",
+      "depends_on": [],
+      "status": "completed",
+      "branch": null,
+      "note": "read-only reconciliation complete; applied to FEATURES.json"
+    },
+    {
+      "task_id": "FFX-TP1",
+      "orca_task_id": "task_8f4cbc5f2758",
+      "title": "Ledger truth pass slice 1",
+      "requirement_ids": "F11 F12 R04-R16 + spot",
+      "depends_on": [],
+      "owned_paths": null,
+      "dispatch_id": "ctx_cbda312a3845",
+      "agent": "claude",
+      "branch": null,
+      "status": "completed",
+      "note": "read-only truth pass"
+    },
+    {
+      "task_id": "FFX-TP2",
+      "orca_task_id": "task_35319c3afcfb",
+      "title": "Ledger truth pass slice 2",
+      "requirement_ids": "R17-R31 + spot",
+      "depends_on": [],
+      "owned_paths": null,
+      "dispatch_id": "ctx_5143ce538e5f",
+      "agent": "claude",
+      "branch": null,
+      "status": "completed",
+      "note": "read-only truth pass"
+    },
+    {
+      "task_id": "FFX-TP3",
+      "orca_task_id": "task_c9a0a655d90f",
+      "title": "Ledger truth pass slice 3",
+      "requirement_ids": "R34-R62 + spot",
+      "depends_on": [],
+      "owned_paths": null,
+      "dispatch_id": "ctx_21b6612d7f09",
+      "agent": "claude",
+      "branch": null,
+      "status": "completed",
+      "note": "read-only truth pass"
+    },
+    {
+      "task_id": "FFX-TP4",
+      "orca_task_id": "task_c187c4bf8f26",
+      "title": "Ledger truth pass slice 4",
+      "requirement_ids": "R64-R107 + spot",
+      "depends_on": [],
+      "owned_paths": null,
+      "dispatch_id": "ctx_8184fe3143bb",
+      "agent": "claude",
+      "branch": null,
+      "status": "completed",
+      "note": "read-only truth pass"
+    },
+    {
+      "task_id": "FFX-TP5",
+      "orca_task_id": "task_0cdd642344d4",
+      "title": "Ledger truth pass slice 5",
+      "requirement_ids": "R108-R124 + spot",
+      "depends_on": [],
+      "owned_paths": null,
+      "dispatch_id": "ctx_f6005d5ea47d",
+      "agent": "claude",
+      "branch": null,
+      "status": "completed",
+      "note": "read-only truth pass"
+    },
+    {
+      "task_id": "FFX-F11B",
+      "orca_task_id": "task_4bf7aa0bb950",
+      "title": "F11 real-browser viewer tests + API/DB numeric agreement",
+      "requirement_ids": "F11",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/viewer/** (fixes only), tools/ffn_observatory/server/** (fixes only), new tests/test_ffn_observatory_browser*.py, tests/test_ffn_observatory_api_db_agreement.py, pyproject.toml [tool.pytest.ini_options] markers only, tests/Makefile (add targets only; do not change `fast` semantics), new tools/ffn_observatory/viewer/package.json + lockfile if you add a JS type-check, requirements-observatory.txt, docs/ffn_observatory/specs/F11_browser_tests.md",
+      "dispatch_id": "ctx_9c190296acd2",
+      "agent": "claude",
+      "branch": "ffx-f11-browser",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-F11M",
+      "orca_task_id": "task_a3aa07f48c53",
+      "title": "F11 measurements: memory bound, trace disk use, overhead [host]",
+      "requirement_ids": "F11",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/validate_trained_checkpoint.py, new tools/ffn_observatory/measure_resources.py, new tests/test_ffn_observatory_resources.py, docs/ffn_observatory/specs/F11_measurements.md",
+      "dispatch_id": "ctx_537d67f5c186",
+      "agent": "claude",
+      "branch": "ffx-f11-measure",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-F12",
+      "orca_task_id": "task_cfb20ffbb1c4",
+      "title": "F12 QUICKSTART end-to-end automated test + troubleshooting docs",
+      "requirement_ids": "F12",
+      "depends_on": [],
+      "owned_paths": "docs/ffn_observatory/QUICKSTART.md, new docs/ffn_observatory/TROUBLESHOOTING.md, docs/ffn_observatory/specs/** (new files), tools/ffn_observatory/__main__.py (only if a documented step needs a small CLI fix or a `demo-fixture` style command), new tests/test_ffn_observatory_quickstart.py, new tools/ffn_observatory/quickstart_fixture.py (if needed)",
+      "dispatch_id": "ctx_54802497cc40",
+      "agent": "claude",
+      "branch": "ffx-f12-quickstart",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-STATS",
+      "orca_task_id": "task_bcc1d8364361",
+      "title": "R116 R117 R120 statistics: paired bootstrap CIs, power, effect sizes",
+      "requirement_ids": "R116 R117 R120",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/noise_floor.py (reuse/refactor only), new tools/ffn_observatory/research/statistics.py (+ cli), new tests/test_ffn_research_statistics.py, docs/ffn_observatory/specs/R116_R117_R120_statistics.md",
+      "dispatch_id": "ctx_f4e11169bbc5",
+      "agent": "claude",
+      "branch": "ffx-stats",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-CRASH",
+      "orca_task_id": "task_a6b1e1cf803b",
+      "title": "R107 crash signature aggregator + R108 log compressor",
+      "requirement_ids": "R107 R108",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/evaluator_fuzzer.py (only to expose hooks), new tools/ffn_observatory/research/crash_signatures.py, new tools/ffn_observatory/research/log_compressor.py, new tests/test_ffn_research_crash_logs.py, docs/ffn_observatory/specs/R107_R108.md",
+      "dispatch_id": "ctx_56ac5e0ee594",
+      "agent": "claude",
+      "branch": "ffx-crash-logs",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-PAIRS",
+      "orca_task_id": "task_0fd8353437cf",
+      "title": "R05 minimal-pair generator + R07 paraphrase sweep",
+      "requirement_ids": "R05 R07",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/neighborhood.py, new tools/ffn_observatory/research/minimal_pairs.py, new tools/ffn_observatory/research/paraphrase_sweep.py, new tests/test_ffn_research_minimal_pairs.py, new tests/test_ffn_research_paraphrase.py, docs/ffn_observatory/specs/R05_R07.md",
+      "dispatch_id": "ctx_17deb8f36a89",
+      "agent": "claude",
+      "branch": "ffx-pairs-paraphrase",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-DECODE",
+      "orca_task_id": "task_15d66a53ca09",
+      "title": "R27 decode-mode axis: three-mode runner + per-token origin ledger",
+      "requirement_ids": "R27",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/decode_modes.py (+ cli), new tests/test_ffn_research_decode_modes.py, docs/ffn_observatory/specs/R27_decode_modes.md (reuse tokenization_parity.py, train/stage3_runtime_injection.py by import; edit them only if a bug is found, and say so)",
+      "dispatch_id": "ctx_292a8cafd2bb",
+      "agent": "claude",
+      "branch": "ffx-decode-modes",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-PROBES",
+      "orca_task_id": "task_b5b4ef0666ea",
+      "title": "R18 linear probes: representation adapter, dataset hashes, learning curves",
+      "requirement_ids": "R18",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/linear_probe.py, new tools/ffn_observatory/research/probe_features.py, new tests/test_ffn_research_probe_features.py, docs/ffn_observatory/specs/R18_linear_probes.md",
+      "dispatch_id": "ctx_6ecd8637562d",
+      "agent": "claude",
+      "branch": "ffx-probes",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-LOSSPREV",
+      "orca_task_id": "task_da558d4cecd7",
+      "title": "R37 error-gated loss preview (read-only)",
+      "requirement_ids": "R37",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/error_gated_loss_preview.py (+ cli), new tests/test_ffn_research_error_gated_loss.py, docs/ffn_observatory/specs/R37.md (import train/e040a_objectives.py and loss_mask_view.py; do not change trainer behaviour)",
+      "dispatch_id": "ctx_00c01c9fefac",
+      "agent": "claude",
+      "branch": "ffx-loss-preview",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-KCYC",
+      "orca_task_id": "task_b3266567ea4a",
+      "title": "R44 kernel cycle estimate: revisioned estimator interface + unknown kernels",
+      "requirement_ids": "R44",
+      "depends_on": [],
+      "owned_paths": "compiler/estimate_kernel_cycles.py (additive only), new tools/ffn_observatory/research/kernel_cycles.py (+cli), new tests/test_ffn_research_kernel_cycles.py, docs/ffn_observatory/specs/R44.md",
+      "dispatch_id": "ctx_1c62b943fba8",
+      "agent": "claude",
+      "branch": "ffx-kernel-cycles",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-MIGR",
+      "orca_task_id": "task_83a2968bdbd2",
+      "title": "R60 class migration view + R73 ambiguity flagger",
+      "requirement_ids": "R60 R73",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/class_migration.py, new tools/ffn_observatory/research/ambiguity_flagger.py, new tests/test_ffn_research_migration_ambiguity.py, docs/ffn_observatory/specs/R60_R73.md (reuse classify.py, copy_alignment.py, constrained_decoding.py by import)",
+      "dispatch_id": "ctx_9c8d01b456b1",
+      "agent": "codex",
+      "branch": "ffx-migration-ambiguity",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-BANDIT",
+      "orca_task_id": "task_2e658eb2e9df",
+      "title": "R103 strategy arm bandit dashboard (service + report)",
+      "requirement_ids": "R103",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/bandit_dashboard.py (+cli), new tests/test_ffn_research_bandit_dashboard.py, docs/ffn_observatory/specs/R103.md (reuse recipe_archive.py PUCT by import)",
+      "dispatch_id": "ctx_d5447c017e17",
+      "agent": "codex",
+      "branch": "ffx-bandit",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-ERRCURVE",
+      "orca_task_id": "task_aff9fc32bc81",
+      "title": "R04 error curves + R06 operator confusion matrix",
+      "requirement_ids": "R04 R06",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/error_curves.py, new tools/ffn_observatory/research/operator_confusion.py, new tests/test_ffn_research_error_curves.py, docs/ffn_observatory/specs/R04_R06.md",
+      "dispatch_id": "ctx_178d0faf70a4",
+      "agent": "codex",
+      "branch": "ffx-error-curves",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-LEAKMIX",
+      "orca_task_id": "task_328f19dbd93a",
+      "title": "R09 split leak checker + R34 data mixture explorer",
+      "requirement_ids": "R09 R34",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/split_leak_checker.py, new tools/ffn_observatory/research/data_mixture.py, new tests/test_ffn_research_leak_mixture.py, docs/ffn_observatory/specs/R09_R34.md",
+      "dispatch_id": "ctx_19b99b150e42",
+      "agent": "codex",
+      "branch": "ffx-leak-mixture",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-ROUTER",
+      "orca_task_id": "task_315a780ac8dd",
+      "title": "R22 router on errors",
+      "requirement_ids": "R22",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/router_on_errors.py, new tests/test_ffn_research_router_errors.py, docs/ffn_observatory/specs/R22.md",
+      "dispatch_id": "ctx_c523ec3b1735",
+      "agent": "codex",
+      "branch": "ffx-router-errors",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-POINTER",
+      "orca_task_id": "task_27ea4c4c749b",
+      "title": "R64 pointer-hit curves",
+      "requirement_ids": "R64",
+      "depends_on": [
+        "FFX-STATS"
+      ],
+      "owned_paths": "tools/ffn_observatory/research/attention_view.py (validation fix), new tools/ffn_observatory/research/pointer_hit_curves.py, new tests/test_ffn_research_pointer_curves.py, docs/ffn_observatory/specs/R64.md",
+      "dispatch_id": "ctx_6d05a288a7d1",
+      "agent": "codex",
+      "branch": "ffx-pointer-curves",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-DMATRIX",
+      "orca_task_id": "task_8f2b751e17d8",
+      "title": "R97 decode-mode consistency matrix",
+      "requirement_ids": "R97",
+      "depends_on": [
+        "FFX-DECODE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/decode_mode_matrix.py, new tests/test_ffn_research_decode_matrix.py, docs/ffn_observatory/specs/R97.md",
+      "dispatch_id": "ctx_6d2990566b7a",
+      "agent": "codex",
+      "branch": "ffx-decode-matrix",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-CSTEP",
+      "orca_task_id": "task_ca6fe1140509",
+      "title": "R62 constrained step cost estimate",
+      "requirement_ids": "R62",
+      "depends_on": [
+        "FFX-KCYC"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/constrained_step_cost.py, new tests/test_ffn_research_cstep_cost.py, docs/ffn_observatory/specs/R62.md",
+      "dispatch_id": "ctx_38fb27005338",
+      "agent": "codex",
+      "branch": "ffx-cstep-cost",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-MICORE",
+      "orca_task_id": "task_81d52e85ed06",
+      "title": "R10 direct logit attribution + shared component capture layer",
+      "requirement_ids": "R10",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/component_capture.py (shared hook/capture layer; you own it), new tools/ffn_observatory/research/logit_attribution.py, new tests/test_ffn_research_component_capture.py, new tests/test_ffn_research_logit_attribution.py, docs/ffn_observatory/specs/R10_component_capture.md",
+      "dispatch_id": "ctx_9e798c4bf159",
+      "agent": "claude",
+      "branch": "ffx-mi-core",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-LENS",
+      "orca_task_id": "task_4f8d445bad60",
+      "title": "R11 logit lens",
+      "requirement_ids": "R11",
+      "depends_on": [
+        "FFX-MICORE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/logit_lens.py, new tests/test_ffn_research_logit_lens.py, docs/ffn_observatory/specs/R11.md",
+      "dispatch_id": "ctx_0ffbfaaf5819",
+      "agent": "codex",
+      "branch": "ffx-logit-lens",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-PATCH",
+      "orca_task_id": "task_dcdc174b00a6",
+      "title": "R12 activation patching + R13 head-level patching",
+      "requirement_ids": "R12 R13",
+      "depends_on": [
+        "FFX-MICORE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/activation_patching.py, new tests/test_ffn_research_patching.py, docs/ffn_observatory/specs/R12_R13.md",
+      "dispatch_id": "ctx_dd43f92c2651",
+      "agent": "codex",
+      "branch": "ffx-patching",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-KNOCK",
+      "orca_task_id": "task_aff29d3eb135",
+      "title": "R15 attention knockout",
+      "requirement_ids": "R15",
+      "depends_on": [
+        "FFX-MICORE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/attention_knockout.py, new tests/test_ffn_research_attention_knockout.py, docs/ffn_observatory/specs/R15.md",
+      "dispatch_id": "ctx_3f613e74e47c",
+      "agent": "codex",
+      "branch": "ffx-attn-knockout",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-RECUR",
+      "orca_task_id": "task_842732b0c762",
+      "title": "R16 copy operator inspector + R17 minGRU state inspector",
+      "requirement_ids": "R16 R17",
+      "depends_on": [
+        "FFX-MICORE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/copy_inspector.py, new tools/ffn_observatory/research/mingru_inspector.py, new tests/test_ffn_research_copy_mingru.py, docs/ffn_observatory/specs/R16_R17.md",
+      "dispatch_id": "ctx_952e52a713df",
+      "agent": "codex",
+      "branch": "ffx-copy-mingru",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-DIRS",
+      "orca_task_id": "task_b503f8822f04",
+      "title": "R19 direction finder + R20 steering sweep",
+      "requirement_ids": "R19 R20",
+      "depends_on": [
+        "FFX-MICORE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/directions.py, new tools/ffn_observatory/research/steering_sweep.py, new tests/test_ffn_research_directions.py, docs/ffn_observatory/specs/R19_R20.md",
+      "dispatch_id": "ctx_df3a96f5dd74",
+      "agent": "codex",
+      "branch": "ffx-directions",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-SAL",
+      "orca_task_id": "task_d82cf180a059",
+      "title": "R21 input saliency + R23 teacher vs student divergence",
+      "requirement_ids": "R21 R23",
+      "depends_on": [
+        "FFX-MICORE"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/saliency.py, new tools/ffn_observatory/research/teacher_student.py, new tests/test_ffn_research_saliency_kl.py, docs/ffn_observatory/specs/R21_R23.md",
+      "dispatch_id": "ctx_11d36e477300",
+      "agent": "codex",
+      "branch": "ffx-saliency-kl",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-CALIB",
+      "orca_task_id": "task_cb8fbaba228b",
+      "title": "R24 margin calibration + R31 retry rule simulator",
+      "requirement_ids": "R24 R31",
+      "depends_on": [
+        "FFX-STATS"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/calibration.py, new tools/ffn_observatory/research/retry_simulator.py, new tests/test_ffn_research_calibration.py, docs/ffn_observatory/specs/R24_R31.md",
+      "dispatch_id": "ctx_2e8180226a6a",
+      "agent": "codex",
+      "branch": "ffx-calibration",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-KNOBS",
+      "orca_task_id": "task_d46e41e29927",
+      "title": "R28 inference knob sweep",
+      "requirement_ids": "R28",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/knob_sweep.py, new tests/test_ffn_research_knob_sweep.py, docs/ffn_observatory/specs/R28.md",
+      "dispatch_id": "ctx_00a974c21ef0",
+      "agent": "codex",
+      "branch": "ffx-knob-sweep",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-EDITS",
+      "orca_task_id": "task_0637379ddabf",
+      "title": "R29 weight-edit preview + R30 edit sweep runner",
+      "requirement_ids": "R29 R30",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/weight_edit_preview.py, new tools/ffn_observatory/research/edit_sweep.py, new tests/test_ffn_research_weight_edits.py, docs/ffn_observatory/specs/R29_R30.md",
+      "dispatch_id": "ctx_a3c320150e34",
+      "agent": "codex",
+      "branch": "ffx-weight-edits",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-REUSE",
+      "orca_task_id": "task_ad80ddb84596",
+      "title": "R56 selection reuse counter",
+      "requirement_ids": "R56",
+      "depends_on": [
+        "FFX-KNOBS",
+        "FFX-EDITS"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/selection_reuse.py, new tests/test_ffn_research_selection_reuse.py, docs/ffn_observatory/specs/R56.md",
+      "dispatch_id": "ctx_f2abfb9af189",
+      "agent": "antigravity",
+      "branch": "ffx-selection-reuse",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIND",
+      "orca_task_id": "task_666bd45a9ba0",
+      "title": "R49 findings ledger + R106 dream-pass runner",
+      "requirement_ids": "R49 R106",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/findings.py, new tools/ffn_observatory/research/dream_pass.py, new tests/test_ffn_research_findings.py, docs/ffn_observatory/specs/R49_R106.md",
+      "dispatch_id": "ctx_ca3b755ccbb4",
+      "agent": "codex",
+      "branch": "ffx-findings",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-TAXO",
+      "orca_task_id": "task_a5dcde7125a1",
+      "title": "R55 bucket taxonomy editor",
+      "requirement_ids": "R55",
+      "depends_on": [
+        "FFX-LEAKMIX"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/taxonomy.py, new tests/test_ffn_research_taxonomy.py, docs/ffn_observatory/specs/R55.md",
+      "dispatch_id": "ctx_c7c6fd5c23da",
+      "agent": "codex",
+      "branch": "ffx-taxonomy",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-CONST",
+      "orca_task_id": "task_703ea8715bfd",
+      "title": "R59 constant set miner",
+      "requirement_ids": "R59",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/constant_miner.py, new tests/test_ffn_research_constant_miner.py, docs/ffn_observatory/specs/R59.md",
+      "dispatch_id": "ctx_c9dba2366690",
+      "agent": "codex",
+      "branch": "ffx-constant-miner",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-LINT",
+      "orca_task_id": "task_897f7c7597d8",
+      "title": "R99 provenance tag linter + R100 kill-criterion auto-checker",
+      "requirement_ids": "R99 R100",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/provenance_linter.py, new tools/ffn_observatory/research/kill_criteria.py, new tests/test_ffn_research_lint_kill.py, docs/ffn_observatory/specs/R99_R100.md",
+      "dispatch_id": "ctx_7f4c082c8aed",
+      "agent": "codex",
+      "branch": "ffx-lint-kill",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-REPRO",
+      "orca_task_id": "task_7a9bc6f46330",
+      "title": "R121 run config diff + R123 reproduce-this-number",
+      "requirement_ids": "R121 R123",
+      "depends_on": [
+        "FFX-FIND"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/config_diff.py, new tools/ffn_observatory/research/reproduce.py, new tests/test_ffn_research_repro.py, docs/ffn_observatory/specs/R121_R123.md",
+      "dispatch_id": "ctx_880f6e3e8193",
+      "agent": "codex",
+      "branch": "ffx-repro",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-BOOK",
+      "orca_task_id": "task_20cff8e81b6b",
+      "title": "R122 bookmark pipeline",
+      "requirement_ids": "R122",
+      "depends_on": [
+        "FFX-PAIRS",
+        "FFX-LEAKMIX"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/bookmarks.py, new tests/test_ffn_research_bookmarks.py, docs/ffn_observatory/specs/R122.md",
+      "dispatch_id": "ctx_1dac0c5245b8",
+      "agent": "codex",
+      "branch": "ffx-bookmarks",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-NOTEBOOK",
+      "orca_task_id": "task_1dd3ea5c4617",
+      "title": "R124 notebook export",
+      "requirement_ids": "R124",
+      "depends_on": [
+        "FFX-REPRO"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/notebook_export.py, new tests/test_ffn_research_notebook.py, docs/ffn_observatory/specs/R124.md",
+      "dispatch_id": "ctx_eba8758c3715",
+      "agent": "antigravity",
+      "branch": "ffx-notebook",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-GRADALIGN",
+      "orca_task_id": "task_787977ee44cb",
+      "title": "R81 gradient-alignment scorer (MASS-lite)",
+      "requirement_ids": "R81",
+      "depends_on": [
+        "FFX-SAL",
+        "FFX-LOSSPREV"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/gradient_alignment.py, new tests/test_ffn_research_gradient_alignment.py, docs/ffn_observatory/specs/R81.md",
+      "dispatch_id": "ctx_e0aea2890a19",
+      "agent": "codex",
+      "branch": "ffx-grad-align",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-GRADCONF",
+      "orca_task_id": "task_d084b4d47d40",
+      "title": "R82 bucket gradient conflict matrix",
+      "requirement_ids": "R82",
+      "depends_on": [
+        "FFX-TAXO",
+        "FFX-GRADALIGN"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/gradient_conflict.py, new tests/test_ffn_research_gradient_conflict.py, docs/ffn_observatory/specs/R82.md",
+      "dispatch_id": "ctx_55bb923e7f34",
+      "agent": "antigravity",
+      "branch": "ffx-grad-conflict",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-SOFTDECAY",
+      "orca_task_id": "task_5241bf90e9b4",
+      "title": "R85 soft-decay schedule viewer",
+      "requirement_ids": "R85",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/soft_decay_view.py, new tests/test_ffn_research_soft_decay.py, docs/ffn_observatory/specs/R85.md",
+      "dispatch_id": "ctx_d541e99042cf",
+      "agent": "codex",
+      "branch": "ffx-soft-decay",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-INTGAP",
+      "orca_task_id": "task_4d1e2d7ba04a",
+      "title": "R42 QAT vs integer accuracy gap + R43 accumulator overflow check",
+      "requirement_ids": "R42 R43",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/integer_gap.py, new tools/ffn_observatory/research/accumulator_bounds.py, new tests/test_ffn_research_integer_gap.py, docs/ffn_observatory/specs/R42_R43.md (import reference/stage3_integer_student_reference.py, reference/stage3_integer_ops.py, golden/stage3/*; edit reference/ only if a bug is proven, and say so)",
+      "dispatch_id": "ctx_dd90f7791c54",
+      "agent": "codex",
+      "branch": "ffx-int-gap",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-SIZE",
+      "orca_task_id": "task_9d1dca8185f3",
+      "title": "R45 size budget view",
+      "requirement_ids": "R45",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/size_budget.py, new tests/test_ffn_research_size_budget.py, docs/ffn_observatory/specs/R45.md (reuse tools/archive_sector_model.py by import)",
+      "dispatch_id": "ctx_b89963797b27",
+      "agent": "codex",
+      "branch": "ffx-size-budget",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-CGOLD",
+      "orca_task_id": "task_fa8e3cbdabb2",
+      "title": "R61 constraint golden-vector exporter",
+      "requirement_ids": "R61",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/research/constraint_golden.py, new tests/test_ffn_research_constraint_golden.py, docs/ffn_observatory/specs/R61.md, new golden/stage3_constraint/** (small, generated, committed)",
+      "dispatch_id": "ctx_33446ba99cac",
+      "agent": "codex",
+      "branch": "ffx-constraint-golden",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-CEMU",
+      "orca_task_id": "task_3a22f481b65a",
+      "title": "R111 CEmu full-model token timing harness [CEmu-standin-rom]",
+      "requirement_ids": "R111",
+      "depends_on": [
+        "FFX-CGOLD"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/emulator.py (+cli), new tests/test_ffn_research_emulator.py (emulator-marked tests for real CEmu runs + fast unit tests on recorded fixtures), docs/ffn_observatory/specs/R111.md",
+      "dispatch_id": "ctx_d0cf219ddf96",
+      "agent": "antigravity",
+      "branch": "ffx-cemu-timing",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-KVM",
+      "orca_task_id": "task_bc234325f719",
+      "title": "R112 kernel vs in-model timing comparison",
+      "requirement_ids": "R112",
+      "depends_on": [
+        "FFX-KCYC",
+        "FFX-CEMU"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/kernel_vs_model.py, new tests/test_ffn_research_kernel_vs_model.py, docs/ffn_observatory/specs/R112.md",
+      "dispatch_id": "ctx_c24a1c94ad0a",
+      "agent": "antigravity",
+      "branch": "ffx-kernel-vs-model",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-REPLAY",
+      "orca_task_id": "task_645a8e8124a7",
+      "title": "R113 host-int vs CEmu replay parity with mismatch localisation",
+      "requirement_ids": "R113",
+      "depends_on": [
+        "FFX-INTGAP",
+        "FFX-CGOLD",
+        "FFX-CEMU"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/replay_parity.py, new tests/test_ffn_research_replay_parity.py, docs/ffn_observatory/specs/R113.md",
+      "dispatch_id": "ctx_abd076c1e266",
+      "agent": "antigravity",
+      "branch": "ffx-replay-parity",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-LATENCY",
+      "orca_task_id": "task_020dcd82680f",
+      "title": "R114 reply latency model",
+      "requirement_ids": "R114",
+      "depends_on": [
+        "FFX-CSTEP",
+        "FFX-CEMU"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/latency_model.py, new tests/test_ffn_research_latency_model.py, docs/ffn_observatory/specs/R114.md",
+      "dispatch_id": "ctx_d01f52cb8f9e",
+      "agent": "antigravity",
+      "branch": "ffx-latency-model",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FLASHDIFF",
+      "orca_task_id": "task_aa8fa03be30a",
+      "title": "R115 flash/archive size diff",
+      "requirement_ids": "R115",
+      "depends_on": [
+        "FFX-SIZE",
+        "FFX-CGOLD",
+        "FFX-CEMU"
+      ],
+      "owned_paths": "tools/archive_sector_model.py (additive), new tools/ffn_observatory/research/flash_size_diff.py, new tests/test_ffn_research_flash_diff.py, docs/ffn_observatory/specs/R115.md",
+      "dispatch_id": "ctx_b1a916d754f8",
+      "agent": "antigravity",
+      "branch": "ffx-flash-diff",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-DUST",
+      "orca_task_id": "task_5970176b26d3",
+      "title": "R94 Dust cost estimator + R95 Dust reward trace",
+      "requirement_ids": "R94 R95",
+      "depends_on": [
+        "FFX-INTGAP"
+      ],
+      "owned_paths": "new tools/ffn_observatory/research/dust.py, new tests/test_ffn_research_dust.py, docs/ffn_observatory/specs/R94_R95.md",
+      "dispatch_id": "ctx_96d158d91996",
+      "agent": "codex",
+      "branch": "ffx-dust",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-INTPAR",
+      "orca_task_id": "task_54e374dda1a1",
+      "title": "R41 stage-level integer parity + R42 parity-gate blocking",
+      "requirement_ids": "R41 R42",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/integer_parity.py, tools/ffn_observatory/research/integer_parity_cli.py, tests for them (existing test files that cover O41/O42 may be extended, or new tests/test_ffn_research_integer_parity.py), docs/ffn_observatory/specs/R41_integer_parity.md",
+      "dispatch_id": "ctx_c58d482fbe88",
+      "agent": "claude",
+      "branch": "ffx-int-parity",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-F05ADAPT",
+      "orca_task_id": "task_12dc162208df",
+      "title": "F05 integer observation adapter (stage descriptors) for the Stage 3 integer reference",
+      "requirement_ids": "F05",
+      "depends_on": [],
+      "owned_paths": "new tools/ffn_observatory/adapters/stage3_integer.py, tools/ffn_observatory/adapters/__init__.py (registration only), new tests/test_ffn_observatory_integer_adapter.py, docs/ffn_observatory/specs/F05_integer_adapter.md",
+      "dispatch_id": "ctx_885b9b3e689e",
+      "agent": "codex",
+      "branch": "ffx-int-adapter",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIXGOV",
+      "orca_task_id": "task_636981b252aa",
+      "title": "Repair R101 R104 R105 R86 (governance/monitor correctness)",
+      "requirement_ids": "R101 R104 R105 R86",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/prediction_scoreboard.py, a2_budget.py, a2_monitors.py, a2_verification.py, stop_advisor.py, their existing tests (tests/test_s3_a2_harness.py, tests/test_s3_observatory_dreaming_tools.py) or new tests/test_ffn_research_governance_repairs.py",
+      "dispatch_id": "ctx_5b85e02446d7",
+      "agent": "claude",
+      "branch": "ffx-fix-governance",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIXTRAIN",
+      "orca_task_id": "task_316dea393731",
+      "title": "Repair R32 loss-mask bug + R33 tokenization parity",
+      "requirement_ids": "R32 R33",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/loss_mask_view.py, tools/ffn_observatory/research/tokenization_parity.py, tests/test_s3_observatory_training_diagnostics.py (extend) or new tests/test_ffn_research_lossmask_tokparity.py",
+      "dispatch_id": "ctx_3801be52f595",
+      "agent": "claude",
+      "branch": "ffx-fix-lossmask",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIXDIAG",
+      "orca_task_id": "task_22ad47665ada",
+      "title": "Repair R35 R70 R71 R78 (training/rollout diagnostics)",
+      "requirement_ids": "R35 R70 R71 R78",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/token_curves.py, slot_tokens.py, keyed_memory.py / the slot-piece-memory module named in FEATURES R71, rollout_diversity.py, rollout_view.py, their existing tests or new tests/test_ffn_research_diag_repairs.py",
+      "dispatch_id": "ctx_5057d879eda0",
+      "agent": "codex",
+      "branch": "ffx-fix-diagnostics",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIXDIAG2",
+      "orca_task_id": "task_a88748b69e30",
+      "title": "Repair R79 R80 R88",
+      "requirement_ids": "R79 R80 R88",
+      "depends_on": [
+        "FFX-CRASH"
+      ],
+      "owned_paths": "tools/ffn_observatory/research/optimizer_compare.py, clamp_tracker.py, evaluator_fuzzer.py and the hygiene module named in FEATURES R88, their tests or new tests/test_ffn_research_diag_repairs2.py",
+      "dispatch_id": "ctx_8cd2c0a5739a",
+      "agent": "codex",
+      "branch": "ffx-fix-diagnostics2",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIXCOPY",
+      "orca_task_id": "task_672664259bc2",
+      "title": "Repair R14 R65 + R63 per-digit mapping body gap",
+      "requirement_ids": "R14 R65 R63",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/copy_alignment.py, single_digit_probes.py, copy_head_scorer.py, their tests (tests/test_s3_observatory_copy_tools.py extend) or new tests/test_ffn_research_copy_repairs.py",
+      "dispatch_id": "ctx_d995458b31ca",
+      "agent": "codex",
+      "branch": "ffx-fix-copy",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-FIXMISC",
+      "orca_task_id": "task_d9b9ff6b7e12",
+      "title": "Repair I05 compare, F01 fingerprint negative, R96 whitelist, R125 reconciliation",
+      "requirement_ids": "I05 F01 R96 R125",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/compare.py, tools/ffn_observatory/identity.py (test-driven fixes only), tools/f96_injection_parity.py, the R125 module named in FEATURES, tests/test_ffn_observatory_compare.py, tests/test_f96_injection_parity.py (extend), new tests/test_ffn_misc_repairs.py",
+      "dispatch_id": "ctx_28cca59c0342",
+      "agent": "antigravity",
+      "branch": "ffx-fix-misc",
+      "status": "merged",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-BODY",
+      "orca_task_id": "task_5a4f20342c51",
+      "title": "Spec-body gaps R02 overrides, R57 S/C fields, R39 quantized endpoints",
+      "requirement_ids": "R02 R57 R39",
+      "depends_on": [],
+      "owned_paths": "tools/ffn_observatory/research/classify.py, allowed_set_stepper.py, soup.py, their tests or new tests/test_ffn_research_body_gaps.py",
+      "dispatch_id": "ctx_5a80693fadf8",
+      "agent": "antigravity",
+      "branch": "ffx-body-gaps",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-STATS2",
+      "orca_task_id": "task_9dd2bd9f87d4",
+      "title": "Spec-body gaps R40 R53 (needs statistics module)",
+      "requirement_ids": "R40 R53",
+      "depends_on": [
+        "FFX-STATS"
+      ],
+      "owned_paths": "tools/ffn_observatory/research/noise_floor.py, the R53 module named in FEATURES, tests or new tests/test_ffn_research_stats_gaps.py",
+      "dispatch_id": "ctx_e588cd7a3a05",
+      "agent": "antigravity",
+      "branch": "ffx-stats-gaps",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-VIEWA",
+      "orca_task_id": "task_dc46ed990bd0",
+      "title": "F09 browser gate + I03 pipeline route + I01 playback endpoints/viewer + I02 prompt-comparison route",
+      "requirement_ids": "F09 I03 I01 I02",
+      "depends_on": [
+        "FFX-F11B",
+        "FFX-F12"
+      ],
+      "owned_paths": "tools/ffn_observatory/server/**, tools/ffn_observatory/viewer/**, tools/ffn_observatory/playback.py, pipeline.py, prompt_alignment.py, tests/test_ffn_observatory_browser*.py, tests/test_ffn_observatory_server.py, tests/test_ffn_observatory_viewer.py, tests/test_ffn_observatory_playback.py, tests/test_ffn_observatory_pipeline.py, tests/test_ffn_observatory_prompt_alignment.py",
+      "dispatch_id": "ctx_953678543007",
+      "agent": "antigravity",
+      "branch": "ffx-view-routes",
+      "status": "dispatched",
+      "note": ""
+    },
+    {
+      "task_id": "FFX-PROTECT",
+      "orca_task_id": "task_553851364813",
+      "title": "R52 protected access through every route + R118 protected joins/renames + I08 bundle gaps",
+      "requirement_ids": "R52 R118 I08",
+      "depends_on": [
+        "FFX-F11B",
+        "FFX-F12"
+      ],
+      "owned_paths": "tools/ffn_observatory/research/split_access.py, row_history.py, tools/ffn_observatory/bundle.py, tools/ffn_observatory/export.py, tools/ffn_observatory/__main__.py (bundle export/inspect subcommands only), tests for them, new tests/test_ffn_protected_routes.py. Server changes: only a guard hook in tools/ffn_observatory/server/app.py if needed (coordinate: VIEWA may be live; keep the server edit minimal and in a separate function)",
+      "dispatch_id": "ctx_cfe25510805a",
+      "agent": "antigravity",
+      "branch": "ffx-protect-routes",
+      "status": "dispatched",
+      "note": ""
+    }
+  ],
+  "finish_swarm": {
+    "leader_worktree": "/Users/ishaandixit/orca/workspaces/TIG1/Finish-Project",
+    "integration_branch": "Finish-Project",
+    "run_id": "run_c43842bbdc94",
+    "spec_sources": "agent_state/ffn_observatory/finish_specs/ (tasks.py + _common.txt)",
+    "cap_live_workers": 12
+  }
+}

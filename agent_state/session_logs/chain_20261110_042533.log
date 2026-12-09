@@ -1,0 +1,19 @@
+Warning: this sign-in ends between 2026-11-16 and 2026-11-19 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
+This pass finished two tasks, and the next pass has been launched.
+
+**Done this pass (both merged to `main`, fast suite 72 passed):**
+
+- **P3-T05.5, text display.** Program LLAMAI now decodes the tokenizer blob for the 32 greedy tokens and prints them wrapped at 40 columns. The emulator run's on-screen byte count and FNV-1a hash match the host decode exactly. Sample output: "Once upon a time, there was a little girl named Lily…". Label: `[CEmu-standin-rom]`.
+- **P3-T05.6, timing (E020).** I committed the hypothesis before running anything. Result: one forward pass at position 31 takes 15.72 s per token (0.0636 tokens/s). Three runs agree to within one tick. **My prediction (1–10 s per token) was wrong.** I kept the hypothesis as written and reported the result unchanged. Cycles per token are not reported, because the CPU clock was not calibrated. Timing uses the 32 kHz clock because the 48 MHz timer wraps every 0.35 s.
+
+**Decisions I made (logged in `DECISIONS.md`):**
+- The timer uses the 32 kHz clock for LLAMAI (see above).
+- Non-printable token bytes show as `?` on screen and in the host hash.
+
+**Things to know:**
+- **Bonsai (P3-T06) runs last.** It appears first in `TASKS.json`, so I wrote a warning into `STATE.md` so the next pass doesn't pick it up by file order.
+- **Stand-in ROM only.** All numbers are `[CEmu-standin-rom]`. H010, the device run of LLAMAI, is queued and not blocking.
+- **Urgent (human):** the Claude CLI sign-in expires between 2026-11-16 and 2026-11-19 (H006). That is outside what I can fix from here.
+- **DRY debt:** `fnv1a_32` is copied in six files. I added a shared `reference/fnv1a_32.py`, and the copies will be replaced in the P6 cleanup.
+
+**Next:** chain depth is now 6, and the next pass is launched. It starts at P3-T01 (E004) and continues in the order listed in `STATE.md`.

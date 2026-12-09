@@ -1,0 +1,28 @@
+{
+  "architecture_name": "hybrid_recurrent_attention_moe",
+  "description": "Stage 3 fast on-calc hybrid recurrent-attention student config (4 layers: 2 minGRU + 2 attn, width 160, ctx 96)",
+  "selected_variant": "addon_copy_operator",
+  "kernel_family": "mlt_int8",
+  "config": {
+    "vocab_size": 1024,
+    "width": 160,
+    "num_layers": 4,
+    "layer_types": [
+      "mingru",
+      "attn",
+      "mingru",
+      "attn"
+    ],
+    "kv_dim": 64,
+    "expert_hidden": 160,
+    "expert_count": 4,
+    "top_k_mask": 16,
+    "shared_anchor_units": 0,
+    "per_layer_embeddings": false,
+    "per_layer_emb_dim": 32,
+    "use_copy_operator": true,
+    "class_factored_head": true,
+    "qat": true,
+    "max_seq_len": 96
+  }
+}

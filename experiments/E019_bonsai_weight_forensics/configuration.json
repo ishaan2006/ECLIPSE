@@ -1,0 +1,8 @@
+{
+  "experiment_id": "E019",
+  "script": "tools/bonsai_forensics.py (selftest passed before the run)",
+  "models": ["prism-ml/Bonsai-8B-unpacked", "Qwen/Qwen3-8B"],
+  "model_files_deleted_after_run": true,
+  "host_machine": "Apple Silicon Mac, macOS 25.5.0",
+  "measurement_source": "host"
+}
